@@ -2,7 +2,7 @@
 
 Web app tĩnh chạy hoàn toàn trong trình duyệt — không cài đặt, không upload dữ liệu, không gọi mạng.
 
-**Mở trực tiếp:** https://hcongloi.github.io/evd-workbench/
+**Mở trực tiếp:** https://kenshobento.vercel.app/
 
 ![screenshot](screenshot.png)
 
@@ -84,8 +84,8 @@ lite/
   README.md, screenshot.png
 ```
 
-- Nhánh `gh-pages` chứa nội dung `lite/web/` (+ README, screenshot) để GitHub Pages serve tại https://hcongloi.github.io/evd-workbench/.
-- Khi sửa app: cập nhật `lite/web/`, test lại rồi sync sang `gh-pages` và push.
+- Triển khai production: Vercel project `kenshobento` → https://kenshobento.vercel.app/ (nguồn `lite/web/`).
+- Khi sửa app: cập nhật `lite/web/`, test lại, rồi deploy lại: `vercel deploy lite/web --prod --yes --project kenshobento` (cần đăng nhập Vercel).
 
 ## Cách dùng nhanh
 

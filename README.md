@@ -9,7 +9,7 @@ Mock project **EVD Workbench** — công cụ hỗ trợ tester dự án outsour
 
 ## Web app offline
 
-**https://hcongloi.github.io/evd-workbench/**
+**https://kenshobento.vercel.app/**
 
 Web app tĩnh chạy hoàn toàn phía trình duyệt (client-side only): không cài đặt, không upload dữ liệu, CSP đặt `connect-src 'none'` để chặn mọi request mạng.
 
@@ -18,7 +18,7 @@ Web app tĩnh chạy hoàn toàn phía trình duyệt (client-side only): không
 - Nhập testcase UT/IT từ Excel/CSV: tự map cột theo header tiếng Nhật (`テストケースID`, `モジュール`, `手順`, `期待結果`…), bảng lọc/trạng thái/ghi chú, xuất CSV tiến độ.
 - Chụp màn hình (`getDisplayMedia`) hoặc mở ảnh có sẵn; chú thích khung đỏ, mũi tên, số bước, chữ, che mờ, cắt; watermark `ProjectCode · TC_ID · Step · ngày`; đặt tên theo template.
 - Xuất **ZIP** `EVD/{Module}/{TC_ID}/*.png` + `evidence-report.csv/html` + `testcase-progress.csv` + `translations.md`; báo cáo HTML nhúng ảnh; backup/restore JSON.
-- Nguồn: `lite/web/` · triển khai: nhánh `gh-pages` · tài liệu chi tiết/audit/giới hạn: [`lite/README.md`](lite/README.md) · file mẫu: `lite/sample/`.
+- Nguồn: `lite/web/` · triển khai: Vercel (project `kenshobento`) · tài liệu chi tiết/audit/giới hạn: [`lite/README.md`](lite/README.md) · file mẫu: `lite/sample/`.
 - Kiểm thử: **83/83** assertion (local) + **12/12** smoke test (live); đã kiểm chứng CSP chặn `fetch` ra ngoài.
 
 ## Cấu trúc repo
