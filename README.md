@@ -1,13 +1,13 @@
-# EVD Workbench
+# KenshoBento
 
-Mock project cho công cụ hỗ trợ tester dự án outsource Nhật:
+Mock project **EVD Workbench** — công cụ hỗ trợ tester dự án outsource Nhật:
 
 - đọc và dịch requirement JP → VI nhất quán theo glossary của dự án,
 - quản lý testcase UT/IT nhập từ Excel/CSV,
 - chụp, chú thích EVD theo testcase/step,
 - xuất bằng chứng EVD dạng folder ảnh + báo cáo.
 
-## KenshoBento — web app offline
+## Web app offline
 
 **https://hcongloi.github.io/evd-workbench/**
 
