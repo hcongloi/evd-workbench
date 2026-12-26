@@ -1,0 +1,205 @@
+{
+  "task": "P02 — Few-shot examples",
+  "generatedAt": "2026-12-26T07:49:20.792Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "holdoutVersion": "holdout-v1",
+  "holdoutSize": 12,
+  "versions": {
+    "v0": {
+      "label": "v0 — zero-shot baseline",
+      "promptFile": "prompts/p02-bug-report-classification/prompts/v0_zero-shot.md",
+      "total": 12,
+      "correct": 10,
+      "accuracy": 0.8333,
+      "schemaValid": 12,
+      "schemaValidRate": 1,
+      "usedRetry": 0,
+      "avgDurationMs": 6485
+    },
+    "v1": {
+      "label": "v1 — few-shot (5 ví dụ)",
+      "promptFile": "prompts/p02-bug-report-classification/prompts/v1_few-shot.md",
+      "total": 12,
+      "correct": 12,
+      "accuracy": 1,
+      "schemaValid": 12,
+      "schemaValidRate": 1,
+      "usedRetry": 0,
+      "avgDurationMs": 6923
+    }
+  },
+  "delta": {
+    "accuracy": 0.1667,
+    "correct": 2
+  },
+  "cases": [
+    {
+      "id": "BUG-001",
+      "gold": "capture",
+      "v0": {
+        "predicted": "capture",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "capture",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-002",
+      "gold": "capture",
+      "v0": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": false
+      },
+      "v1": {
+        "predicted": "capture",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-003",
+      "gold": "import_export",
+      "v0": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-004",
+      "gold": "import_export",
+      "v0": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-005",
+      "gold": "import_export",
+      "v0": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "import_export",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-006",
+      "gold": "naming_storage",
+      "v0": {
+        "predicted": "naming_storage",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "naming_storage",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-007",
+      "gold": "naming_storage",
+      "v0": {
+        "predicted": "naming_storage",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "naming_storage",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-008",
+      "gold": "ui_ux",
+      "v0": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-009",
+      "gold": "ui_ux",
+      "v0": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-010",
+      "gold": "performance",
+      "v0": {
+        "predicted": "performance",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "performance",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-011",
+      "gold": "performance",
+      "v0": {
+        "predicted": "performance",
+        "schemaOk": true,
+        "correct": true
+      },
+      "v1": {
+        "predicted": "performance",
+        "schemaOk": true,
+        "correct": true
+      }
+    },
+    {
+      "id": "BUG-012",
+      "gold": "other",
+      "v0": {
+        "predicted": "ui_ux",
+        "schemaOk": true,
+        "correct": false
+      },
+      "v1": {
+        "predicted": "other",
+        "schemaOk": true,
+        "correct": true
+      }
+    }
+  ]
+}

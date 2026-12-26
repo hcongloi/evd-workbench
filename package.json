@@ -1,0 +1,16 @@
+{
+  "name": "evd-workbench-mock-project",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EVD Workbench — mock project: tài liệu yêu cầu, prompt P01–P03, validator, tooling và web app EVD Workbench Lite.",
+  "scripts": {
+    "validate": "node tools/validate-all.mjs",
+    "run:p01": "node tools/run-p01.mjs",
+    "run:p02": "node tools/run-p02.mjs",
+    "run:p03": "node tools/run-p03.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  }
+}

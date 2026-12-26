@@ -1,0 +1,199 @@
+{
+  "task": "P01",
+  "input": "docs/requirements/REQ-EW-105-testcase-status.md",
+  "promptFile": "prompts/p01-acceptance-criteria/prompt.md",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "timestamp": "2026-12-26T07:48:10.310Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 141567,
+      "raw": "{\n  \"requirement_id\": \"REQ-EW-105\",\n  \"title\": \"Theo dõi trạng thái testcase và báo cáo tiến độ\",\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC-01\",\n      \"statement\": \"Hệ thống đảm bảo mỗi testcase có đúng một trạng thái, thuộc một trong năm giá trị: chưa đọc, đang test, pass, fail, blocked.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Mỗi testcase có đúng một trạng thái: chưa đọc, đang test, pass, fail, blocked.\"\n    },\n    {\n      \"id\": \"AC-02\",\n      \"statement\": \"Hệ thống tự động lưu thay đổi trạng thái testcase ngay lập tức mà không cần người dùng bấm Lưu.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Thay đổi trạng thái phải được lưu tự động ngay lập tức (tối đa 500 ms sau thao tác) và không cần bấm Lưu.\"\n    },\n    {\n      \"id\": \"AC-03\",\n      \"statement\": \"Thời gian từ khi người dùng thay đổi trạng thái đến khi trạng thái được lưu tự động không quá 500 ms.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Thay đổi trạng thái phải được lưu tự động ngay lập tức (tối đa 500 ms sau thao tác)\"\n    },\n    {\n      \"id\": \"AC-04\",\n      \"statement\": \"Khi chuyển testcase sang trạng thái fail, hệ thống bắt buộc yêu cầu người dùng nhập ghi chú lỗi.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Khi chuyển sang fail, hệ thống phải yêu cầu nhập ghi chú lỗi (bắt buộc)\"\n    },\n    {\n      \"id\": \"AC-05\",\n      \"statement\": \"Hệ thống không cho lưu trạng thái fail khi ghi chú lỗi bị bỏ trống.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"nếu người dùng bỏ trống ghi chú, không cho lưu trạng thái fail.\"\n    },\n    {\n      \"id\": \"AC-06\",\n      \"statement\": \"Khi chuyển testcase sang trạng thái fail, hệ thống cho phép người dùng đính kèm ảnh EVD.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"và cho phép đính ảnh EVD\"\n    },\n    {\n      \"id\": \"AC-07\",\n      \"statement\": \"Hệ thống cho phép lọc bảng testcase theo Module.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase.\"\n    },\n    {\n      \"id\": \"AC-08\",\n      \"statement\": \"Hệ thống cho phép lọc bảng testcase theo Loại (UT/IT).\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase.\"\n    },\n    {\n      \"id\": \"AC-09\",\n      \"statement\": \"Hệ thống cho phép lọc bảng testcase theo Trạng thái.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase.\"\n    },\n    {\n      \"id\": \"AC-10\",\n      \"statement\": \"Hệ thống cho phép lọc bảng testcase theo từ khóa nhập trong vùng tìm kiếm.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase.\"\n    },\n    {\n      \"id\": \"AC-11\",\n      \"statement\": \"Với 5.000 testcase, thao tác lọc bảng testcase trả kết quả trong vòng 300 ms.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase.\"\n    },\n    {\n      \"id\": \"AC-12\",\n      \"statement\": \"Màn hình tổng quan hiển thị số lượng testcase của từng trạng thái cho từng module.\",\n      \"type\": \"usability\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Màn hình tổng quan hiển thị số lượng và tỷ lệ % cho từng trạng thái theo từng module; số liệu phải cập nhật ngay khi trạng thái thay đổi.\"\n    },\n    {\n      \"id\": \"AC-13\",\n      \"statement\": \"Màn hình tổng quan hiển thị tỷ lệ % của từng trạng thái cho từng module.\",\n      \"type\": \"usability\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Màn hình tổng quan hiển thị số lượng và tỷ lệ % cho từng trạng thái theo từng module; số liệu phải cập nhật ngay khi trạng thái thay đổi.\"\n    },\n    {\n      \"id\": \"AC-14\",\n      \"statement\": \"Số liệu trên màn hình tổng quan được cập nhật ngay khi trạng thái testcase thay đổi.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"số liệu phải cập nhật ngay khi trạng thái thay đổi.\"\n    },\n    {\n      \"id\": \"AC-15\",\n      \"statement\": \"Người dùng có thể hoàn tác thay đổi trạng thái gần nhất trong vòng 10 giây sau khi thao tác.\",\n      \"type\": \"functional\",\n      \"priority\": \"could\",\n      \"source_quote\": \"Có thể hoàn tác (undo) thay đổi trạng thái gần nhất trong vòng 10 giây sau khi thao tác.\"\n    },\n    {\n      \"id\": \"AC-16\",\n      \"statement\": \"Hệ thống xuất báo cáo tiến độ ra file CSV.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Xuất báo cáo tiến độ ra CSV\"\n    },\n    {\n      \"id\": \"AC-17\",\n      \"statement\": \"File CSV xuất ra chứa các cột ProjectCode, Module, TC_ID, Type, Status, Note, UpdatedAt, UpdatedBy.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"các cột: ProjectCode, Module, TC_ID, Type, Status, Note, UpdatedAt (ISO 8601), UpdatedBy.\"\n    },\n    {\n      \"id\": \"AC-18\",\n      \"statement\": \"Giá trị cột UpdatedAt trong file CSV được ghi theo định dạng ISO 8601.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"UpdatedAt (ISO 8601)\"\n    },\n    {\n      \"id\": \"AC-19\",\n      \"statement\": \"Toàn bộ trạng thái testcase được lưu trên máy local.\",\n      \"type\": \"security\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Toàn bộ trạng thái lưu trên máy local\"\n    },\n    {\n      \"id\": \"AC-20\",\n      \"statement\": \"Hệ thống không đồng bộ dữ liệu ra server khi người dùng chưa bật đồng bộ.\",\n      \"type\": \"security\",\n      \"priority\": \"must\",\n      \"source_quote\": \"không đồng bộ ra server nếu người dùng chưa bật đồng bộ.\"\n    },\n    {\n      \"id\": \"AC-21\",\n      \"statement\": \"Người dùng có thể xem lịch sử thay đổi trạng thái của một testcase.\",\n      \"type\": \"functional\",\n      \"priority\": \"could\",\n      \"source_quote\": \"Người dùng có thể xem lịch sử thay đổi trạng thái của một testcase\"\n    },\n    {\n      \"id\": \"AC-22\",\n      \"statement\": \"Mỗi bản ghi lịch sử hiển thị người thực hiện, thời gian thực hiện, trạng thái trước và trạng thái sau của thay đổi.\",\n      \"type\": \"usability\",\n      \"priority\": \"could\",\n      \"source_quote\": \"(ai, khi nào, từ trạng thái nào sang trạng thái nào).\"\n    }\n  ],\n  \"unknowns\": [\n    \"Không nêu rõ ngưỡng thời gian cụ thể cho yêu cầu số liệu màn hình tổng quan 'cập nhật ngay' khi trạng thái thay đổi.\",\n    \"Không nêu rõ trạng thái mặc định của testcase mới (tài liệu chỉ liệt kê 5 trạng thái, không nói trạng thái khởi tạo).\",\n    \"Không nêu rõ quy tắc tính tỷ lệ % trên màn hình tổng quan (mẫu số là tổng testcase của module hay tổng theo từng loại UT/IT).\",\n    \"Không nêu rõ phạm vi tìm kiếm của 'từ khóa trong vùng tìm kiếm' (tìm trên những trường nào: TC_ID, tên testcase, ghi chú...).\",\n    \"Không nêu rõ định dạng ảnh EVD được phép đính kèm (loại file, dung lượng tối đa, số lượng ảnh) và nơi lưu ảnh.\",\n    \"Không nêu rõ xử lý ghi chú lỗi và ảnh EVD khi testcase chuyển từ trạng thái fail sang trạng thái khác.\",\n    \"Không nêu rõ hành vi của chức năng hoàn tác sau khi đã quá 10 giây kể từ thao tác.\",\n    \"Không nêu rõ định dạng file CSV xuất ra (mã hóa ký tự, dấu phân cách), tên file và vị trí lưu file.\",\n    \"Không nêu rõ nguồn dữ liệu cho ProjectCode và UpdatedBy (ví dụ tài khoản người dùng đăng nhập) và cách định danh người dùng.\",\n    \"Không nêu rõ '5.000 testcase' là giới hạn cứng của hệ thống hay chỉ là quy mô dữ liệu dùng để kiểm hiệu năng lọc.\",\n    \"Không nêu rõ cơ chế bật đồng bộ và phạm vi dữ liệu được đồng bộ khi người dùng bật đồng bộ.\",\n    \"Không nêu rõ thời gian lưu trữ lịch sử thay đổi trạng thái và có giới hạn số bản ghi hay không.\",\n    \"Không nêu rõ phân quyền người dùng đối với thao tác đổi trạng thái và xem lịch sử thay đổi.\",\n    \"Một số tiêu chí không dùng từ chỉ mức bắt buộc (mỗi testcase có đúng một trạng thái, lưu trạng thái trên máy local, hiển thị màn hình tổng quan, xuất CSV); đã tạm xếp 'should' theo quy ước phân loại.\"\n  ]\n}",
+      "json": {
+        "requirement_id": "REQ-EW-105",
+        "title": "Theo dõi trạng thái testcase và báo cáo tiến độ",
+        "acceptance_criteria": [
+          {
+            "id": "AC-01",
+            "statement": "Hệ thống đảm bảo mỗi testcase có đúng một trạng thái, thuộc một trong năm giá trị: chưa đọc, đang test, pass, fail, blocked.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "Mỗi testcase có đúng một trạng thái: chưa đọc, đang test, pass, fail, blocked."
+          },
+          {
+            "id": "AC-02",
+            "statement": "Hệ thống tự động lưu thay đổi trạng thái testcase ngay lập tức mà không cần người dùng bấm Lưu.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Thay đổi trạng thái phải được lưu tự động ngay lập tức (tối đa 500 ms sau thao tác) và không cần bấm Lưu."
+          },
+          {
+            "id": "AC-03",
+            "statement": "Thời gian từ khi người dùng thay đổi trạng thái đến khi trạng thái được lưu tự động không quá 500 ms.",
+            "type": "non-functional",
+            "priority": "must",
+            "source_quote": "Thay đổi trạng thái phải được lưu tự động ngay lập tức (tối đa 500 ms sau thao tác)"
+          },
+          {
+            "id": "AC-04",
+            "statement": "Khi chuyển testcase sang trạng thái fail, hệ thống bắt buộc yêu cầu người dùng nhập ghi chú lỗi.",
+            "type": "validation",
+            "priority": "must",
+            "source_quote": "Khi chuyển sang fail, hệ thống phải yêu cầu nhập ghi chú lỗi (bắt buộc)"
+          },
+          {
+            "id": "AC-05",
+            "statement": "Hệ thống không cho lưu trạng thái fail khi ghi chú lỗi bị bỏ trống.",
+            "type": "validation",
+            "priority": "must",
+            "source_quote": "nếu người dùng bỏ trống ghi chú, không cho lưu trạng thái fail."
+          },
+          {
+            "id": "AC-06",
+            "statement": "Khi chuyển testcase sang trạng thái fail, hệ thống cho phép người dùng đính kèm ảnh EVD.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "và cho phép đính ảnh EVD"
+          },
+          {
+            "id": "AC-07",
+            "statement": "Hệ thống cho phép lọc bảng testcase theo Module.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase."
+          },
+          {
+            "id": "AC-08",
+            "statement": "Hệ thống cho phép lọc bảng testcase theo Loại (UT/IT).",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase."
+          },
+          {
+            "id": "AC-09",
+            "statement": "Hệ thống cho phép lọc bảng testcase theo Trạng thái.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase."
+          },
+          {
+            "id": "AC-10",
+            "statement": "Hệ thống cho phép lọc bảng testcase theo từ khóa nhập trong vùng tìm kiếm.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase."
+          },
+          {
+            "id": "AC-11",
+            "statement": "Với 5.000 testcase, thao tác lọc bảng testcase trả kết quả trong vòng 300 ms.",
+            "type": "non-functional",
+            "priority": "must",
+            "source_quote": "Bảng testcase phải lọc được theo Module, Loại (UT/IT), Trạng thái và từ khóa trong vùng tìm kiếm trong vòng 300 ms với 5.000 testcase."
+          },
+          {
+            "id": "AC-12",
+            "statement": "Màn hình tổng quan hiển thị số lượng testcase của từng trạng thái cho từng module.",
+            "type": "usability",
+            "priority": "should",
+            "source_quote": "Màn hình tổng quan hiển thị số lượng và tỷ lệ % cho từng trạng thái theo từng module; số liệu phải cập nhật ngay khi trạng thái thay đổi."
+          },
+          {
+            "id": "AC-13",
+            "statement": "Màn hình tổng quan hiển thị tỷ lệ % của từng trạng thái cho từng module.",
+            "type": "usability",
+            "priority": "should",
+            "source_quote": "Màn hình tổng quan hiển thị số lượng và tỷ lệ % cho từng trạng thái theo từng module; số liệu phải cập nhật ngay khi trạng thái thay đổi."
+          },
+          {
+            "id": "AC-14",
+            "statement": "Số liệu trên màn hình tổng quan được cập nhật ngay khi trạng thái testcase thay đổi.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "số liệu phải cập nhật ngay khi trạng thái thay đổi."
+          },
+          {
+            "id": "AC-15",
+            "statement": "Người dùng có thể hoàn tác thay đổi trạng thái gần nhất trong vòng 10 giây sau khi thao tác.",
+            "type": "functional",
+            "priority": "could",
+            "source_quote": "Có thể hoàn tác (undo) thay đổi trạng thái gần nhất trong vòng 10 giây sau khi thao tác."
+          },
+          {
+            "id": "AC-16",
+            "statement": "Hệ thống xuất báo cáo tiến độ ra file CSV.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "Xuất báo cáo tiến độ ra CSV"
+          },
+          {
+            "id": "AC-17",
+            "statement": "File CSV xuất ra chứa các cột ProjectCode, Module, TC_ID, Type, Status, Note, UpdatedAt, UpdatedBy.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "các cột: ProjectCode, Module, TC_ID, Type, Status, Note, UpdatedAt (ISO 8601), UpdatedBy."
+          },
+          {
+            "id": "AC-18",
+            "statement": "Giá trị cột UpdatedAt trong file CSV được ghi theo định dạng ISO 8601.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "UpdatedAt (ISO 8601)"
+          },
+          {
+            "id": "AC-19",
+            "statement": "Toàn bộ trạng thái testcase được lưu trên máy local.",
+            "type": "security",
+            "priority": "should",
+            "source_quote": "Toàn bộ trạng thái lưu trên máy local"
+          },
+          {
+            "id": "AC-20",
+            "statement": "Hệ thống không đồng bộ dữ liệu ra server khi người dùng chưa bật đồng bộ.",
+            "type": "security",
+            "priority": "must",
+            "source_quote": "không đồng bộ ra server nếu người dùng chưa bật đồng bộ."
+          },
+          {
+            "id": "AC-21",
+            "statement": "Người dùng có thể xem lịch sử thay đổi trạng thái của một testcase.",
+            "type": "functional",
+            "priority": "could",
+            "source_quote": "Người dùng có thể xem lịch sử thay đổi trạng thái của một testcase"
+          },
+          {
+            "id": "AC-22",
+            "statement": "Mỗi bản ghi lịch sử hiển thị người thực hiện, thời gian thực hiện, trạng thái trước và trạng thái sau của thay đổi.",
+            "type": "usability",
+            "priority": "could",
+            "source_quote": "(ai, khi nào, từ trạng thái nào sang trạng thái nào)."
+          }
+        ],
+        "unknowns": [
+          "Không nêu rõ ngưỡng thời gian cụ thể cho yêu cầu số liệu màn hình tổng quan 'cập nhật ngay' khi trạng thái thay đổi.",
+          "Không nêu rõ trạng thái mặc định của testcase mới (tài liệu chỉ liệt kê 5 trạng thái, không nói trạng thái khởi tạo).",
+          "Không nêu rõ quy tắc tính tỷ lệ % trên màn hình tổng quan (mẫu số là tổng testcase của module hay tổng theo từng loại UT/IT).",
+          "Không nêu rõ phạm vi tìm kiếm của 'từ khóa trong vùng tìm kiếm' (tìm trên những trường nào: TC_ID, tên testcase, ghi chú...).",
+          "Không nêu rõ định dạng ảnh EVD được phép đính kèm (loại file, dung lượng tối đa, số lượng ảnh) và nơi lưu ảnh.",
+          "Không nêu rõ xử lý ghi chú lỗi và ảnh EVD khi testcase chuyển từ trạng thái fail sang trạng thái khác.",
+          "Không nêu rõ hành vi của chức năng hoàn tác sau khi đã quá 10 giây kể từ thao tác.",
+          "Không nêu rõ định dạng file CSV xuất ra (mã hóa ký tự, dấu phân cách), tên file và vị trí lưu file.",
+          "Không nêu rõ nguồn dữ liệu cho ProjectCode và UpdatedBy (ví dụ tài khoản người dùng đăng nhập) và cách định danh người dùng.",
+          "Không nêu rõ '5.000 testcase' là giới hạn cứng của hệ thống hay chỉ là quy mô dữ liệu dùng để kiểm hiệu năng lọc.",
+          "Không nêu rõ cơ chế bật đồng bộ và phạm vi dữ liệu được đồng bộ khi người dùng bật đồng bộ.",
+          "Không nêu rõ thời gian lưu trữ lịch sử thay đổi trạng thái và có giới hạn số bản ghi hay không.",
+          "Không nêu rõ phân quyền người dùng đối với thao tác đổi trạng thái và xem lịch sử thay đổi.",
+          "Một số tiêu chí không dùng từ chỉ mức bắt buộc (mỗi testcase có đúng một trạng thái, lưu trạng thái trên máy local, hiển thị màn hình tổng quan, xuất CSV); đã tạm xếp 'should' theo quy ước phân loại."
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "schemaOk": true
+      }
+    }
+  ]
+}

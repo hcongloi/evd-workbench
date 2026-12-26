@@ -1,0 +1,28 @@
+{
+  "task": "P02",
+  "version": "v1",
+  "caseId": "BUG-006",
+  "gold": "naming_storage",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v1_few-shot.md",
+  "timestamp": "2026-12-26T07:49:04.813Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 6657,
+      "raw": "{\"report_id\": \"BUG-006\", \"category\": \"naming_storage\"}",
+      "json": {
+        "report_id": "BUG-006",
+        "category": "naming_storage"
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ]
+}

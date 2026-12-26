@@ -1,0 +1,146 @@
+{
+  "task": "P01",
+  "input": "docs/requirements/REQ-EW-102-evd-capture.md",
+  "promptFile": "prompts/p01-acceptance-criteria/prompt.md",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "timestamp": "2026-12-26T07:45:27.422Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 38492,
+      "raw": "{\n  \"requirement_id\": \"REQ-EW-102\",\n  \"title\": \"Chụp và chú thích EVD\",\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC-01\",\n      \"statement\": \"Hệ thống bắt đầu chụp khi người dùng bấm phím tắt toàn cục, với phím tắt mặc định là Ctrl+Shift+E.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Shift+E) để bắt đầu chụp.\"\n    },\n    {\n      \"id\": \"AC-02\",\n      \"statement\": \"Trong vòng 3 giây kể từ lúc bấm phím tắt, overlay chọn vùng phải hiển thị trên màn hình đang có con trỏ chuột.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Trong vòng 3 giây tính từ lúc bấm phím tắt, overlay chọn vùng phải hiển thị trên màn hình đang có con trỏ.\"\n    },\n    {\n      \"id\": \"AC-03\",\n      \"statement\": \"Hệ thống chỉ chụp đúng vùng người dùng chọn, hoặc chụp toàn bộ màn hình khi người dùng chọn rõ chế độ full-screen.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Hệ thống chỉ chụp vùng người dùng chọn hoặc toàn bộ màn hình khi người dùng chọn rõ chế độ full-screen\"\n    },\n    {\n      \"id\": \"AC-04\",\n      \"statement\": \"Hệ thống không được tự lưu ảnh toàn màn hình khi người dùng đang chọn vùng.\",\n      \"type\": \"security\",\n      \"priority\": \"must\",\n      \"source_quote\": \"không được tự lưu ảnh toàn màn hình khi người dùng đang chọn vùng\"\n    },\n    {\n      \"id\": \"AC-05\",\n      \"statement\": \"Sau khi chụp, ảnh phải hiển thị ngay trong cửa sổ chú thích.\",\n      \"type\": \"usability\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Sau khi chụp, ảnh phải được hiển thị ngay trong cửa sổ chú thích\"\n    },\n    {\n      \"id\": \"AC-06\",\n      \"statement\": \"Cửa sổ chú thích cho phép vẽ khung đỏ, mũi tên, đánh số bước và che mờ (blur) vùng nhạy cảm.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"cho phép vẽ khung đỏ, mũi tên, đánh số bước và che mờ (blur) vùng nhạy cảm\"\n    },\n    {\n      \"id\": \"AC-07\",\n      \"statement\": \"Mỗi thao tác chú thích phải hoàn tác được tối thiểu 10 bước gần nhất.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Mỗi thao tác chú thích phải hoàn tác được tối thiểu 10 bước gần nhất.\"\n    },\n    {\n      \"id\": \"AC-08\",\n      \"statement\": \"Ảnh xuất ra phải có watermark gồm mã testcase, số bước và ngày chụp theo định dạng YYYY-MM-DD.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Ảnh xuất ra phải có watermark gồm mã testcase, số bước và ngày chụp theo định dạng YYYY-MM-DD.\"\n    },\n    {\n      \"id\": \"AC-09\",\n      \"statement\": \"Hệ thống hỗ trợ chụp trên mọi màn hình trong cấu hình nhiều màn hình.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Hỗ trợ chụp trên mọi màn hình trong cấu hình nhiều màn hình\"\n    },\n    {\n      \"id\": \"AC-10\",\n      \"statement\": \"Overlay chọn vùng phải xuất hiện trên đúng màn hình đang thao tác.\",\n      \"type\": \"usability\",\n      \"priority\": \"must\",\n      \"source_quote\": \"overlay phải xuất hiện trên đúng màn hình đang thao tác.\"\n    },\n    {\n      \"id\": \"AC-11\",\n      \"statement\": \"Ảnh EVD được lưu dưới định dạng PNG.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Ảnh EVD lưu dưới định dạng PNG\"\n    },\n    {\n      \"id\": \"AC-12\",\n      \"statement\": \"Ảnh EVD chỉ được lưu trên máy local, không upload lên đám mây.\",\n      \"type\": \"security\",\n      \"priority\": \"must\",\n      \"source_quote\": \"chỉ lưu trên máy local. Lý do: yêu cầu NDA, không upload đám mây.\"\n    },\n    {\n      \"id\": \"AC-13\",\n      \"statement\": \"Ảnh phải được lưu ngay sau khi người dùng bấm Lưu, không chờ xuất (export) ảnh.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Ảnh phải được lưu ngay sau khi người dùng bấm Lưu, không chờ export\"\n    },\n    {\n      \"id\": \"AC-14\",\n      \"statement\": \"Thời gian lưu ảnh tối đa là 1 giây cho ảnh kích thước 1920x1080.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"thời gian lưu tối đa 1 giây cho ảnh 1920x1080\"\n    },\n    {\n      \"id\": \"AC-15\",\n      \"statement\": \"Phím tắt mặc định có thể được thay đổi trong phần cài đặt.\",\n      \"type\": \"functional\",\n      \"priority\": \"could\",\n      \"source_quote\": \"Phím tắt mặc định có thể thay đổi trong phần cài đặt.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Tài liệu không nêu mức bắt buộc rõ ràng cho định dạng PNG và phím tắt mặc định Ctrl+Shift+E (không có từ 'phải'), nên tạm xếp priority 'should'.\",\n    \"Chưa nêu định dạng cuối cùng của ảnh xuất ra (PNG/PDF) và watermark được đóng vào ảnh ở thời điểm chụp hay thời điểm lưu/xuất.\",\n    \"Chưa nêu nơi lưu mặc định trên máy local (thư mục) và quy tắc đặt tên file ảnh.\",\n    \"Chưa nêu mã testcase và số bước được lấy từ đâu (nhập tay hay lấy từ testcase đang được chọn trong app).\",\n    \"Chưa nêu vị trí, font, kích thước và độ mờ của watermark.\",\n    \"Chưa nêu hành vi khi phím tắt bị trùng/xung đột với phím tắt của ứng dụng khác.\",\n    \"Chưa nêu hành vi khi người dùng chọn vùng rỗng hoặc quá nhỏ, hoặc hủy bỏ việc chọn vùng (cancel).\",\n    \"Chưa nêu thông báo/thông báo lỗi khi lưu ảnh thất bại (thiếu quyền ghi, đường dẫn không tồn tại).\",\n    \"Chưa nêu mức che mờ (blur) chuẩn không thể khôi phục lại được chữ đã che.\",\n    \"Chưa nêu giới hạn số bước hoàn tác tối đa (chỉ nêu tối thiểu 10 bước) và giới hạn số ảnh/thao tác chú thích tối đa.\"\n  ]\n}",
+      "json": {
+        "requirement_id": "REQ-EW-102",
+        "title": "Chụp và chú thích EVD",
+        "acceptance_criteria": [
+          {
+            "id": "AC-01",
+            "statement": "Hệ thống bắt đầu chụp khi người dùng bấm phím tắt toàn cục, với phím tắt mặc định là Ctrl+Shift+E.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "Người dùng bấm phím tắt toàn cục (mặc định Ctrl+Shift+E) để bắt đầu chụp."
+          },
+          {
+            "id": "AC-02",
+            "statement": "Trong vòng 3 giây kể từ lúc bấm phím tắt, overlay chọn vùng phải hiển thị trên màn hình đang có con trỏ chuột.",
+            "type": "non-functional",
+            "priority": "must",
+            "source_quote": "Trong vòng 3 giây tính từ lúc bấm phím tắt, overlay chọn vùng phải hiển thị trên màn hình đang có con trỏ."
+          },
+          {
+            "id": "AC-03",
+            "statement": "Hệ thống chỉ chụp đúng vùng người dùng chọn, hoặc chụp toàn bộ màn hình khi người dùng chọn rõ chế độ full-screen.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Hệ thống chỉ chụp vùng người dùng chọn hoặc toàn bộ màn hình khi người dùng chọn rõ chế độ full-screen"
+          },
+          {
+            "id": "AC-04",
+            "statement": "Hệ thống không được tự lưu ảnh toàn màn hình khi người dùng đang chọn vùng.",
+            "type": "security",
+            "priority": "must",
+            "source_quote": "không được tự lưu ảnh toàn màn hình khi người dùng đang chọn vùng"
+          },
+          {
+            "id": "AC-05",
+            "statement": "Sau khi chụp, ảnh phải hiển thị ngay trong cửa sổ chú thích.",
+            "type": "usability",
+            "priority": "must",
+            "source_quote": "Sau khi chụp, ảnh phải được hiển thị ngay trong cửa sổ chú thích"
+          },
+          {
+            "id": "AC-06",
+            "statement": "Cửa sổ chú thích cho phép vẽ khung đỏ, mũi tên, đánh số bước và che mờ (blur) vùng nhạy cảm.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "cho phép vẽ khung đỏ, mũi tên, đánh số bước và che mờ (blur) vùng nhạy cảm"
+          },
+          {
+            "id": "AC-07",
+            "statement": "Mỗi thao tác chú thích phải hoàn tác được tối thiểu 10 bước gần nhất.",
+            "type": "non-functional",
+            "priority": "must",
+            "source_quote": "Mỗi thao tác chú thích phải hoàn tác được tối thiểu 10 bước gần nhất."
+          },
+          {
+            "id": "AC-08",
+            "statement": "Ảnh xuất ra phải có watermark gồm mã testcase, số bước và ngày chụp theo định dạng YYYY-MM-DD.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Ảnh xuất ra phải có watermark gồm mã testcase, số bước và ngày chụp theo định dạng YYYY-MM-DD."
+          },
+          {
+            "id": "AC-09",
+            "statement": "Hệ thống hỗ trợ chụp trên mọi màn hình trong cấu hình nhiều màn hình.",
+            "type": "non-functional",
+            "priority": "should",
+            "source_quote": "Hỗ trợ chụp trên mọi màn hình trong cấu hình nhiều màn hình"
+          },
+          {
+            "id": "AC-10",
+            "statement": "Overlay chọn vùng phải xuất hiện trên đúng màn hình đang thao tác.",
+            "type": "usability",
+            "priority": "must",
+            "source_quote": "overlay phải xuất hiện trên đúng màn hình đang thao tác."
+          },
+          {
+            "id": "AC-11",
+            "statement": "Ảnh EVD được lưu dưới định dạng PNG.",
+            "type": "functional",
+            "priority": "should",
+            "source_quote": "Ảnh EVD lưu dưới định dạng PNG"
+          },
+          {
+            "id": "AC-12",
+            "statement": "Ảnh EVD chỉ được lưu trên máy local, không upload lên đám mây.",
+            "type": "security",
+            "priority": "must",
+            "source_quote": "chỉ lưu trên máy local. Lý do: yêu cầu NDA, không upload đám mây."
+          },
+          {
+            "id": "AC-13",
+            "statement": "Ảnh phải được lưu ngay sau khi người dùng bấm Lưu, không chờ xuất (export) ảnh.",
+            "type": "functional",
+            "priority": "must",
+            "source_quote": "Ảnh phải được lưu ngay sau khi người dùng bấm Lưu, không chờ export"
+          },
+          {
+            "id": "AC-14",
+            "statement": "Thời gian lưu ảnh tối đa là 1 giây cho ảnh kích thước 1920x1080.",
+            "type": "non-functional",
+            "priority": "must",
+            "source_quote": "thời gian lưu tối đa 1 giây cho ảnh 1920x1080"
+          },
+          {
+            "id": "AC-15",
+            "statement": "Phím tắt mặc định có thể được thay đổi trong phần cài đặt.",
+            "type": "functional",
+            "priority": "could",
+            "source_quote": "Phím tắt mặc định có thể thay đổi trong phần cài đặt."
+          }
+        ],
+        "unknowns": [
+          "Tài liệu không nêu mức bắt buộc rõ ràng cho định dạng PNG và phím tắt mặc định Ctrl+Shift+E (không có từ 'phải'), nên tạm xếp priority 'should'.",
+          "Chưa nêu định dạng cuối cùng của ảnh xuất ra (PNG/PDF) và watermark được đóng vào ảnh ở thời điểm chụp hay thời điểm lưu/xuất.",
+          "Chưa nêu nơi lưu mặc định trên máy local (thư mục) và quy tắc đặt tên file ảnh.",
+          "Chưa nêu mã testcase và số bước được lấy từ đâu (nhập tay hay lấy từ testcase đang được chọn trong app).",
+          "Chưa nêu vị trí, font, kích thước và độ mờ của watermark.",
+          "Chưa nêu hành vi khi phím tắt bị trùng/xung đột với phím tắt của ứng dụng khác.",
+          "Chưa nêu hành vi khi người dùng chọn vùng rỗng hoặc quá nhỏ, hoặc hủy bỏ việc chọn vùng (cancel).",
+          "Chưa nêu thông báo/thông báo lỗi khi lưu ảnh thất bại (thiếu quyền ghi, đường dẫn không tồn tại).",
+          "Chưa nêu mức che mờ (blur) chuẩn không thể khôi phục lại được chữ đã che.",
+          "Chưa nêu giới hạn số bước hoàn tác tối đa (chỉ nêu tối thiểu 10 bước) và giới hạn số ảnh/thao tác chú thích tối đa."
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "schemaOk": true
+      }
+    }
+  ]
+}

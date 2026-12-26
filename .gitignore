@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.tools/
+.work/
+.private/
+.commandcode/taste/
+.commandcode/settings.local.json

@@ -1,0 +1,28 @@
+{
+  "task": "P02",
+  "version": "v0",
+  "caseId": "BUG-001",
+  "gold": "capture",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v0_zero-shot.md",
+  "timestamp": "2026-12-26T07:48:31.303Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 6882,
+      "raw": "{\"report_id\": \"BUG-001\", \"category\": \"capture\"}",
+      "json": {
+        "report_id": "BUG-001",
+        "category": "capture"
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ]
+}

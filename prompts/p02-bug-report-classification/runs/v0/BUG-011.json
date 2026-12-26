@@ -1,0 +1,28 @@
+{
+  "task": "P02",
+  "version": "v0",
+  "caseId": "BUG-011",
+  "gold": "performance",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v0_zero-shot.md",
+  "timestamp": "2026-12-26T07:48:51.408Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 8937,
+      "raw": "{\"report_id\": \"BUG-011\", \"category\": \"performance\"}",
+      "json": {
+        "report_id": "BUG-011",
+        "category": "performance"
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ]
+}

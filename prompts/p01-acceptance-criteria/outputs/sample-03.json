@@ -1,0 +1,118 @@
+{
+  "requirement_id": "REQ-EW-103",
+  "title": "Xuất bằng chứng (EVD) ra folder và Excel",
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "statement": "Hệ thống đặt tên file ảnh xuất ra theo template cấu hình được {ProjectCode}_{TC_ID}_{StepNo}_{YYYYMMDD}_{Seq}.png (ví dụ JPX_TC_UT_001_02_20261226_01.png).",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "Tên file ảnh xuất ra phải theo template cấu hình được: {ProjectCode}_{TC_ID}_{StepNo}_{YYYYMMDD}_{Seq}.png, ví dụ JPX_TC_UT_001_02_20261226_01.png."
+    },
+    {
+      "id": "AC-02",
+      "statement": "Hệ thống lưu ảnh EVD xuất ra vào cấu trúc thư mục EVD/{Module}/{TC_ID}/.",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "Ảnh phải được lưu vào cấu trúc thư mục EVD/{Module}/{TC_ID}/."
+    },
+    {
+      "id": "AC-03",
+      "statement": "Khi Module chứa ký tự không hợp lệ trên Windows (\\ / : * ? \" < > |), hệ thống thay bằng dấu gạch dưới khi tạo thư mục.",
+      "type": "validation",
+      "priority": "should",
+      "source_quote": "Nếu Module chứa ký tự không hợp lệ trên Windows (\\ / : * ? \" < > |), hệ thống thay bằng dấu gạch dưới"
+    },
+    {
+      "id": "AC-04",
+      "statement": "Khi Module chứa ký tự không hợp lệ trên Windows và bị thay bằng dấu gạch dưới, hệ thống ghi log cảnh báo.",
+      "type": "usability",
+      "priority": "should",
+      "source_quote": "Nếu Module chứa ký tự không hợp lệ trên Windows (\\ / : * ? \" < > |), hệ thống thay bằng dấu gạch dưới và ghi log cảnh báo."
+    },
+    {
+      "id": "AC-05",
+      "statement": "Khi một testcase không có ảnh EVD nào, hệ thống tạo một dòng đánh dấu NO_EVIDENCE trong Excel evidence thay vì bỏ qua testcase đó.",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "Nếu một testcase không có ảnh EVD nào, khi xuất phải tạo một dòng đánh dấu NO_EVIDENCE trong Excel evidence thay vì bỏ qua testcase đó."
+    },
+    {
+      "id": "AC-06",
+      "statement": "Hệ thống chèn ảnh vào đúng dòng của testcase tương ứng trong file Excel evidence.",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "File Excel evidence phải chèn ảnh vào đúng dòng của testcase tương ứng"
+    },
+    {
+      "id": "AC-07",
+      "statement": "Hệ thống giữ nguyên tên sheet, style và công thức của template gốc trong file Excel evidence xuất ra.",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "giữ nguyên tên sheet, style, công thức của template gốc."
+    },
+    {
+      "id": "AC-08",
+      "statement": "Hệ thống thu nhỏ ảnh nhúng trong Excel để hiển thị trong ô tối đa 640x480 px nhưng vẫn giữ tỷ lệ.",
+      "type": "non-functional",
+      "priority": "must",
+      "source_quote": "Ảnh nhúng trong Excel phải được thu nhỏ để hiển thị trong ô tối đa 640x480 px nhưng vẫn giữ tỷ lệ"
+    },
+    {
+      "id": "AC-09",
+      "statement": "Hệ thống không thay đổi file ảnh gốc khi nhúng ảnh vào Excel.",
+      "type": "functional",
+      "priority": "must",
+      "source_quote": "file ảnh gốc không bị thay đổi."
+    },
+    {
+      "id": "AC-10",
+      "statement": "Khi xuất folder, hệ thống nén ảnh lớn hơn 2 MB xuống tối đa 2 MB (PNG hoặc JPEG).",
+      "type": "non-functional",
+      "priority": "must",
+      "source_quote": "Ảnh lớn hơn 2 MB khi xuất folder phải được nén xuống tối đa 2 MB (PNG hoặc JPEG)"
+    },
+    {
+      "id": "AC-11",
+      "statement": "Khi xuất folder có ảnh lớn hơn 2 MB được nén, hệ thống ghi log.",
+      "type": "usability",
+      "priority": "must",
+      "source_quote": "Ảnh lớn hơn 2 MB khi xuất folder phải được nén xuống tối đa 2 MB (PNG hoặc JPEG) và ghi log."
+    },
+    {
+      "id": "AC-12",
+      "statement": "File Excel xuất ra mở được trên Microsoft Excel 2016 trở lên mà không có cảnh báo sửa file.",
+      "type": "non-functional",
+      "priority": "must",
+      "source_quote": "Excel xuất ra phải mở được trên Microsoft Excel 2016 trở lên"
+    },
+    {
+      "id": "AC-13",
+      "statement": "File Excel xuất ra mở được trên LibreOffice Calc mà không có cảnh báo sửa file.",
+      "type": "non-functional",
+      "priority": "must",
+      "source_quote": "LibreOffice Calc mà không có cảnh báo sửa file."
+    },
+    {
+      "id": "AC-14",
+      "statement": "Hệ thống chạy quá trình xuất local, không gửi dữ liệu ra ngoài.",
+      "type": "security",
+      "priority": "should",
+      "source_quote": "Quá trình xuất chạy local, không gửi dữ liệu ra ngoài."
+    }
+  ],
+  "unknowns": [
+    "Chưa nêu cách xác định các giá trị ProjectCode, TC_ID, StepNo, Seq (lấy từ đâu, quy tắc số chữ số của StepNo/Seq) ngoài ví dụ JPX_TC_UT_001_02_20261226_01.png.",
+    "Chưa nêu template tên file 'cấu hình được' nằm ở đâu, cấu hình như thế nào và cách xử lý Seq khi xuất lại nhiều lần hoặc trùng tên.",
+    "Chưa nêu trường dữ liệu nào xác định Module.",
+    "Chưa nêu định dạng và vị trí file log cho cảnh báo thay ký tự Module và cảnh báo nén ảnh >2 MB.",
+    "Chưa nêu chi tiết cách nén ảnh >2 MB (chất lượng/tỷ lệ nén, chọn PNG hay JPEG) và nén trước hay sau khi nhúng vào Excel.",
+    "Chưa nêu cách bố trí ảnh khi một testcase có nhiều ảnh hoặc nhiều step trên cùng một dòng Excel.",
+    "Chưa nêu định dạng cụ thể của dòng NO_EVIDENCE (ghi vào cột nào, ngoài chữ NO_EVIDENCE còn gì).",
+    "Chưa nêu cách xử lý khi template Excel không có sheet hoặc dòng tương ứng với testcase cần xuất.",
+    "Chưa nêu giới hạn dung lượng file Excel sau khi nhúng ảnh.",
+    "Chưa rõ yêu cầu 'file ảnh gốc không bị thay đổi' có áp dụng cả với ảnh >2 MB khi xuất folder hay không (nén tạo bản sao hay ghi đè).",
+    "Quy tắc thay ký tự không hợp lệ của Module và ghi log cảnh báo (AC-03, AC-04) không dùng từ bắt buộc nên tạm xếp priority 'should'; cần xác nhận mức cam kết.",
+    "Yêu cầu chạy local, không gửi dữ liệu ra ngoài (AC-14) không dùng từ bắt buộc nên tạm xếp priority 'should'; cần xác nhận mức cam kết."
+  ]
+}

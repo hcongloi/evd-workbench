@@ -1,0 +1,77 @@
+{
+  "task": "P01 — Instruction & context design",
+  "generatedAt": "2026-12-26T07:48:12.641Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "prompt": "prompts/p01-acceptance-criteria/prompt.md",
+  "retryPolicy": "max 1 retry với đúng lỗi validator; tối đa 2 attempts; không gửi lại prompt y hệt",
+  "total": 5,
+  "passed": 5,
+  "schemaValidRate": 1,
+  "items": [
+    {
+      "input": "docs/requirements/REQ-EW-101-testcase-import.md",
+      "output": "prompts/p01-acceptance-criteria/outputs/sample-01.json",
+      "requirementId": "REQ-EW-101-",
+      "title": "Nhập testcase từ file Excel/CSV vào EVD Workbench",
+      "acCount": 14,
+      "unknownCount": 11,
+      "ok": true,
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 23974,
+      "errors": []
+    },
+    {
+      "input": "docs/requirements/REQ-EW-102-evd-capture.md",
+      "output": "prompts/p01-acceptance-criteria/outputs/sample-02.json",
+      "requirementId": "REQ-EW-102-",
+      "title": "Chụp và chú thích EVD",
+      "acCount": 15,
+      "unknownCount": 10,
+      "ok": true,
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 38492,
+      "errors": []
+    },
+    {
+      "input": "docs/requirements/REQ-EW-103-evidence-export.md",
+      "output": "prompts/p01-acceptance-criteria/outputs/sample-03.json",
+      "requirementId": "REQ-EW-103-",
+      "title": "Xuất bằng chứng (EVD) ra folder và Excel",
+      "acCount": 14,
+      "unknownCount": 12,
+      "ok": true,
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 35843,
+      "errors": []
+    },
+    {
+      "input": "docs/requirements/REQ-EW-104-glossary-translation.md",
+      "output": "prompts/p01-acceptance-criteria/outputs/sample-04.json",
+      "requirementId": "REQ-EW-104-",
+      "title": "Glossary và dịch tài liệu JP→VI nhất quán",
+      "acCount": 16,
+      "unknownCount": 8,
+      "ok": true,
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 165215,
+      "errors": []
+    },
+    {
+      "input": "docs/requirements/REQ-EW-105-testcase-status.md",
+      "output": "prompts/p01-acceptance-criteria/outputs/sample-05.json",
+      "requirementId": "REQ-EW-105-",
+      "title": "Theo dõi trạng thái testcase và báo cáo tiến độ",
+      "acCount": 22,
+      "unknownCount": 14,
+      "ok": true,
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 141567,
+      "errors": []
+    }
+  ]
+}

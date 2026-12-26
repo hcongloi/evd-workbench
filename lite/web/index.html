@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'self' blob:; object-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="data:," />
+  <title>EVD Workbench Lite — Offline (local-only)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">EW</div>
+      <div>
+        <h1>EVD Workbench <span class="lite">Lite</span></h1>
+        <div class="brand-sub">Offline · xử lý 100% trong trình duyệt · không gửi dữ liệu ra ngoài</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="badge badge-safe" id="offlineBadge" title="CSP chặn connect-src; không fetch/XHR/WebSocket; thư viện nằm cùng origin">🔒 Offline only</span>
+      <label class="inline-field">Project code
+        <input type="text" id="projectCode" maxlength="24" spellcheck="false" />
+      </label>
+      <span class="badge badge-muted" id="saveBadge">đã lưu local</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Chức năng">
+    <button type="button" class="tab-btn active" data-tab="docs">📂 Tài liệu &amp; Dịch</button>
+    <button type="button" class="tab-btn" data-tab="cases">🧪 Testcase</button>
+    <button type="button" class="tab-btn" data-tab="evd">📸 EVD Capture</button>
+    <button type="button" class="tab-btn" data-tab="glossary">📖 Glossary</button>
+    <button type="button" class="tab-btn" data-tab="data">📦 Dữ liệu &amp; Xuất</button>
+  </nav>
+
+  <main class="main">
+    <!-- ================= DOCS & TRANSLATION ================= -->
+    <section id="tab-docs" class="tab-panel active">
+      <div class="docs-layout">
+        <aside class="file-pane card" id="dropZone">
+          <div class="pane-head">
+            <h2>Thư mục dự án</h2>
+            <div class="pane-actions">
+              <button type="button" class="btn btn-primary btn-small" id="btnPickFolder" title="Mở thư mục dự án (Edge/Chrome)">📁 Mở thư mục</button>
+              <button type="button" class="btn btn-ghost btn-small" id="btnPickFiles" title="Chọn nhiều file">+ File</button>
+            </div>
+          </div>
+          <p class="hint">Chọn thư mục dự án dạng <code>Project/00_ユーザー要件 · 10_要件定義 · 50_単体テスト · 60_結合テスト</code>, hoặc kéo-thả file/thư mục (Excel, Word, PDF, CSV, txt...). Mọi xử lý local, không upload.</p>
+          <div class="file-stats" id="fileStats">Chưa có file nào</div>
+          <div class="file-tree" id="fileTree" aria-label="Cây file"></div>
+          <div class="drop-overlay" id="dropOverlay">Thả file / thư mục vào đây</div>
+        </aside>
+
+        <section class="viewer-pane card">
+          <div class="pane-head viewer-head">
+            <div class="min0">
+              <h2 id="docTitle">Chọn một file để xem</h2>
+              <div class="file-meta" id="docMeta">—</div>
+            </div>
+            <div class="seg" id="viewModeSwitch" hidden>
+              <button type="button" class="seg-btn active" data-view-mode="preview">Xem tài liệu</button>
+              <button type="button" class="seg-btn" data-view-mode="translate">Dịch JP→VI</button>
+            </div>
+          </div>
+          <div id="viewerEmpty" class="empty-state">
+            <div class="empty-icon">📄</div>
+            <p><b>Bắt đầu:</b> bấm <b>Mở thư mục</b> hoặc <b>+ File</b> ở cột trái.</p>
+            <p class="hint">Hỗ trợ xem Excel (.xlsx/.xls), Word (.docx), PDF, CSV (UTF-8/Shift-JIS), txt/md, ảnh. Excel/CSV có thể nhập làm testcase. Word/txt có thể dịch JP→VI theo glossary.</p>
+          </div>
+          <div id="viewerPreview" class="viewer-content" hidden></div>
+          <div id="viewerTranslate" class="viewer-content" hidden>
+            <div class="translate-note">Không gọi dịch máy/AI online. Bạn dịch tay với gợi ý thuật ngữ từ glossary local; từ chưa có trong glossary được đánh dấu “term mới”.</div>
+            <div class="translate-layout">
+              <div>
+                <div class="row toolbar-row">
+                  <button type="button" class="btn btn-ghost btn-small" id="btnAddManualBlock">➕ Thêm đoạn dán tay</button>
+                  <button type="button" class="btn btn-ghost btn-small" id="btnExportTranslationMd">⬇ Xuất Markdown</button>
+                </div>
+                <div id="translationBlocks" class="translation-blocks"></div>
+              </div>
+              <aside class="newterms-box">
+                <h3>Term mới (chưa có glossary)</h3>
+                <div id="newTermsBox" class="newterms-list"><span class="muted">—</span></div>
+                <p class="hint">Bấm vào một term để thêm nhanh vào glossary.</p>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= TESTCASES ================= -->
+    <section id="tab-cases" class="tab-panel">
+      <div class="card pane-card">
+        <div class="pane-head">
+          <div>
+            <h2>Testcase UT/IT</h2>
+            <div class="hint">Nhập từ file Excel/CSV đã mở ở tab <b>Tài liệu</b> (chọn sheet → <b>Nhập làm testcase</b>). Trạng thái lưu local tự động.</div>
+          </div>
+          <div class="pane-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="btnExportCasesCsv">⬇ Xuất CSV tiến độ</button>
+            <button type="button" class="btn btn-danger btn-small" id="btnClearCases">Xóa toàn bộ testcase</button>
+          </div>
+        </div>
+        <div class="filters">
+          <input type="search" id="caseSearch" placeholder="Tìm TC ID / module / bước / mong đợi…" />
+          <select id="filterModule"><option value="">Tất cả module</option></select>
+          <select id="filterType"><option value="">Tất cả loại</option><option value="UT">UT</option><option value="IT">IT</option><option value="Khác">Khác</option></select>
+          <select id="filterStatus">
+            <option value="">Tất cả trạng thái</option>
+            <option value="chua_doc">Chưa đọc</option>
+            <option value="dang_test">Đang test</option>
+            <option value="pass">Pass</option>
+            <option value="fail">Fail</option>
+            <option value="blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="stats-row" id="caseStats"></div>
+        <div class="table-wrap" id="casesTableWrap">
+          <div class="empty-state small"><p>Chưa có testcase. Mở file Excel/CSV ở tab <b>Tài liệu &amp; Dịch</b> rồi bấm <b>Nhập làm testcase</b>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVD CAPTURE ================= -->
+    <section id="tab-evd" class="tab-panel">
+      <div class="evd-layout">
+        <aside class="card evd-left">
+          <h2>Chụp EVD</h2>
+          <p class="hint">Chụp màn hình/cửa sổ qua trình duyệt (bạn sẽ chọn nguồn chia sẻ), hoặc mở ảnh chụp sẵn để chú thích.</p>
+          <label class="field-label">Testcase
+            <select id="evdTcSelect"></select>
+          </label>
+          <div id="evdManualWrap" hidden>
+            <label class="field-label">Mã testcase (nhập tay)
+              <input type="text" id="evdManualTc" placeholder="TC_UT_001" />
+            </label>
+            <label class="field-label">Module
+              <input type="text" id="evdManualModule" placeholder="Login" />
+            </label>
+          </div>
+          <div class="two-col">
+            <label class="field-label">Step
+              <input type="number" id="evdStep" min="1" value="1" />
+            </label>
+            <label class="field-label">Ghi chú
+              <input type="text" id="evdNote" placeholder="ghi chú ngắn" />
+            </label>
+          </div>
+          <div class="evd-capture-buttons">
+            <button type="button" class="btn btn-primary" id="btnCapture">📷 Chụp màn hình</button>
+            <button type="button" class="btn btn-ghost" id="btnPickEvdImage">🖼 Mở ảnh có sẵn</button>
+          </div>
+          <div class="hint" id="evdCaptureHelp">Chụp xong ảnh hiện ở vùng bên phải để chú thích + lưu.</div>
+          <div class="watermark-preview" id="watermarkPreview"></div>
+          <div class="evd-totals" id="evdStats">0 ảnh EVD</div>
+        </aside>
+
+        <section class="card evd-editor">
+          <div class="evd-toolbar">
+            <div class="tool-group" role="group" aria-label="Công cụ chú thích">
+              <button type="button" class="tool-btn active" data-tool="rect" title="Khung đỏ">▭</button>
+              <button type="button" class="tool-btn" data-tool="arrow" title="Mũi tên">➔</button>
+              <button type="button" class="tool-btn" data-tool="number" title="Số bước">①</button>
+              <button type="button" class="tool-btn" data-tool="text" title="Chữ">T</button>
+              <button type="button" class="tool-btn" data-tool="blur" title="Che mờ">▒</button>
+              <button type="button" class="tool-btn" data-tool="crop" title="Cắt ảnh">✂</button>
+            </div>
+            <input type="text" id="evdTextInput" placeholder="Nội dung chữ (cho công cụ T)" maxlength="80" />
+            <div class="tool-group">
+              <button type="button" class="btn btn-ghost btn-small" id="btnUndo">↶ Undo</button>
+              <button type="button" class="btn btn-ghost btn-small" id="btnClearAnno">Xóa chú thích</button>
+              <button type="button" class="btn btn-ghost btn-small" id="btnRestoreBase">Khôi phục gốc</button>
+            </div>
+            <div class="tool-group right">
+              <button type="button" class="btn btn-primary btn-small" id="btnSaveEvd">💾 Lưu EVD</button>
+              <button type="button" class="btn btn-ghost btn-small" id="btnResetEditor">Bỏ ảnh</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <div class="canvas-empty" id="canvasEmpty">📷 Chưa có ảnh — bấm “Chụp màn hình” hoặc “Mở ảnh có sẵn”.</div>
+            <canvas id="evdCanvas" hidden></canvas>
+          </div>
+          <div class="hint" id="evdEditorHint">Công cụ đang chọn: <b>Khung đỏ</b>. Kéo chuột trên ảnh để vẽ; Undo để xóa nét vừa vẽ.</div>
+        </section>
+      </div>
+
+      <div class="card gallery-card">
+        <div class="pane-head">
+          <div><h2>Thư viện EVD</h2><div class="hint">Ảnh chỉ nằm trong phiên này (không upload, không lưu localStorage). Xuất ZIP/ngay để giữ lại.</div></div>
+          <div class="pane-actions">
+            <button type="button" class="btn btn-primary btn-small" id="btnExportZipEvdTab">📦 Xuất ZIP EVD</button>
+          </div>
+        </div>
+        <div id="evdGallery" class="evd-gallery"><div class="empty-state small"><p>Chưa có ảnh EVD nào.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section id="tab-glossary" class="tab-panel">
+      <div class="card pane-card">
+        <div class="pane-head">
+          <div>
+            <h2>Glossary JP→VI</h2>
+            <div class="hint">Thuật ngữ local cho dịch tài liệu (cột CSV: <code>term_ja, term_vi, keep_as_is, note</code>).</div>
+          </div>
+          <div class="pane-actions">
+            <button type="button" class="btn btn-ghost btn-small" id="btnImportGlossary">⬆ Nhập CSV</button>
+            <button type="button" class="btn btn-ghost btn-small" id="btnExportGlossary">⬇ Xuất CSV</button>
+            <button type="button" class="btn btn-ghost btn-small" id="btnResetGlossary">Khôi phục mặc định</button>
+          </div>
+        </div>
+        <div class="glossary-add">
+          <input type="text" id="gTermJa" placeholder="term_ja (tiếng Nhật)" />
+          <input type="text" id="gTermVi" placeholder="term_vi" />
+          <label class="check-inline"><input type="checkbox" id="gKeep" /> keep_as_is</label>
+          <input type="text" id="gNote" placeholder="note (tuỳ chọn)" />
+          <button type="button" class="btn btn-primary btn-small" id="btnAddGlossary">+ Thêm</button>
+        </div>
+        <div class="table-wrap" id="glossaryTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- ================= DATA & EXPORT ================= -->
+    <section id="tab-data" class="tab-panel">
+      <div class="two-panel">
+        <div class="card pane-card">
+          <h2>Cài đặt project &amp; quy tắc đặt tên</h2>
+          <label class="field-label">Project code
+            <input type="text" id="setProjectCode" maxlength="24" placeholder="JPX" />
+          </label>
+          <label class="field-label">Tên project
+            <input type="text" id="setProjectName" maxlength="120" placeholder="Project" />
+          </label>
+          <label class="field-label">Template tên file EVD
+            <input type="text" id="setTemplate" maxlength="160" />
+          </label>
+          <p class="hint">Biến: <code>{ProjectCode}</code> <code>{Module}</code> <code>{TC_ID}</code> <code>{StepNo}</code> (2 chữ số) <code>{Step}</code> <code>{YYYYMMDD}</code> <code>{Seq}</code> (2 chữ số). Ký tự cấm Windows sẽ thay bằng <code>_</code>.</p>
+          <div class="template-preview" id="templatePreview"></div>
+        </div>
+
+        <div class="card pane-card">
+          <h2>Xuất &amp; sao lưu</h2>
+          <div class="export-grid">
+            <button type="button" class="btn btn-primary" id="btnExportZip">📦 Xuất ZIP EVD (ảnh + CSV + HTML)</button>
+            <button type="button" class="btn btn-ghost" id="btnExportCasesCsv2">⬇ Xuất CSV tiến độ testcase</button>
+            <button type="button" class="btn btn-ghost" id="btnExportReportHtml">🧾 Xuất báo cáo HTML (nhúng ảnh)</button>
+            <button type="button" class="btn btn-ghost" id="btnExportTranslations">📝 Xuất bản dịch JP→VI (Markdown)</button>
+            <button type="button" class="btn btn-ghost" id="btnExportBackup">💾 Sao lưu toàn bộ (JSON + ảnh)</button>
+            <button type="button" class="btn btn-ghost" id="btnImportBackup">📥 Nhập bản sao lưu JSON</button>
+            <button type="button" class="btn btn-danger" id="btnWipe">🧹 Xóa dữ liệu phiên &amp; local</button>
+          </div>
+          <div class="data-summary" id="dataSummary"></div>
+        </div>
+      </div>
+
+      <div class="card pane-card">
+        <h2>Chính sách bảo mật / kiểm chứng offline</h2>
+        <ul class="policy-list">
+          <li><b>Không có request mạng:</b> trang đặt CSP <code>connect-src 'none'</code>; toàn bộ JS/CSS/worker/thư viện nằm cùng origin GitHub Pages, không CDN/font/ảnh ngoài.</li>
+          <li><b>Không upload tài liệu:</b> Excel/Word/PDF/CSV chỉ được đọc bằng API file của trình duyệt và xử lý trong bộ nhớ tab; đóng tab là mất dữ liệu chưa xuất.</li>
+          <li><b>Lưu local có chủ đích:</b> trạng thái testcase, glossary, bản dịch, cài đặt được lưu trong <code>localStorage</code> của đúng trình duyệt này; ảnh EVD chỉ ở bộ nhớ phiên (xuất ZIP/JSON để giữ).</li>
+          <li><b>Không dịch máy online:</b> dịch JP→VI là gợi ý glossary local + bạn dịch tay.</li>
+          <li><b>Thư viện offline:</b> SheetJS (xlsx, Apache-2.0), Mammoth (docx, BSD-2), JSZip (MIT) — bản min nằm trong <code>vendor/</code> của repo, license kèm theo.</li>
+          <li><b>Giới hạn:</b> chụp màn hình dùng quyền chia sẻ của trình duyệt (mỗi lần chụp bạn chọn màn hình/cửa sổ); nội dung chống chụp/DRM có thể không hiển thị.</li>
+        </ul>
+        <p class="hint">Kiểm chứng kỹ thuật: grep <code>fetch(|XMLHttpRequest|WebSocket|sendBeacon|http://|https://</code> trong <code>js/</code> — không có request; form không có action (xử lý bằng JS).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- hidden inputs -->
+  <input type="file" id="fileInput" multiple hidden />
+  <input type="file" id="folderInput" webkitdirectory hidden />
+  <input type="file" id="glossaryInput" accept=".csv,.tsv,.txt" hidden />
+  <input type="file" id="backupInput" accept=".json,application/json" hidden />
+  <input type="file" id="evdImageInput" accept="image/*" hidden />
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot" class="modal-root" hidden></div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/glossary.js"></script>
+  <script src="js/docs.js"></script>
+  <script src="js/testcases.js"></script>
+  <script src="js/evd.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

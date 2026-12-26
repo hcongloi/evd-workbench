@@ -1,0 +1,28 @@
+{
+  "task": "P02",
+  "version": "v0",
+  "caseId": "BUG-009",
+  "gold": "ui_ux",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v0_zero-shot.md",
+  "timestamp": "2026-12-26T07:48:42.470Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 6037,
+      "raw": "{\"report_id\": \"BUG-009\", \"category\": \"ui_ux\"}",
+      "json": {
+        "report_id": "BUG-009",
+        "category": "ui_ux"
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ]
+}

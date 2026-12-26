@@ -1,0 +1,28 @@
+{
+  "task": "P02",
+  "version": "v0",
+  "caseId": "BUG-004",
+  "gold": "import_export",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v0_zero-shot.md",
+  "timestamp": "2026-12-26T07:48:34.086Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 4755,
+      "raw": "{\"report_id\": \"BUG-004\", \"category\": \"import_export\"}",
+      "json": {
+        "report_id": "BUG-004",
+        "category": "import_export"
+      },
+      "validation": {
+        "ok": true,
+        "errors": []
+      }
+    }
+  ]
+}

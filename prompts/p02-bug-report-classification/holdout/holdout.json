@@ -1,0 +1,68 @@
+{
+  "version": "holdout-v1",
+  "frozen": true,
+  "description": "Tập holdout cố định 12 bug report của EVD Workbench, gán nhãn thủ công (gold). Không sửa sau khi chốt để so sánh các phiên bản prompt.",
+  "labels": ["capture", "import_export", "naming_storage", "ui_ux", "performance", "other"],
+  "cases": [
+    {
+      "id": "BUG-001",
+      "category": "capture",
+      "text": "Bấm phím tắt chụp (Ctrl+Shift+E) thì overlay chọn vùng hiện ra trên màn hình chính, nhưng khi con trỏ đang ở màn hình phụ thì không chọn vùng bên đó được — vẽ xong lại chụp nhầm sang màn hình chính."
+    },
+    {
+      "id": "BUG-002",
+      "category": "capture",
+      "text": "Trong cửa sổ chú thích ảnh EVD, công cụ đánh số bước đặt số lệch ra ngoài khung đỏ mình vừa vẽ; ngoài ra watermark thiếu mã testcase, chỉ có ngày."
+    },
+    {
+      "id": "BUG-003",
+      "category": "import_export",
+      "text": "Import file .xlsx có cột「期待結果」nhưng app báo thiếu cột 'Kết quả mong đợi' và từ chối import."
+    },
+    {
+      "id": "BUG-004",
+      "category": "import_export",
+      "text": "Xuất Excel evidence xong, ảnh của TC_UT_005 bị chèn vào dòng TC_UT_006; style ô tiêu đề và tên sheet 'Evidence' cũng bị mất."
+    },
+    {
+      "id": "BUG-005",
+      "category": "import_export",
+      "text": "Xuất folder EVD thì các testcase chưa chụp ảnh bị bỏ qua hoàn toàn, không thấy dòng NO_EVIDENCE trong file Excel xuất ra."
+    },
+    {
+      "id": "BUG-006",
+      "category": "naming_storage",
+      "text": "Ảnh EVD lưu với tên TC_UT_001.png (thiếu ProjectCode, số bước, ngày); chụp lại lần hai cho đúng step đó thì file cũ bị ghi đè."
+    },
+    {
+      "id": "BUG-007",
+      "category": "naming_storage",
+      "text": "Module tên 'EC/UI' làm xuất folder EVD bị lỗi tạo thư mục; app báo lỗi đường dẫn, không thấy ảnh nào được lưu."
+    },
+    {
+      "id": "BUG-008",
+      "category": "ui_ux",
+      "text": "Danh sách testcase ở màn hình 1366x768: cột 'Bước thực hiện' bị cắt chữ, tooltip tiếng Nhật hiển thị ngược thứ tự ký tự; nút Lưu bị tràn ra ngoài khung."
+    },
+    {
+      "id": "BUG-009",
+      "category": "ui_ux",
+      "text": "Chữ tiếng Nhật trong màn hình Glossary hiển thị thành các ô vuông (tofu) trên Windows 10; chữ tiếng Việt thì bình thường. Dữ liệu trong file CSV vẫn đúng."
+    },
+    {
+      "id": "BUG-010",
+      "category": "performance",
+      "text": "Project có 1.000 testcase: mỗi lần chuyển trạng thái pass/fail phải chờ 3–4 giây mới thấy cập nhật, lọc theo Module mất khoảng 5 giây."
+    },
+    {
+      "id": "BUG-011",
+      "category": "performance",
+      "text": "Khi lưu 50 ảnh EVD liên tiếp, CPU lên 100% và app treo khoảng 15 giây, sau đó mới lưu xong."
+    },
+    {
+      "id": "BUG-012",
+      "category": "other",
+      "text": "Mình muốn app có thêm chế độ dark mode và phím tắt mở nhanh bảng dự án; hiện chưa có nên đây là đề xuất tính năng mới."
+    }
+  ]
+}

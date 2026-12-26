@@ -1,0 +1,6 @@
+term_ja,term_vi,keep_as_is,note
+ログイン画面,màn hình đăng nhập,false,
+ダッシュボード画面,màn hình dashboard,false,
+該当データなし,không có dữ liệu phù hợp,false,
+文字化け,lỗi hiển thị ký tự (mojibake),false,
+二重出力,xuất trùng 2 lần,false,
