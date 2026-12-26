@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — offline JP→VI glossary */
+/* KenshoBento — offline JP→VI glossary */
 (function () {
   const EVD = window.EVD;
 

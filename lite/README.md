@@ -1,4 +1,4 @@
-# EVD Workbench Lite
+# KenshoBento
 
 Web app tĩnh chạy hoàn toàn trong trình duyệt — không cài đặt, không upload dữ liệu, không gọi mạng.
 

@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — screen capture, annotation canvas, EVD library and export */
+/* KenshoBento — screen capture, annotation canvas, EVD library and export */
 (function () {
   const EVD = window.EVD;
   const $ = EVD.$;
@@ -618,8 +618,8 @@
   .evd-fig img{width:100%;display:block;border-bottom:1px solid #e6edf3;background:#eef3f6}
   .evd-fig figcaption{padding:8px 10px;font-size:12px;color:#35495b} .muted{color:#6b7f90} code{font-family:Consolas,monospace;font-size:11px}
 </style></head><body><div class="wrap">
-  <h1>Báo cáo EVD — ${esc(p.name || 'EVD Workbench')}</h1>
-  <div class="meta">Project code: <b>${esc(p.code || '')}</b> · Xuất lúc ${esc(new Date().toLocaleString('vi-VN'))} · Ẩm thị local-only (EVD Workbench Lite)</div>
+  <h1>Báo cáo EVD — ${esc(p.name || 'KenshoBento')}</h1>
+  <div class="meta">Project code: <b>${esc(p.code || '')}</b> · Xuất lúc ${esc(new Date().toLocaleString('vi-VN'))} · Xuất local-only (KenshoBento)</div>
   <div class="cards">
     <div class="card">Testcase<b>${cases.length}</b></div>
     <div class="card">Ảnh EVD<b>${evds.length}</b></div>
@@ -665,7 +665,7 @@
     zip.file('evidence-report.html', html);
     const md = EVD.buildTranslationMd ? EVD.buildTranslationMd(null) : null;
     if (md) zip.file('translations.md', md);
-    zip.file('README.txt', `EVD Workbench Lite — gói xuất local\nProject: ${EVD.state.project.code || ''} ${EVD.state.project.name || ''}\nThời gian: ${new Date().toISOString()}\n\nGồm:\n- EVD/<Module>/<TC_ID>/*.png (ảnh EVD đã chú thích + watermark)\n- evidence-report.csv / evidence-report.html (mở HTML để xem ảnh theo đường dẫn tương đối)\n- testcase-progress.csv\n- translations.md (nếu có bản dịch)\n`);
+    zip.file('README.txt', `KenshoBento — gói xuất local\nProject: ${EVD.state.project.code || ''} ${EVD.state.project.name || ''}\nThời gian: ${new Date().toISOString()}\n\nGồm:\n- EVD/<Module>/<TC_ID>/*.png (ảnh EVD đã chú thích + watermark)\n- evidence-report.csv / evidence-report.html (mở HTML để xem ảnh theo đường dẫn tương đối)\n- testcase-progress.csv\n- translations.md (nếu có bản dịch)\n`);
     try {
       EVD.toast('Đang tạo ZIP…');
       const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });

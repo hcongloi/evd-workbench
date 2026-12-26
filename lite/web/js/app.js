@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — bootstrap, navigation, settings, backup/restore */
+/* KenshoBento — bootstrap, navigation, settings, backup/restore */
 (function () {
   const EVD = window.EVD;
   const $ = EVD.$;
@@ -6,7 +6,7 @@
   function defaultProject() {
     return {
       code: 'JPX',
-      name: 'EVD Workbench Project',
+      name: 'KenshoBento Project',
       template: '{ProjectCode}_{TC_ID}_{StepNo}_{YYYYMMDD}_{Seq}',
     };
   }
@@ -135,7 +135,7 @@
   function exportBackup() {
     const st = EVD.state;
     const payload = {
-      app: 'evd-workbench-lite',
+      app: 'kenshobento',
       version: 1,
       exportedAt: new Date().toISOString(),
       project: st.project,
@@ -153,7 +153,7 @@
     reader.onload = () => {
       try {
         const data = JSON.parse(String(reader.result || '{}').replace(/^\ufeff/, ''));
-        if (!data || data.app !== 'evd-workbench-lite') throw new Error('Không đúng định dạng backup EVD Workbench Lite');
+        if (!data || !['evd-workbench-lite', 'kenshobento'].includes(data.app)) throw new Error('Không đúng định dạng backup KenshoBento');
         if (data.project) EVD.state.project = Object.assign(defaultProject(), data.project);
         EVD.state.glossary = Array.isArray(data.glossary) && data.glossary.length ? data.glossary : EVD.defaultGlossary();
         EVD.state.testcases = Array.isArray(data.testcases) ? data.testcases : [];

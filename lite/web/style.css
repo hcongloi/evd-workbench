@@ -50,7 +50,7 @@ code { font-family: "Cascadia Mono", Consolas, "Courier New", monospace; backgro
   box-shadow: 0 3px 0 #084a59;
 }
 .brand h1 { font-size: 19px; letter-spacing: -0.2px; white-space: nowrap; }
-.brand h1 .lite { color: var(--accent); font-weight: 800; }
+.brand h1 .brand-accent { color: var(--accent); font-weight: 800; }
 .brand-sub { font-size: 11.5px; color: var(--mute); margin-top: 1px; }
 .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
 .inline-field { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mute); font-weight: 600; }

@@ -7,7 +7,7 @@ Mock project cho công cụ hỗ trợ tester dự án outsource Nhật:
 - chụp, chú thích EVD theo testcase/step,
 - xuất bằng chứng EVD dạng folder ảnh + báo cáo.
 
-## EVD Workbench Lite — web app offline
+## KenshoBento — web app offline
 
 **https://hcongloi.github.io/evd-workbench/**
 
@@ -27,7 +27,7 @@ Web app tĩnh chạy hoàn toàn phía trình duyệt (client-side only): không
 docs/                tài liệu mock project, requirement mẫu, hướng dẫn skill/agent
 prompts/             bài thực hành prompt P01–P03: prompt, output, holdout, attack cases, kết quả & validator
 tools/               runner gọi prompt headless, validator
-lite/                EVD Workbench Lite — nguồn web tĩnh, sample, README, screenshot
+lite/                KenshoBento — nguồn web tĩnh, sample, README, screenshot
 ```
 
 ## Kết quả kiểm chứng (`prompts/`)
@@ -54,7 +54,7 @@ npm run validate       # validate lại toàn bộ output đã lưu (không gọ
 
 Model ghim cho các lần chạy: `deepseek/deepseek-v4.1-flash` (flag `-m`).
 
-## Thư viện offline của Lite
+## Thư viện offline của KenshoBento
 
 Đóng gói sẵn trong `lite/web/vendor/` kèm license:
 

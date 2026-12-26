@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — utilities (offline, no network APIs) */
+/* KenshoBento — utilities (offline, no network APIs) */
 (function () {
   const EVD = (window.EVD = window.EVD || {});
 

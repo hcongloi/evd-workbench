@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "EVD Workbench — mock project: tài liệu yêu cầu, prompt P01–P03, validator, tooling và web app EVD Workbench Lite.",
+  "description": "EVD Workbench — mock project: tài liệu yêu cầu, prompt P01–P03, validator, tooling và web app KenshoBento.",
   "scripts": {
     "validate": "node tools/validate-all.mjs",
     "run:p01": "node tools/run-p01.mjs",

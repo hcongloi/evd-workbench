@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — project files, document viewer and JP→VI translation workspace */
+/* KenshoBento — project files, document viewer and JP→VI translation workspace */
 (function () {
   const EVD = window.EVD;
   const $ = EVD.$;
@@ -536,7 +536,7 @@
         if (window.showDirectoryPicker) {
           const dir = await window.showDirectoryPicker({ mode: 'read' });
           const items = await walkDirectoryHandle(dir, '');
-          if (EVD.state.project.name === 'EVD Workbench Project') {
+          if (EVD.state.project.name === 'KenshoBento Project') {
             EVD.state.project.name = dir.name;
             if (EVD.syncProjectInputs) EVD.syncProjectInputs();
             EVD.saveLocal();
@@ -555,7 +555,7 @@
       e.target.value = '';
       const items = files.map((file) => ({ file, path: file.webkitRelativePath || file.name }));
       const rootName = items.length && items[0].path.includes('/') ? items[0].path.split('/')[0] : '';
-      if (rootName && EVD.state.project.name === 'EVD Workbench Project') {
+      if (rootName && EVD.state.project.name === 'KenshoBento Project') {
         EVD.state.project.name = rootName;
         if (EVD.syncProjectInputs) EVD.syncProjectInputs();
         EVD.saveLocal();

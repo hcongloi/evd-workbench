@@ -1,4 +1,4 @@
-/* EVD Workbench Lite — testcase import/mapping, tracking table, CSV export */
+/* KenshoBento — testcase import/mapping, tracking table, CSV export */
 (function () {
   const EVD = window.EVD;
   const $ = EVD.$;
