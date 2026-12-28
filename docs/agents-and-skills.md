@@ -43,4 +43,5 @@ Tạo cho project EVD Workbench (KenshoBento).
 - `.commandcode/skills/` và `.commandcode/agents/` được commit cùng repo; `.commandcode/taste/` được ignore.
 - Skill/agent được quét lại mỗi lượt — không cần restart Command Code.
 - Muốn dùng skill toàn máy thì copy `prompt-improve` sang `~/.commandcode/skills/` hoặc `cmdc skills add <owner/repo>` sau khi merge PR.
+- PR thay đổi skill: **https://github.com/hcongloi/evd-workbench/pull/1** (branch `skill/prompt-improve-v2`; chờ đồng đội/mentor review & merge).
 - Chạy lại kiểm tra script cố định: `node .commandcode/skills/prompt-improve/tests/run-script-checks.mjs`.

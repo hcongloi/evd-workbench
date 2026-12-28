@@ -25,7 +25,7 @@ Owner: repo maintainers (`@hcongloi`) · Next review: 2026-03-28 · Deprecation 
   - Skill benchmark (4 prompt): baseline (chưa có skill) **0/4** pass, TB **1/11** check; skill-guided **4/4** pass, TB **11/11** check. Evidence: `docs/skill-evidence/skill-benchmark.md/json`.
   - S01 invocation thật: `tool activate_skill` name `prompt-improve`, đọc SKILL.md/template/checklist; ảnh `docs/skill-evidence/s01-skill-invocation.png` + log `s01-invocation.log`.
   - S06 vòng sửa lỗi thật: validator FAIL 1/15 → sửa theo template v2 → PASS 16/16 (1 vòng, ≤2); log `docs/skill-evidence/s06-demo-run.log` + `s06-run-log.md`.
-  - PR thay đổi skill: xem liên kết PR trong `docs/skill-evidence/README.md` (changelog + kết quả đánh giá nằm trong PR body; chờ đồng đội/mentor review).
+  - PR thay đổi skill: **https://github.com/hcongloi/evd-workbench/pull/1** (branch `skill/prompt-improve-v2`, kèm changelog + kết quả đánh giá trong PR body; chờ đồng đội/mentor review).
 
 ## 2026-12-26 15:40 +07:00
 - Tạo mới skill `prompt-improve` (`.commandcode/skills/prompt-improve/`): v1.0.0
