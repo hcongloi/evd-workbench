@@ -1,5 +1,6 @@
 node_modules/
 *.log
+!docs/**/*.log
 .DS_Store
 Thumbs.db
 .tools/
