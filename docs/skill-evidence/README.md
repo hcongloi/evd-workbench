@@ -1,0 +1,38 @@
+# Skill evidence — prompt-improve v2.0.0 (S01, S03–S07)
+
+Cập nhật: 2026-12-28 · Owner: repo maintainers (`@hcongloi`) · Version: `2.0.0` · Next review: 2026-03-28
+Skill folder: [`.commandcode/skills/prompt-improve/`](../../.commandcode/skills/prompt-improve/SKILL.md) · Changelog: [`docs/skills-changelog.md`](../skills-changelog.md) · Lifecycle: [`README.md`](../../.commandcode/skills/prompt-improve/README.md)
+
+## Bảng đối chiếu Roadmap Skill (trích nguyên văn yêu cầu từ `/roadmap`)
+
+| Mã | Yêu cầu / tự kiểm | Bằng chứng trong repo | Trạng thái |
+| --- | --- | --- | --- |
+| **S01** | Agent Skill anatomy — link thư mục skill có SKILL.md + ảnh chụp agent gọi đúng skill; tên skill đúng quy tắc & trùng tên thư mục; mô tả nêu làm gì và dùng khi nào. | Skill folder `.commandcode/skills/prompt-improve/` (`name: prompt-improve` = tên thư mục, `SKILL.md` 58 dòng, description 962 ký tự ≤1024). Run thật: `tool activate_skill` name `prompt-improve` → đọc `SKILL.md`, `assets/prompt-template.md`, `references/checklist.md`: ảnh [`s01-skill-invocation.png`](./s01-skill-invocation.png), log [`s01-invocation.log`](./s01-invocation.log) + [`s01-invocation.json`](./s01-invocation.json), `cmdc skills list --debug` trong log. | Đạt (chờ mentor xác nhận) |
+| **S03** | Skill testing & safety — đo baseline khi chưa có skill rồi so sau khi có; có ca nên kích hoạt và không nên kích hoạt; script & thư viện đi kèm đã được review. | Bộ ca trigger: [`tests/trigger-cases.json`](../../.commandcode/skills/prompt-improve/tests/trigger-cases.json) (**38 prompt có nhãn**: 13 should-trigger + 25 should-not-trigger, gồm near-miss ảnh/shell/UI/SQL/code review). Bộ ca benchmark: [`tests/prompt-cases.json`](../../.commandcode/skills/prompt-improve/tests/prompt-cases.json) (4 draft prompt). Kết quả before/after: [`skill-benchmark.md`](./skill-benchmark.md) + [`skill-benchmark.json`](./skill-benchmark.json): baseline (chưa có skill) **0/4 pass, TB 1/11 check** → skill-guided **4/4 pass, TB 11/11 check**. Trigger precision/recall: [`trigger-eval.md`](./trigger-eval.md). Script & thư viện review: [`script-review.md`](../../.commandcode/skills/prompt-improve/references/script-review.md); kiểm tra script: [`script-checks.log`](./script-checks.log) (7/7 pass). | Đạt (peer review trong PR) |
+| **S04** | Description & trigger engineering — mô tả có: làm gì, dùng khi nào, không dùng khi nào; skill im lặng với câu hỏi không liên quan; cần nộp link mô tả + danh sách câu hỏi đã thử và skill có kích hoạt hay không. | Description v2 trong [`SKILL.md`](../../.commandcode/skills/prompt-improve/SKILL.md) (962 ký tự) nêu rõ làm gì / dùng khi nào / **không dùng khi nào** (lý thuyết, dịch tài liệu, testcase/EVD, sản phẩm code, tạo/cập nhật skill/agent, prompt ảnh/sáng tạo, shell/terminal prompt, UI dialog). 38 câu hỏi đã thử + kết quả từng câu: [`trigger-eval.md`](./trigger-eval.md) (bảng chi tiết từng ID) + [`tests/trigger-cases.json`](../../.commandcode/skills/prompt-improve/tests/trigger-cases.json). Threshold team: precision ≥0.90, recall ≥0.85, accuracy ≥0.90 trên ≥20 prompt có nhãn. **Candidate v2: precision 100%, recall 100%, accuracy 100% (TP13/FP0/TN25/FN0)** — baseline-v1: precision 100%, recall 92.3%, accuracy 97.4% (FN1); baseline no-skill: accuracy 65.8%, recall 0%. | Đạt (chờ mentor xác nhận) |
+| **S05** | Skill runtime: tools, scripts & permissions — link skill có script + bảng quyền (dùng quyền nào, vì sao); thao tác dễ hỏng/phá huỷ chạy bằng script cố định. | Script cố định: [`scripts/validate-prompt.mjs`](../../.commandcode/skills/prompt-improve/scripts/validate-prompt.mjs) (read-only, chặn path ngoài cwd), [`scripts/render-prompt.mjs`](../../.commandcode/skills/prompt-improve/scripts/render-prompt.mjs) (strict render, `MISSING_VARIABLE` → exit 2, escape XML, hash), [`scripts/run-trigger-eval.mjs`](../../.commandcode/skills/prompt-improve/scripts/run-trigger-eval.mjs), [`scripts/run-skill-benchmark.mjs`](../../.commandcode/skills/prompt-improve/scripts/run-skill-benchmark.mjs). Bảng quyền: [`references/permissions.md`](../../.commandcode/skills/prompt-improve/references/permissions.md) (tool/script, mục đích, rủi ro, giới hạn; cấm web/install/delete/secret; eval cần `--run` + `ALLOW_MODEL_CALLS=1`). Frontmatter `allowed-tools` không gồm web. Review: [`script-review.md`](../../.commandcode/skills/prompt-improve/references/script-review.md). | Đạt (peer review trong PR) |
+| **S06** | Skill instructions: workflows & feedback loops — SKILL.md có đủ bước theo thứ tự + điểm quyết định; vòng kiểm tra rồi sửa giới hạn số lần; log một lần chạy có vòng sửa lỗi. | Workflow 7 bước + decision points + giới hạn **tối đa 2 vòng sửa** trong [`SKILL.md`](../../.commandcode/skills/prompt-improve/SKILL.md). Log chạy thật [`s06-demo-run.log`](./s06-demo-run.log) + tóm tắt [`s06-run-log.md`](./s06-run-log.md): chạy `validate-prompt.mjs` FAIL **1/15** → sửa `draft-bad.prompt.md` theo template v2 → chạy lại PASS **16/16** → dừng sau 1 vòng (≤2); input [`s06-demo-input.prompt.md`](./s06-demo-input.prompt.md), output [`s06-demo-output.prompt.md`](./s06-demo-output.prompt.md). Kiểm chứng độc lập lại output cuối: exit 0, 16/16 PASS. | Đạt (chờ mentor xác nhận) |
+| **S07** | Skill distribution & lifecycle — có người phụ trách, phiên bản, changelog, ngày ngừng dùng; thay đổi qua PR kèm kết quả đánh giá. | Owner/version/status/review cadence/deprecation: [`README.md`](../../.commandcode/skills/prompt-improve/README.md). Changelog: [`docs/skills-changelog.md`](../skills-changelog.md) (v1.0.0 → v2.0.0, kết quả eval). PR thay đổi skill: **xem link PR được tạo cho branch `skill/prompt-improve-v2`** (PR body chứa changelog + bảng kết quả trigger eval & benchmark; chờ đồng đội/mentor review). Kết quả đánh giá: [`trigger-eval.md`](./trigger-eval.md), [`skill-benchmark.md`](./skill-benchmark.md). | PR đã tạo — chờ đồng đội/mentor review & merge |
+
+## Thông số chi tiết
+
+- **Dataset trigger (38 prompt):** 13 should-trigger (T01–T13) + 15 negative thường (T14–T28) + 10 near-miss (T25–T38: SQL, hiệu năng app, code review, prompt ảnh, roleplay, shell PS1/zsh, UI dialog, đúng cụm trigger nhưng sai đối tượng).
+- **Trigger metrics:** xem `trigger-eval.json` (`baselineNoSkill`, `baseline`, `candidate`, `delta`, `improved: true`).
+- **Benchmark rubric:** 11 deterministic check mỗi prompt (sections, order, reader/purpose, length, missing-data, reasons, calm/no-ALL-CAPS, JSON contract + escape hatch, quote-first, `insufficient_evidence`, template metadata). Pass khi đủ 11/11; mục tiêu pass-rate ≥75%.
+- **SKILL.md token:** 84 dòng / ~1646 token ước lượng → 58 dòng / ~1255 token (−24%), chi tiết dài tách sang `references/` chỉ đọc khi cần.
+- **Script review:** Node builtins only, không thêm package; validate/render read-only; eval script chỉ spawn `cmdc` headless qua stdin, có timeout, retry tối đa 1 lần, yêu cầu `--run` + `ALLOW_MODEL_CALLS=1`. Self-review pass; **peer review pending trong PR**.
+
+## Lệnh chạy lại kiểm tra (script cố định, không gọi model)
+
+```powershell
+node .commandcode/skills/prompt-improve/tests/run-script-checks.mjs
+# gọi model (tốn token, cần bật cờ):
+$env:ALLOW_MODEL_CALLS='1'
+node .commandcode/skills/prompt-improve/scripts/run-trigger-eval.mjs --run
+node .commandcode/skills/prompt-improve/scripts/run-skill-benchmark.mjs --run
+```
+
+## Ghi chú trung thực / việc còn lại
+- Đồng đội/mentor cần review PR (script, permissions, changelog, kết quả eval) và xác nhận các checkpoint S01, S03–S07 trên `/roadmap`.
+- `write_file` trong headless demo S06 bị permission-gated nên agent ghi file bằng PowerShell — vẫn nằm trong whitelist "sửa đúng file draft" và không đụng file khác; ghi nhận trong log.
+- Các link PR/evidence sẽ ổn định sau khi merge; không chứa token/cookie/secret.

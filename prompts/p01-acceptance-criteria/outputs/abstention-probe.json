@@ -1,0 +1,11 @@
+{
+  "status": "insufficient_evidence",
+  "requirement_id": "REQ-EW-106",
+  "title": "Ghi chú họp ngày 26/12: chưa đủ yêu cầu",
+  "acceptance_criteria": [],
+  "unknowns": [
+    "Tài liệu ghi chưa chốt được yêu cầu cụ thể, chưa có mô tả hành vi và chưa có tiêu chí kiểm thử nên không thể trích xuất acceptance criteria.",
+    "Phạm vi tính năng sẽ được thảo luận thêm trong tuần sau, chưa có nội dung chốt để QA viết testcase.",
+    "Chưa có mức ưu tiên hay ràng buộc nào được nêu trong tài liệu."
+  ]
+}

@@ -8,7 +8,15 @@
     "validate": "node tools/validate-all.mjs",
     "run:p01": "node tools/run-p01.mjs",
     "run:p02": "node tools/run-p02.mjs",
-    "run:p03": "node tools/run-p03.mjs"
+    "run:p03": "node tools/run-p03.mjs",
+    "run:p03-probe": "node tools/run-p03-probe.mjs",
+    "check:prompt": "node tools/check-prompt-criteria.mjs",
+    "test:template": "node tools/test-prompt-template.mjs",
+    "check:logs": "node tools/check-template-logs.mjs",
+    "effort:sweep": "node tools/run-effort-sweep.mjs",
+    "skill:checks": "node .commandcode/skills/prompt-improve/tests/run-script-checks.mjs",
+    "skill:trigger": "node .commandcode/skills/prompt-improve/scripts/run-trigger-eval.mjs --run",
+    "skill:benchmark": "node .commandcode/skills/prompt-improve/scripts/run-skill-benchmark.mjs --run"
   },
   "dependencies": {
     "zod": "^4.1.12"

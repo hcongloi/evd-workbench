@@ -70,3 +70,11 @@ Reliable and robust model instructions.
 10. Keeps prompts as versioned template files with strict rendering (a missing variable raises), escaped user variables, and the template id, version and hash logged on every call.
 
 Gate: if any checklist item is "Chưa đạt", the module score is capped at 69. "Một phần" / "Đạt" are self-assessed then confirmed by the reviewer.
+
+## Skill module checks · S01, S03–S07 (prompt-improve v2)
+- **S01 Agent Skill anatomy:** name = folder (`prompt-improve`), description ≤1024 chars stating what / when / when-not-to-use, SKILL.md concise (<500 lines), long docs in `references/` read only when needed; evidence includes a real agent invocation (`activate_skill` → `prompt-improve`).
+- **S03 Skill testing & safety:** baseline before skill vs after skill (4 draft prompts, deterministic 11-check rubric); bộ ca should-trigger / should-not-trigger có nhãn (≥20, gồm near-miss); scripts + libraries reviewed (`references/script-review.md`); fixed scripts only read/write bounded, eval scripts guarded by `--run` + `ALLOW_MODEL_CALLS=1`.
+- **S04 Description & trigger engineering:** precision ≥0.90, recall ≥0.85, accuracy ≥0.90 trên ≥20 prompt có nhãn và tốt hơn baseline (`tests/trigger-cases.json`, `scripts/run-trigger-eval.mjs`); im lặng với câu hỏi không liên quan và near-miss (image/shell/UI prompt, SQL, code review).
+- **S05 Skill runtime, tools, scripts & permissions:** bảng quyền rõ ràng (`references/permissions.md`); thao tác dễ hỏng/dễ phá hoại chạy bằng script cố định (`validate-prompt.mjs`, `render-prompt.mjs`), không để agent tự ứng biến; không web/install/delete/secret.
+- **S06 Skill instructions: workflows & feedback loops:** các bước theo thứ tự + điểm quyết định; vòng kiểm tra → sửa giới hạn **tối đa 2 lần**; có log một lần chạy thật với vòng sửa lỗi (`docs/skill-evidence/s06-demo-run.log`).
+- **S07 Skill distribution & lifecycle:** owner, version, changelog, ngày review/ngừng dùng (`README.md`, `docs/skills-changelog.md`); thay đổi qua PR có changelog + kết quả đánh giá.

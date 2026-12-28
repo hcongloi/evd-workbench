@@ -1,0 +1,10 @@
+{
+  "ticket_id": "TCK-MISSING",
+  "issue_type": "other",
+  "priority": "P3",
+  "summary": "Ticket chưa nêu rõ chi tiết vấn đề hay khu vực ảnh hưởng, chưa đủ thông tin để phân loại và xử lý.",
+  "actionable": false,
+  "injection_suspected": false,
+  "evidence_quote": "",
+  "evidence_status": "insufficient_evidence"
+}

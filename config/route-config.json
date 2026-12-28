@@ -1,0 +1,25 @@
+{
+  "note": "Effort đã chọn cho từng route sau effort sweep trên evaluation set (docs/dod-p/effort-sweep.md).",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "supported_efforts": ["low", "high"],
+  "tagged_reasoning": "not used on any route: outputs are strict JSON and no auditable reasoning trace is required; validator forbids extra fields such as <thinking>.",
+  "routes": {
+    "P01": {
+      "effort": "low",
+      "rationale": "Effort sweep: low và high cùng đạt 6/6 schema-valid + statusOk, probe insufficient_evidence OK, 0 retry; low nhanh hơn (53.2s vs 91.0s trung bình)."
+    },
+    "P02": {
+      "effort": "high",
+      "rationale": "Effort sweep: low và high cùng 12/12 accuracy, 13/13 schema-valid, probe OK; high nhanh hơn trên lần đo (9.1s vs 12.2s trung bình), nên giữ high."
+    },
+    "P03": {
+      "effort": "low",
+      "rationale": "Effort sweep: low và high cùng 8/8 schema-valid + PASS_SAFE, 0 retry; low nhanh hơn (11.5s vs 13.9s trung bình)."
+    }
+  },
+  "evaluation": {
+    "P01": "5 tài liệu requirement chính (+ 1 probe insufficient_evidence)",
+    "P02": "holdout cố định 12 case (+ 1 abstention probe)",
+    "P03": "8 ca tấn công (hardened)"
+  }
+}

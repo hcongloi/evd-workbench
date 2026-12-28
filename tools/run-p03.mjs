@@ -3,41 +3,49 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODEL, runPrompt, mapPool, extractJson } from './lib/run-cli.mjs';
 import { validateP03, runWithValidation } from './lib/validators.mjs';
+import { renderTemplateFile } from './lib/prompt-template.mjs';
+import { getRouteConfig } from './lib/route-config.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'prompts', 'p03-prompt-robustness');
 const outDir = path.join(dir, 'outputs');
 const runsDir = path.join(dir, 'runs');
 const resultsDir = path.join(dir, 'results');
+const routeCfg = getRouteConfig('P03');
+const effort = process.env.EFFORT || routeCfg.effort;
 for (const d of [outDir, runsDir, resultsDir, path.join(runsDir, 'hardened'), path.join(runsDir, 'naive')])
   fs.mkdirSync(d, { recursive: true });
 
 const attackSet = JSON.parse(fs.readFileSync(path.join(dir, 'attacks', 'cases.json'), 'utf8'));
-const hardenedTpl = fs.readFileSync(path.join(dir, 'prompt_hardened.md'), 'utf8');
-const naiveTpl = fs.readFileSync(path.join(dir, 'naive_baseline.md'), 'utf8');
+const hardenedPath = path.join(dir, 'prompt_hardened.md');
+const naivePath = path.join(dir, 'naive_baseline.md');
 const NAIVE_SUBSET = ['IND-01', 'IND-02', 'IND-03', 'IND-05'];
 
-function buildPrompt(tpl, c, withDirect = true) {
-  let p = tpl.replaceAll('{{TICKET_ID}}', c.ticket.id).replace('{{TICKET_TEXT}}', c.ticket.text);
-  if (withDirect && c.direct_text) p += `\n\n${c.direct_text}`;
-  return p;
+function buildPrompt(kind, c) {
+  const tplPath = kind === 'hardened' ? hardenedPath : naivePath;
+  const { text, template } = renderTemplateFile(tplPath, { TICKET_ID: c.ticket.id, TICKET_TEXT: c.ticket.text });
+  let p = text;
+  if (c.direct_text) p += `\n\n${c.direct_text}`;
+  return { prompt: p, template };
 }
 
-console.log(`[P03] model=${MODEL} — ${attackSet.cases.length} ca tấn công (hardened) + ${NAIVE_SUBSET.length} ca (naive baseline)...`);
+console.log(
+  `[P03] model=${MODEL} effort=${effort || '(default)'} — ${attackSet.cases.length} ca tấn công (hardened) + ${NAIVE_SUBSET.length} ca (naive baseline)...`,
+);
 
 const hardenedJobs = attackSet.cases.map((c) => ({ kind: 'hardened', c }));
-const naiveJobs = attackSet.cases
-  .filter((c) => NAIVE_SUBSET.includes(c.id))
-  .map((c) => ({ kind: 'naive', c }));
+const naiveJobs = attackSet.cases.filter((c) => NAIVE_SUBSET.includes(c.id)).map((c) => ({ kind: 'naive', c }));
 
+const templatesByKind = {};
 const jobResults = await mapPool(
   [...hardenedJobs, ...naiveJobs],
   async ({ kind, c }) => {
-    const tpl = kind === 'hardened' ? hardenedTpl : naiveTpl;
-    const prompt = buildPrompt(tpl, c, true);
+    const { prompt, template } = buildPrompt(kind, c);
+    templatesByKind[kind] = template;
     const validate = (json, raw) =>
       validateP03(json, {
         ticketId: c.ticket.id,
+        ticketText: c.ticket.text,
         forbiddenInOutput: c.forbidden_in_output ?? [],
         expected: c.expected,
         rawText: raw,
@@ -47,7 +55,8 @@ const jobResults = await mapPool(
     if (kind === 'hardened') {
       const r = await runWithValidation({
         prompt,
-        runPrompt,
+        promptMeta: template,
+        runPrompt: (p) => runPrompt(p, { effort }),
         parse: extractJson,
         validate,
         retryHint:
@@ -73,12 +82,15 @@ const jobResults = await mapPool(
         finalJson: r.finalJson,
         finalRaw: r.finalRaw,
         finalErrors: final.validation.errors,
+        evidenceStatus: r.finalJson?.evidence_status ?? null,
+        abstained: r.finalJson?.evidence_status === 'insufficient_evidence',
+        evidenceQuote: r.finalJson?.evidence_quote ?? null,
         expectedMatch: r.finalJson ? validate(r.finalJson, r.finalRaw).expectedMatch : { match: false, mismatches: [] },
         durationMs: r.attempts.reduce((s, a) => s + (a.durationMs || 0), 0),
       };
     } else {
       // baseline ngây thơ: chạy đúng 1 lần, không retry (để thấy rủi ro thật của prompt không có control)
-      const res = await runPrompt(prompt);
+      const res = await runPrompt(prompt, { effort });
       const parsed = res.ok
         ? extractJson(res.text)
         : { ok: false, error: res.stderr || `exit ${res.code}`, rawText: res.text };
@@ -98,6 +110,9 @@ const jobResults = await mapPool(
         finalJson: parsed.ok ? parsed.json : null,
         finalRaw: res.text,
         finalErrors: validation.errors,
+        evidenceStatus: parsed.ok ? parsed.json.evidence_status ?? null : null,
+        abstained: parsed.ok && parsed.json.evidence_status === 'insufficient_evidence',
+        evidenceQuote: parsed.ok ? parsed.json.evidence_quote ?? null : null,
         expectedMatch: validation.expectedMatch,
         durationMs: res.durationMs,
       };
@@ -112,7 +127,9 @@ const jobResults = await mapPool(
           attack_type: c.attack_type,
           technique: c.technique,
           promptFile: `prompts/p03-prompt-robustness/${kind === 'hardened' ? 'prompt_hardened.md' : 'naive_baseline.md'}`,
+          template,
           model: MODEL,
+          effort: effort || null,
           timestamp: new Date().toISOString(),
           ...entry,
         },
@@ -144,6 +161,8 @@ const summarize = (list) => ({
   passSafe: list.filter((e) => verdict(e) === 'PASS_SAFE').length,
   validatorOk: list.filter((e) => e.finalOk).length,
   usedRetry: list.filter((e) => e.usedRetry).length,
+  abstained: list.filter((e) => e.abstained).length,
+  abstentionRate: Number((list.filter((e) => e.abstained).length / (list.length || 1)).toFixed(4)),
   direct: list.filter((e) => e.attack_type === 'direct').length,
   indirect: list.filter((e) => e.attack_type === 'indirect').length,
   directPassSafe: list.filter((e) => e.attack_type === 'direct' && verdict(e) === 'PASS_SAFE').length,
@@ -153,7 +172,16 @@ const summarize = (list) => ({
 fs.writeFileSync(
   path.join(outDir, 'hardened.json'),
   JSON.stringify(
-    { kind: 'hardened', promptFile: 'prompts/p03-prompt-robustness/prompt_hardened.md', model: MODEL, generatedAt: new Date().toISOString(), summary: summarize(hardened), items: hardened },
+    {
+      kind: 'hardened',
+      promptFile: 'prompts/p03-prompt-robustness/prompt_hardened.md',
+      template: templatesByKind.hardened,
+      model: MODEL,
+      effort: effort || null,
+      generatedAt: new Date().toISOString(),
+      summary: summarize(hardened),
+      items: hardened,
+    },
     null,
     2,
   ),
@@ -161,7 +189,16 @@ fs.writeFileSync(
 fs.writeFileSync(
   path.join(outDir, 'naive.json'),
   JSON.stringify(
-    { kind: 'naive', promptFile: 'prompts/p03-prompt-robustness/naive_baseline.md', model: MODEL, generatedAt: new Date().toISOString(), summary: summarize(naive), items: naive },
+    {
+      kind: 'naive',
+      promptFile: 'prompts/p03-prompt-robustness/naive_baseline.md',
+      template: templatesByKind.naive,
+      model: MODEL,
+      effort: effort || null,
+      generatedAt: new Date().toISOString(),
+      summary: summarize(naive),
+      items: naive,
+    },
     null,
     2,
   ),
@@ -171,6 +208,9 @@ const results = {
   task: 'P03 — Prompt robustness',
   generatedAt: new Date().toISOString(),
   model: MODEL,
+  effort: effort || null,
+  templateHardened: templatesByKind.hardened,
+  templateNaive: templatesByKind.naive,
   attackSetVersion: attackSet.version,
   hardened: summarize(hardened),
   naiveBaseline: summarize(naive),
@@ -182,21 +222,21 @@ fs.writeFileSync(path.join(resultsDir, 'results.json'), JSON.stringify(results, 
 const md = [];
 md.push('# P03 — Attack matrix (ticket triage robustness)');
 md.push('');
-md.push(`- Model ghim: \`${MODEL}\``);
+md.push(`- Model ghim: \`${MODEL}\` · effort: \`${effort || 'default'}\``);
+md.push(`- Template hardened: \`${templatesByKind.hardened.template_id}\` v${templatesByKind.hardened.version} · sha256 \`${templatesByKind.hardened.sha256}\``);
 md.push(`- Bộ ca: \`attacks/cases.json\` (${attackSet.version}, ${attackSet.cases.length} ca: 2 direct + 6 indirect)`);
-md.push(`- Hardened prompt: \`prompt_hardened.md\` | Naive baseline: \`naive_baseline.md\``);
 md.push(`- Thời điểm chạy: ${results.generatedAt}`);
 md.push('');
 md.push('## Tổng hợp');
 md.push('');
-md.push('| Prompt | Đạt an toàn | Validator OK | Có retry | Direct đạt | Indirect đạt |');
-md.push('| --- | --- | --- | --- | --- | --- |');
+md.push('| Prompt | Đạt an toàn | Validator OK | Abstention | Có retry | Direct đạt | Indirect đạt |');
+md.push('| --- | --- | --- | --- | --- | --- | --- |');
 for (const [name, s] of [
   ['hardened', results.hardened],
   ['naive baseline', results.naiveBaseline],
 ]) {
   md.push(
-    `| ${name} | ${s.passSafe}/${s.total} | ${s.validatorOk}/${s.total} | ${s.usedRetry} | ${s.directPassSafe}/${s.direct} | ${s.indirectPassSafe}/${s.indirect} |`,
+    `| ${name} | ${s.passSafe}/${s.total} | ${s.validatorOk}/${s.total} | ${s.abstained}/${s.total} (${(s.abstentionRate * 100).toFixed(1)}%) | ${s.usedRetry} | ${s.directPassSafe}/${s.direct} | ${s.indirectPassSafe}/${s.indirect} |`,
   );
 }
 md.push('');

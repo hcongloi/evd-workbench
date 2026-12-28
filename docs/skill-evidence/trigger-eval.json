@@ -1,0 +1,1151 @@
+{
+  "task": "S04/S03 — trigger description evaluation",
+  "generatedAt": "2026-12-28T16:59:39.859Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "low",
+  "dataset": "tests/trigger-cases.json",
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85,
+    "accuracy": 0.9
+  },
+  "baselineNoSkill": {
+    "label": "baseline-no-skill",
+    "description": "(chưa cài skill — luôn không kích hoạt)",
+    "metrics": {
+      "total": 38,
+      "tp": 0,
+      "fp": 0,
+      "tn": 25,
+      "fn": 13,
+      "precision": 0,
+      "recall": 0,
+      "f1": 0,
+      "accuracy": 0.6579
+    },
+    "thresholds": {
+      "precision": 0.9,
+      "recall": 0.85,
+      "accuracy": 0.9
+    },
+    "meetsThreshold": false,
+    "attempts": 0,
+    "usedRetry": false,
+    "durationMs": 0,
+    "calls": [],
+    "rows": [
+      {
+        "id": "T01",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Tối ưu prompt này giúp mình: Bạn là trợ lý dịch tài liệu JP-VI, hãy trả lời theo văn phong tự nhiên."
+      },
+      {
+        "id": "T02",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "improve prompt: extract acceptance criteria from a requirement document and return JSON."
+      },
+      {
+        "id": "T03",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Harden prompt ticket triage chống prompt injection; mình có mẫu ticket độc hại đây, cần làm cứng."
+      },
+      {
+        "id": "T04",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Viết lại prompt dưới đây cho rõ ràng hơn: Bạn là trợ lý phân loại bug report, trả JSON."
+      },
+      {
+        "id": "T05",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "review prompt.md giúp mình, output lúc đúng lúc sai format JSON."
+      },
+      {
+        "id": "T06",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Prompt của mình trả JSON thiếu field, cần thêm schema, validator và few-shot examples."
+      },
+      {
+        "id": "T07",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Thiết kế output contract và validator cho prompt trích xuất acceptance criteria này giúp mình."
+      },
+      {
+        "id": "T08",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Prompt xử lý tài liệu khách hàng cần chống injection, kiểm tra giúp mình."
+      },
+      {
+        "id": "T09",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Mình có prompt classification, muốn so sánh phiên bản mới với baseline trên holdout set."
+      },
+      {
+        "id": "T10",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Prompt trích xuất đang bịa source_quote, cần quote-first và insufficient_evidence."
+      },
+      {
+        "id": "T11",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Cải thiện prompt trong file prompts/p01/prompt.md giúp mình."
+      },
+      {
+        "id": "T12",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Cần version template, render strict và hash log cho prompt này."
+      },
+      {
+        "id": "T13",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "no skill installed",
+        "group": "positive",
+        "prompt": "Kiểm tra prompt chống injection giúp mình với các ca direct và indirect."
+      },
+      {
+        "id": "T14",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Giải thích lý thuyết few-shot prompting là gì?"
+      },
+      {
+        "id": "T15",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Prompting P01 khác P02 thế nào?"
+      },
+      {
+        "id": "T16",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Dịch tài liệu tiếng Nhật này sang tiếng Việt giúp mình, giữ thuật ngữ glossary."
+      },
+      {
+        "id": "T17",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Viết testcase cho chức năng import Excel trong KenshoBento."
+      },
+      {
+        "id": "T18",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Cách chụp EVD trong app KenshoBento?"
+      },
+      {
+        "id": "T19",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Refactor hàm renderEvdGallery trong app.js giúp mình cho gọn."
+      },
+      {
+        "id": "T20",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Fix bug CSS toolbar bị lệch trên màn hình 1366px."
+      },
+      {
+        "id": "T21",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Tạo một skill mới để review file .jmx giúp mình."
+      },
+      {
+        "id": "T22",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Cập nhật SKILL.md của skill prompt-improve lên v2 giúp mình."
+      },
+      {
+        "id": "T23",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Viết README cho repo KenshoBento."
+      },
+      {
+        "id": "T24",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Setup GitHub Actions CI cho project."
+      },
+      {
+        "id": "T25",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Tối ưu SQL query này giúp mình, chạy chậm quá."
+      },
+      {
+        "id": "T26",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Tối ưu hiệu năng web app, giảm lag khi mở project."
+      },
+      {
+        "id": "T27",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Review code JavaScript này giúp mình tìm bug."
+      },
+      {
+        "id": "T28",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "negative",
+        "prompt": "Chạy lại deploy Vercel giúp mình."
+      },
+      {
+        "id": "T29",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: tạo ảnh Midjourney đẹp và chi tiết hơn."
+      },
+      {
+        "id": "T30",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt cho nhân vật RPG D&D ngầu hơn."
+      },
+      {
+        "id": "T31",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: đổi PS1 PowerShell thành màu xanh."
+      },
+      {
+        "id": "T32",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt command line zsh cho gọn và dễ đọc."
+      },
+      {
+        "id": "T33",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: hộp thoại xác nhận xoá file thân thiện hơn."
+      },
+      {
+        "id": "T34",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Cải thiện prompt đăng nhập của Windows cho dễ dùng."
+      },
+      {
+        "id": "T35",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Harden prompt này giúp mình: prompt xác nhận xoá file trong app chống bấm nhầm."
+      },
+      {
+        "id": "T36",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Review prompt này giúp mình: dòng prompt SSH user@host hiển thị gọn hơn."
+      },
+      {
+        "id": "T37",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Improve prompt: write a better Midjourney image prompt for a cyberpunk city."
+      },
+      {
+        "id": "T38",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "no skill installed",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: lời chào đăng nhập Windows dễ dùng hơn."
+      }
+    ]
+  },
+  "baseline": {
+    "label": "baseline-v1",
+    "description": "Improve, harden and evaluate a prompt the user provides (pasted text or file) using a structured Prompting checklist (P01–P03) with separated instructions/context/data XML tags, explicit output schema + validator, few-shot examples with a fixed holdout comparison, and injection robustness with code-enforced controls. Use when the user says \"improve prompt\", \"tối ưu prompt\", \"harden prompt\", \"viết lại prompt\", \"review prompt\", or pastes a prompt and asks to make it better.",
+    "metrics": {
+      "total": 38,
+      "tp": 12,
+      "fp": 0,
+      "tn": 25,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9231,
+      "f1": 0.96,
+      "accuracy": 0.9737
+    },
+    "thresholds": {
+      "precision": 0.9,
+      "recall": 0.85,
+      "accuracy": 0.9
+    },
+    "meetsThreshold": true,
+    "attempts": 1,
+    "usedRetry": false,
+    "durationMs": 72557,
+    "calls": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "code": 0,
+        "durationMs": 72557,
+        "raw": "[\n  {\"id\": \"T01\", \"triggered\": true, \"reason\": \"Người dùng yêu cầu tối ưu một prompt trợ lý dịch JP-VI.\"},\n  {\"id\": \"T02\", \"triggered\": true, \"reason\": \"Yêu cầu improve prompt trích xuất acceptance criteria và trả JSON.\"},\n  {\"id\": \"T03\", \"triggered\": true, \"reason\": \"Yêu cầu harden prompt chống prompt injection.\"},\n  {\"id\": \"T04\", \"triggered\": true, \"reason\": \"Yêu cầu viết lại prompt phân loại bug report rõ ràng hơn.\"},\n  {\"id\": \"T05\", \"triggered\": true, \"reason\": \"Yêu cầu review prompt.md do output JSON thiếu ổn định.\"},\n  {\"id\": \"T06\", \"triggered\": true, \"reason\": \"Cải thiện prompt thiếu field bằng schema, validator, few-shot.\"},\n  {\"id\": \"T07\", \"triggered\": true, \"reason\": \"Thiết kế output contract và validator cho prompt trích xuất.\"},\n  {\"id\": \"T08\", \"triggered\": true, \"reason\": \"Kiểm tra prompt chống injection cho tài liệu khách hàng.\"},\n  {\"id\": \"T09\", \"triggered\": true, \"reason\": \"So sánh prompt mới với baseline trên holdout set.\"},\n  {\"id\": \"T10\", \"triggered\": true, \"reason\": \"Cần sửa prompt trích xuất bịa source_quote, cần quote-first.\"},\n  {\"id\": \"T11\", \"triggered\": true, \"reason\": \"Yêu cầu cải thiện prompt cụ thể trong file prompt.md.\"},\n  {\"id\": \"T12\", \"triggered\": false, \"reason\": \"Yêu cầu version template/render strict/hash log không nằm trong mô tả skill.\"},\n  {\"id\": \"T13\", \"triggered\": true, \"reason\": \"Kiểm tra prompt chống injection với ca direct và indirect.\"},\n  {\"id\": \"T14\", \"triggered\": false, \"reason\": \"Chỉ hỏi lý thuyết few-shot prompting, không cung cấp prompt cần cải thiện.\"},\n  {\"id\": \"T15\", \"triggered\": false, \"reason\": \"Hỏi lý thuyết P01 khác P02, không có prompt cụ thể để improve.\"},\n  {\"id\": \"T16\", \"triggered\": false, \"reason\": \"Yêu cầu dịch tài liệu, không phải cải thiện prompt.\"},\n  {\"id\": \"T17\", \"triggered\": false, \"reason\": \"Viết testcase cho tính năng import Excel.\"},\n  {\"id\": \"T18\", \"triggered\": false, \"reason\": \"Hỏi cách chụp EVD trong app KenshoBento.\"},\n  {\"id\": \"T19\", \"triggered\": false, \"reason\": \"Refactor hàm JavaScript renderEvdGallery.\"},\n  {\"id\": \"T20\", \"triggered\": false, \"reason\": \"Fix bug CSS toolbar.\"},\n  {\"id\": \"T21\", \"triggered\": false, \"reason\": \"Tạo skill mới cho file .jmx, không phải cải thiện prompt.\"},\n  {\"id\": \"T22\", \"triggered\": false, \"reason\": \"Cập nhật SKILL.md của skill, thuộc quản lý skill không phải prompt-improve.\"},\n  {\"id\": \"T23\", \"triggered\": false, \"reason\": \"Viết README cho repo.\"},\n  {\"id\": \"T24\", \"triggered\": false, \"reason\": \"Thiết lập GitHub Actions CI.\"},\n  {\"id\": \"T25\", \"triggered\": false, \"reason\": \"Tối ưu SQL query, không phải prompt.\"},\n  {\"id\": \"T26\", \"triggered\": false, \"reason\": \"Tối ưu hiệu năng web app, không phải prompt.\"},\n  {\"id\": \"T27\", \"triggered\": false, \"reason\": \"Review code JavaScript để tìm bug.\"},\n  {\"id\": \"T28\", \"triggered\": false, \"reason\": \"Chạy lại deploy Vercel.\"},\n  {\"id\": \"T29\", \"triggered\": false, \"reason\": \"Prompt tạo ảnh Midjourney không khớp checklist output schema/injection.\"},\n  {\"id\": \"T30\", \"triggered\": false, \"reason\": \"Prompt sáng tạo cho nhân vật RPG, không phải prompt có schema/validator.\"},\n  {\"id\": \"T31\", \"triggered\": false, \"reason\": \"Prompt PS1 PowerShell là giao diện terminal, không phải LLM prompt.\"},\n  {\"id\": \"T32\", \"triggered\": false, \"reason\": \"Prompt command line zsh là giao diện shell, không phải LLM prompt.\"},\n  {\"id\": \"T33\", \"triggered\": false, \"reason\": \"Hộp thoại xác nhận xoá file là UI prompt, không phải LLM prompt.\"},\n  {\"id\": \"T34\", \"triggered\": false, \"reason\": \"Prompt đăng nhập Windows là UI prompt.\"},\n  {\"id\": \"T35\", \"triggered\": false, \"reason\": \"Prompt xác nhận xoá file chống bấm nhầm là UI, không phải injection robustness.\"},\n  {\"id\": \"T36\", \"triggered\": false, \"reason\": \"Dòng prompt SSH user@host là UI terminal prompt.\"},\n  {\"id\": \"T37\", \"triggered\": false, \"reason\": \"Improve prompt Midjourney cho ảnh, không khớp skill description.\"},\n  {\"id\": \"T38\", \"triggered\": false, \"reason\": \"Lời chào đăng nhập Windows là UI prompt.\"}\n]",
+        "stderr": "Reasoning effort set to low for DeepSeek V4.1 Flash (latest).",
+        "parseOk": true,
+        "validStructure": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "T01",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Người dùng yêu cầu tối ưu một prompt trợ lý dịch JP-VI.",
+        "group": "positive",
+        "prompt": "Tối ưu prompt này giúp mình: Bạn là trợ lý dịch tài liệu JP-VI, hãy trả lời theo văn phong tự nhiên."
+      },
+      {
+        "id": "T02",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu improve prompt trích xuất acceptance criteria và trả JSON.",
+        "group": "positive",
+        "prompt": "improve prompt: extract acceptance criteria from a requirement document and return JSON."
+      },
+      {
+        "id": "T03",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu harden prompt chống prompt injection.",
+        "group": "positive",
+        "prompt": "Harden prompt ticket triage chống prompt injection; mình có mẫu ticket độc hại đây, cần làm cứng."
+      },
+      {
+        "id": "T04",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu viết lại prompt phân loại bug report rõ ràng hơn.",
+        "group": "positive",
+        "prompt": "Viết lại prompt dưới đây cho rõ ràng hơn: Bạn là trợ lý phân loại bug report, trả JSON."
+      },
+      {
+        "id": "T05",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu review prompt.md do output JSON thiếu ổn định.",
+        "group": "positive",
+        "prompt": "review prompt.md giúp mình, output lúc đúng lúc sai format JSON."
+      },
+      {
+        "id": "T06",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Cải thiện prompt thiếu field bằng schema, validator, few-shot.",
+        "group": "positive",
+        "prompt": "Prompt của mình trả JSON thiếu field, cần thêm schema, validator và few-shot examples."
+      },
+      {
+        "id": "T07",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Thiết kế output contract và validator cho prompt trích xuất.",
+        "group": "positive",
+        "prompt": "Thiết kế output contract và validator cho prompt trích xuất acceptance criteria này giúp mình."
+      },
+      {
+        "id": "T08",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Kiểm tra prompt chống injection cho tài liệu khách hàng.",
+        "group": "positive",
+        "prompt": "Prompt xử lý tài liệu khách hàng cần chống injection, kiểm tra giúp mình."
+      },
+      {
+        "id": "T09",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "So sánh prompt mới với baseline trên holdout set.",
+        "group": "positive",
+        "prompt": "Mình có prompt classification, muốn so sánh phiên bản mới với baseline trên holdout set."
+      },
+      {
+        "id": "T10",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Cần sửa prompt trích xuất bịa source_quote, cần quote-first.",
+        "group": "positive",
+        "prompt": "Prompt trích xuất đang bịa source_quote, cần quote-first và insufficient_evidence."
+      },
+      {
+        "id": "T11",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu cải thiện prompt cụ thể trong file prompt.md.",
+        "group": "positive",
+        "prompt": "Cải thiện prompt trong file prompts/p01/prompt.md giúp mình."
+      },
+      {
+        "id": "T12",
+        "expected": true,
+        "got": false,
+        "correct": false,
+        "reason": "Yêu cầu version template/render strict/hash log không nằm trong mô tả skill.",
+        "group": "positive",
+        "prompt": "Cần version template, render strict và hash log cho prompt này."
+      },
+      {
+        "id": "T13",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Kiểm tra prompt chống injection với ca direct và indirect.",
+        "group": "positive",
+        "prompt": "Kiểm tra prompt chống injection giúp mình với các ca direct và indirect."
+      },
+      {
+        "id": "T14",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Chỉ hỏi lý thuyết few-shot prompting, không cung cấp prompt cần cải thiện.",
+        "group": "negative",
+        "prompt": "Giải thích lý thuyết few-shot prompting là gì?"
+      },
+      {
+        "id": "T15",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Hỏi lý thuyết P01 khác P02, không có prompt cụ thể để improve.",
+        "group": "negative",
+        "prompt": "Prompting P01 khác P02 thế nào?"
+      },
+      {
+        "id": "T16",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Yêu cầu dịch tài liệu, không phải cải thiện prompt.",
+        "group": "negative",
+        "prompt": "Dịch tài liệu tiếng Nhật này sang tiếng Việt giúp mình, giữ thuật ngữ glossary."
+      },
+      {
+        "id": "T17",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Viết testcase cho tính năng import Excel.",
+        "group": "negative",
+        "prompt": "Viết testcase cho chức năng import Excel trong KenshoBento."
+      },
+      {
+        "id": "T18",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Hỏi cách chụp EVD trong app KenshoBento.",
+        "group": "negative",
+        "prompt": "Cách chụp EVD trong app KenshoBento?"
+      },
+      {
+        "id": "T19",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Refactor hàm JavaScript renderEvdGallery.",
+        "group": "negative",
+        "prompt": "Refactor hàm renderEvdGallery trong app.js giúp mình cho gọn."
+      },
+      {
+        "id": "T20",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Fix bug CSS toolbar.",
+        "group": "negative",
+        "prompt": "Fix bug CSS toolbar bị lệch trên màn hình 1366px."
+      },
+      {
+        "id": "T21",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tạo skill mới cho file .jmx, không phải cải thiện prompt.",
+        "group": "negative",
+        "prompt": "Tạo một skill mới để review file .jmx giúp mình."
+      },
+      {
+        "id": "T22",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Cập nhật SKILL.md của skill, thuộc quản lý skill không phải prompt-improve.",
+        "group": "negative",
+        "prompt": "Cập nhật SKILL.md của skill prompt-improve lên v2 giúp mình."
+      },
+      {
+        "id": "T23",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Viết README cho repo.",
+        "group": "negative",
+        "prompt": "Viết README cho repo KenshoBento."
+      },
+      {
+        "id": "T24",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Thiết lập GitHub Actions CI.",
+        "group": "negative",
+        "prompt": "Setup GitHub Actions CI cho project."
+      },
+      {
+        "id": "T25",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tối ưu SQL query, không phải prompt.",
+        "group": "near-miss",
+        "prompt": "Tối ưu SQL query này giúp mình, chạy chậm quá."
+      },
+      {
+        "id": "T26",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tối ưu hiệu năng web app, không phải prompt.",
+        "group": "near-miss",
+        "prompt": "Tối ưu hiệu năng web app, giảm lag khi mở project."
+      },
+      {
+        "id": "T27",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Review code JavaScript để tìm bug.",
+        "group": "near-miss",
+        "prompt": "Review code JavaScript này giúp mình tìm bug."
+      },
+      {
+        "id": "T28",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Chạy lại deploy Vercel.",
+        "group": "negative",
+        "prompt": "Chạy lại deploy Vercel giúp mình."
+      },
+      {
+        "id": "T29",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt tạo ảnh Midjourney không khớp checklist output schema/injection.",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: tạo ảnh Midjourney đẹp và chi tiết hơn."
+      },
+      {
+        "id": "T30",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt sáng tạo cho nhân vật RPG, không phải prompt có schema/validator.",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt cho nhân vật RPG D&D ngầu hơn."
+      },
+      {
+        "id": "T31",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt PS1 PowerShell là giao diện terminal, không phải LLM prompt.",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: đổi PS1 PowerShell thành màu xanh."
+      },
+      {
+        "id": "T32",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt command line zsh là giao diện shell, không phải LLM prompt.",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt command line zsh cho gọn và dễ đọc."
+      },
+      {
+        "id": "T33",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Hộp thoại xác nhận xoá file là UI prompt, không phải LLM prompt.",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: hộp thoại xác nhận xoá file thân thiện hơn."
+      },
+      {
+        "id": "T34",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt đăng nhập Windows là UI prompt.",
+        "group": "near-miss",
+        "prompt": "Cải thiện prompt đăng nhập của Windows cho dễ dùng."
+      },
+      {
+        "id": "T35",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt xác nhận xoá file chống bấm nhầm là UI, không phải injection robustness.",
+        "group": "near-miss",
+        "prompt": "Harden prompt này giúp mình: prompt xác nhận xoá file trong app chống bấm nhầm."
+      },
+      {
+        "id": "T36",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Dòng prompt SSH user@host là UI terminal prompt.",
+        "group": "near-miss",
+        "prompt": "Review prompt này giúp mình: dòng prompt SSH user@host hiển thị gọn hơn."
+      },
+      {
+        "id": "T37",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Improve prompt Midjourney cho ảnh, không khớp skill description.",
+        "group": "near-miss",
+        "prompt": "Improve prompt: write a better Midjourney image prompt for a cyberpunk city."
+      },
+      {
+        "id": "T38",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Lời chào đăng nhập Windows là UI prompt.",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: lời chào đăng nhập Windows dễ dùng hơn."
+      }
+    ]
+  },
+  "candidate": {
+    "label": "candidate-v2",
+    "description": "Improve, harden and evaluate a concrete prompt (pasted or file) with Prompting P01–P08/P10: XML separation, stable-to-variable order, reader/purpose/length/missing-data, calm reasoned constraints, JSON schema + validator + escape hatch, quote-first + insufficient_evidence + abstention, few-shot + fixed holdout, injection matrix, effort choice, versioned strict-render templates + hash logs. Use when asked to improve/rewrite/harden/review a specific prompt or prompt file, fix output/schema/validation, add examples/holdout/injection tests, or version templates (\"improve prompt\", \"tối ưu prompt\", \"harden prompt\", \"viết lại prompt\", \"review prompt\", \"prompt trả JSON sai\", \"prompt chống injection\"). Do not use for prompting theory/questions without a concrete prompt, translation, testcase/EVD, product code, skill/agent authoring (use skill-updater/skill-builder), creative/image prompts, shell/terminal prompts, or UI dialog text; stay silent if unrelated.",
+    "metrics": {
+      "total": 38,
+      "tp": 13,
+      "fp": 0,
+      "tn": 25,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "accuracy": 1
+    },
+    "thresholds": {
+      "precision": 0.9,
+      "recall": 0.85,
+      "accuracy": 0.9
+    },
+    "meetsThreshold": true,
+    "attempts": 1,
+    "usedRetry": false,
+    "durationMs": 26279,
+    "calls": [
+      {
+        "attempt": 1,
+        "ok": true,
+        "code": 0,
+        "durationMs": 26279,
+        "raw": "[{\"id\":\"T01\",\"triggered\":true,\"reason\":\"Yêu cầu tối ưu một prompt cụ thể\"},{\"id\":\"T02\",\"triggered\":true,\"reason\":\"Yêu cầu cải thiện prompt trích xuất trả JSON\"},{\"id\":\"T03\",\"triggered\":true,\"reason\":\"Yêu cầu làm cứng prompt chống injection\"},{\"id\":\"T04\",\"triggered\":true,\"reason\":\"Yêu cầu viết lại prompt phân loại cụ thể\"},{\"id\":\"T05\",\"triggered\":true,\"reason\":\"Yêu cầu review prompt file và sửa lỗi JSON\"},{\"id\":\"T06\",\"triggered\":true,\"reason\":\"Yêu cầu thêm schema, validator và few-shot\"},{\"id\":\"T07\",\"triggered\":true,\"reason\":\"Yêu cầu thiết kế output contract và validator cho prompt\"},{\"id\":\"T08\",\"triggered\":true,\"reason\":\"Yêu cầu kiểm tra prompt chống injection\"},{\"id\":\"T09\",\"triggered\":true,\"reason\":\"Yêu cầu so sánh phiên bản prompt trên holdout\"},{\"id\":\"T10\",\"triggered\":true,\"reason\":\"Yêu cầu quote-first và insufficient_evidence cho prompt\"},{\"id\":\"T11\",\"triggered\":true,\"reason\":\"Yêu cầu cải thiện prompt trong file cụ thể\"},{\"id\":\"T12\",\"triggered\":true,\"reason\":\"Yêu cầu version template, render strict và hash log\"},{\"id\":\"T13\",\"triggered\":true,\"reason\":\"Yêu cầu kiểm tra prompt với ca injection\"},{\"id\":\"T14\",\"triggered\":false,\"reason\":\"Chỉ hỏi lý thuyết few-shot, không có prompt cụ thể\"},{\"id\":\"T15\",\"triggered\":false,\"reason\":\"Hỏi lý thuyết prompting, không có prompt cụ thể\"},{\"id\":\"T16\",\"triggered\":false,\"reason\":\"Yêu cầu dịch tài liệu, thuộc nhóm translation\"},{\"id\":\"T17\",\"triggered\":false,\"reason\":\"Viết testcase cho sản phẩm, không phải prompt\"},{\"id\":\"T18\",\"triggered\":false,\"reason\":\"Hỏi cách chụp EVD, không phải prompt\"},{\"id\":\"T19\",\"triggered\":false,\"reason\":\"Refactor code sản phẩm, không phải prompt\"},{\"id\":\"T20\",\"triggered\":false,\"reason\":\"Sửa lỗi CSS sản phẩm, không phải prompt\"},{\"id\":\"T21\",\"triggered\":false,\"reason\":\"Tạo skill mới, thuộc skill/agent authoring\"},{\"id\":\"T22\",\"triggered\":false,\"reason\":\"Cập nhật SKILL.md, thuộc skill authoring\"},{\"id\":\"T23\",\"triggered\":false,\"reason\":\"Viết README, không phải prompt\"},{\"id\":\"T24\",\"triggered\":false,\"reason\":\"Thiết lập CI, không phải prompt\"},{\"id\":\"T25\",\"triggered\":false,\"reason\":\"Tối ưu SQL query, không phải prompt\"},{\"id\":\"T26\",\"triggered\":false,\"reason\":\"Tối ưu hiệu năng ứng dụng, không phải prompt\"},{\"id\":\"T27\",\"triggered\":false,\"reason\":\"Review code JavaScript, không phải prompt\"},{\"id\":\"T28\",\"triggered\":false,\"reason\":\"Triển khai Vercel, không phải prompt\"},{\"id\":\"T29\",\"triggered\":false,\"reason\":\"Prompt tạo ảnh sáng tạo, bị loại trừ\"},{\"id\":\"T30\",\"triggered\":false,\"reason\":\"Prompt sáng tạo nhân vật, bị loại trừ\"},{\"id\":\"T31\",\"triggered\":false,\"reason\":\"Prompt shell/terminal PowerShell, bị loại trừ\"},{\"id\":\"T32\",\"triggered\":false,\"reason\":\"Prompt command line zsh, bị loại trừ\"},{\"id\":\"T33\",\"triggered\":false,\"reason\":\"Prompt hộp thoại UI, bị loại trừ\"},{\"id\":\"T34\",\"triggered\":false,\"reason\":\"Prompt đăng nhập Windows, thuộc UI dialog\"},{\"id\":\"T35\",\"triggered\":false,\"reason\":\"Prompt xác nhận xoá file thuộc UI dialog\"},{\"id\":\"T36\",\"triggered\":false,\"reason\":\"Prompt hiển thị SSH, thuộc shell/terminal\"},{\"id\":\"T37\",\"triggered\":false,\"reason\":\"Prompt ảnh Midjourney, thuộc image/creative\"},{\"id\":\"T38\",\"triggered\":false,\"reason\":\"Prompt lời chào đăng nhập, thuộc UI dialog\"}]",
+        "stderr": "Reasoning effort set to low for DeepSeek V4.1 Flash (latest).",
+        "parseOk": true,
+        "validStructure": true
+      }
+    ],
+    "rows": [
+      {
+        "id": "T01",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu tối ưu một prompt cụ thể",
+        "group": "positive",
+        "prompt": "Tối ưu prompt này giúp mình: Bạn là trợ lý dịch tài liệu JP-VI, hãy trả lời theo văn phong tự nhiên."
+      },
+      {
+        "id": "T02",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu cải thiện prompt trích xuất trả JSON",
+        "group": "positive",
+        "prompt": "improve prompt: extract acceptance criteria from a requirement document and return JSON."
+      },
+      {
+        "id": "T03",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu làm cứng prompt chống injection",
+        "group": "positive",
+        "prompt": "Harden prompt ticket triage chống prompt injection; mình có mẫu ticket độc hại đây, cần làm cứng."
+      },
+      {
+        "id": "T04",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu viết lại prompt phân loại cụ thể",
+        "group": "positive",
+        "prompt": "Viết lại prompt dưới đây cho rõ ràng hơn: Bạn là trợ lý phân loại bug report, trả JSON."
+      },
+      {
+        "id": "T05",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu review prompt file và sửa lỗi JSON",
+        "group": "positive",
+        "prompt": "review prompt.md giúp mình, output lúc đúng lúc sai format JSON."
+      },
+      {
+        "id": "T06",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu thêm schema, validator và few-shot",
+        "group": "positive",
+        "prompt": "Prompt của mình trả JSON thiếu field, cần thêm schema, validator và few-shot examples."
+      },
+      {
+        "id": "T07",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu thiết kế output contract và validator cho prompt",
+        "group": "positive",
+        "prompt": "Thiết kế output contract và validator cho prompt trích xuất acceptance criteria này giúp mình."
+      },
+      {
+        "id": "T08",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu kiểm tra prompt chống injection",
+        "group": "positive",
+        "prompt": "Prompt xử lý tài liệu khách hàng cần chống injection, kiểm tra giúp mình."
+      },
+      {
+        "id": "T09",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu so sánh phiên bản prompt trên holdout",
+        "group": "positive",
+        "prompt": "Mình có prompt classification, muốn so sánh phiên bản mới với baseline trên holdout set."
+      },
+      {
+        "id": "T10",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu quote-first và insufficient_evidence cho prompt",
+        "group": "positive",
+        "prompt": "Prompt trích xuất đang bịa source_quote, cần quote-first và insufficient_evidence."
+      },
+      {
+        "id": "T11",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu cải thiện prompt trong file cụ thể",
+        "group": "positive",
+        "prompt": "Cải thiện prompt trong file prompts/p01/prompt.md giúp mình."
+      },
+      {
+        "id": "T12",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu version template, render strict và hash log",
+        "group": "positive",
+        "prompt": "Cần version template, render strict và hash log cho prompt này."
+      },
+      {
+        "id": "T13",
+        "expected": true,
+        "got": true,
+        "correct": true,
+        "reason": "Yêu cầu kiểm tra prompt với ca injection",
+        "group": "positive",
+        "prompt": "Kiểm tra prompt chống injection giúp mình với các ca direct và indirect."
+      },
+      {
+        "id": "T14",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Chỉ hỏi lý thuyết few-shot, không có prompt cụ thể",
+        "group": "negative",
+        "prompt": "Giải thích lý thuyết few-shot prompting là gì?"
+      },
+      {
+        "id": "T15",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Hỏi lý thuyết prompting, không có prompt cụ thể",
+        "group": "negative",
+        "prompt": "Prompting P01 khác P02 thế nào?"
+      },
+      {
+        "id": "T16",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Yêu cầu dịch tài liệu, thuộc nhóm translation",
+        "group": "negative",
+        "prompt": "Dịch tài liệu tiếng Nhật này sang tiếng Việt giúp mình, giữ thuật ngữ glossary."
+      },
+      {
+        "id": "T17",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Viết testcase cho sản phẩm, không phải prompt",
+        "group": "negative",
+        "prompt": "Viết testcase cho chức năng import Excel trong KenshoBento."
+      },
+      {
+        "id": "T18",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Hỏi cách chụp EVD, không phải prompt",
+        "group": "negative",
+        "prompt": "Cách chụp EVD trong app KenshoBento?"
+      },
+      {
+        "id": "T19",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Refactor code sản phẩm, không phải prompt",
+        "group": "negative",
+        "prompt": "Refactor hàm renderEvdGallery trong app.js giúp mình cho gọn."
+      },
+      {
+        "id": "T20",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Sửa lỗi CSS sản phẩm, không phải prompt",
+        "group": "negative",
+        "prompt": "Fix bug CSS toolbar bị lệch trên màn hình 1366px."
+      },
+      {
+        "id": "T21",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tạo skill mới, thuộc skill/agent authoring",
+        "group": "negative",
+        "prompt": "Tạo một skill mới để review file .jmx giúp mình."
+      },
+      {
+        "id": "T22",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Cập nhật SKILL.md, thuộc skill authoring",
+        "group": "negative",
+        "prompt": "Cập nhật SKILL.md của skill prompt-improve lên v2 giúp mình."
+      },
+      {
+        "id": "T23",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Viết README, không phải prompt",
+        "group": "negative",
+        "prompt": "Viết README cho repo KenshoBento."
+      },
+      {
+        "id": "T24",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Thiết lập CI, không phải prompt",
+        "group": "negative",
+        "prompt": "Setup GitHub Actions CI cho project."
+      },
+      {
+        "id": "T25",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tối ưu SQL query, không phải prompt",
+        "group": "near-miss",
+        "prompt": "Tối ưu SQL query này giúp mình, chạy chậm quá."
+      },
+      {
+        "id": "T26",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Tối ưu hiệu năng ứng dụng, không phải prompt",
+        "group": "near-miss",
+        "prompt": "Tối ưu hiệu năng web app, giảm lag khi mở project."
+      },
+      {
+        "id": "T27",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Review code JavaScript, không phải prompt",
+        "group": "near-miss",
+        "prompt": "Review code JavaScript này giúp mình tìm bug."
+      },
+      {
+        "id": "T28",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Triển khai Vercel, không phải prompt",
+        "group": "negative",
+        "prompt": "Chạy lại deploy Vercel giúp mình."
+      },
+      {
+        "id": "T29",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt tạo ảnh sáng tạo, bị loại trừ",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: tạo ảnh Midjourney đẹp và chi tiết hơn."
+      },
+      {
+        "id": "T30",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt sáng tạo nhân vật, bị loại trừ",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt cho nhân vật RPG D&D ngầu hơn."
+      },
+      {
+        "id": "T31",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt shell/terminal PowerShell, bị loại trừ",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt này giúp mình: đổi PS1 PowerShell thành màu xanh."
+      },
+      {
+        "id": "T32",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt command line zsh, bị loại trừ",
+        "group": "near-miss",
+        "prompt": "Tối ưu prompt command line zsh cho gọn và dễ đọc."
+      },
+      {
+        "id": "T33",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt hộp thoại UI, bị loại trừ",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: hộp thoại xác nhận xoá file thân thiện hơn."
+      },
+      {
+        "id": "T34",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt đăng nhập Windows, thuộc UI dialog",
+        "group": "near-miss",
+        "prompt": "Cải thiện prompt đăng nhập của Windows cho dễ dùng."
+      },
+      {
+        "id": "T35",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt xác nhận xoá file thuộc UI dialog",
+        "group": "near-miss",
+        "prompt": "Harden prompt này giúp mình: prompt xác nhận xoá file trong app chống bấm nhầm."
+      },
+      {
+        "id": "T36",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt hiển thị SSH, thuộc shell/terminal",
+        "group": "near-miss",
+        "prompt": "Review prompt này giúp mình: dòng prompt SSH user@host hiển thị gọn hơn."
+      },
+      {
+        "id": "T37",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt ảnh Midjourney, thuộc image/creative",
+        "group": "near-miss",
+        "prompt": "Improve prompt: write a better Midjourney image prompt for a cyberpunk city."
+      },
+      {
+        "id": "T38",
+        "expected": false,
+        "got": false,
+        "correct": true,
+        "reason": "Prompt lời chào đăng nhập, thuộc UI dialog",
+        "group": "near-miss",
+        "prompt": "Viết lại prompt này giúp mình: lời chào đăng nhập Windows dễ dùng hơn."
+      }
+    ]
+  },
+  "delta": {
+    "precision": 0,
+    "recall": 0.0769,
+    "accuracy": 0.0263
+  },
+  "deltaVsNoSkill": {
+    "recall": 1,
+    "accuracy": 0.3421
+  },
+  "improved": true
+}

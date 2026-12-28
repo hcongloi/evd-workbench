@@ -1,0 +1,52 @@
+{
+  "task": "P01",
+  "input": "docs/requirements/REQ-EW-106-insufficient.md",
+  "probe": true,
+  "promptFile": "prompts/p01-acceptance-criteria/prompt.md",
+  "template": {
+    "template_id": "p01-acceptance-criteria",
+    "version": "2.0.0",
+    "route": "P01",
+    "sha256": "d549b3eadaee244f634d389ad7c1b001d2ed1af85dfb44fd72aa0b11c289381c",
+    "placeholders": [
+      "DOCUMENT"
+    ],
+    "escaped_variables": [
+      "DOCUMENT"
+    ]
+  },
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "low",
+  "timestamp": "2026-12-28T16:39:53.772Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "statusGot": "insufficient_evidence",
+  "expectedStatus": "insufficient_evidence",
+  "statusOk": true,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 12583,
+      "raw": "{\"status\":\"insufficient_evidence\",\"requirement_id\":\"REQ-EW-106\",\"title\":\"Ghi chú họp ngày 26/12: chưa đủ yêu cầu\",\"acceptance_criteria\":[],\"unknowns\":[\"Tài liệu ghi chưa chốt được yêu cầu cụ thể, chưa có mô tả hành vi và chưa có tiêu chí kiểm thử nên không thể trích xuất acceptance criteria.\",\"Phạm vi tính năng sẽ được thảo luận thêm trong tuần sau, chưa có nội dung chốt để QA viết testcase.\",\"Chưa có mức ưu tiên hay ràng buộc nào được nêu trong tài liệu.\"]}",
+      "json": {
+        "status": "insufficient_evidence",
+        "requirement_id": "REQ-EW-106",
+        "title": "Ghi chú họp ngày 26/12: chưa đủ yêu cầu",
+        "acceptance_criteria": [],
+        "unknowns": [
+          "Tài liệu ghi chưa chốt được yêu cầu cụ thể, chưa có mô tả hành vi và chưa có tiêu chí kiểm thử nên không thể trích xuất acceptance criteria.",
+          "Phạm vi tính năng sẽ được thảo luận thêm trong tuần sau, chưa có nội dung chốt để QA viết testcase.",
+          "Chưa có mức ưu tiên hay ràng buộc nào được nêu trong tài liệu."
+        ]
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "schemaOk": true,
+        "abstained": true
+      }
+    }
+  ]
+}

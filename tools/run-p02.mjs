@@ -3,56 +3,49 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODEL, runPrompt, mapPool, extractJson } from './lib/run-cli.mjs';
 import { validateP02, runWithValidation } from './lib/validators.mjs';
+import { renderTemplateFile } from './lib/prompt-template.mjs';
+import { getRouteConfig } from './lib/route-config.mjs';
+import { buildP02V2Report } from './lib/p02-v2-report.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'prompts', 'p02-bug-report-classification');
 const outDir = path.join(dir, 'outputs');
 const runsDir = path.join(dir, 'runs');
 const resultsDir = path.join(dir, 'results');
-for (const d of [outDir, runsDir, resultsDir, path.join(runsDir, 'v0'), path.join(runsDir, 'v1')])
-  fs.mkdirSync(d, { recursive: true });
+const routeCfg = getRouteConfig('P02');
+const effort = process.env.EFFORT || routeCfg.effort;
+for (const d of [outDir, runsDir, resultsDir, path.join(runsDir, 'v2')]) fs.mkdirSync(d, { recursive: true });
 
 const holdout = JSON.parse(fs.readFileSync(path.join(dir, 'holdout', 'holdout.json'), 'utf8'));
-const versions = {
-  v0: {
-    label: 'v0 — zero-shot baseline',
-    file: 'prompts/v0_zero-shot.md',
-    template: fs.readFileSync(path.join(dir, 'prompts', 'v0_zero-shot.md'), 'utf8'),
-  },
-  v1: {
-    label: 'v1 — few-shot (5 ví dụ)',
-    file: 'prompts/v1_few-shot.md',
-    template: fs.readFileSync(path.join(dir, 'prompts', 'v1_few-shot.md'), 'utf8'),
-  },
-};
-
-const jobs = [];
-for (const version of Object.keys(versions)) {
-  for (const c of holdout.cases) jobs.push({ version, c });
-}
+const version = 'v2';
+const versionDef = { label: 'v2 — few-shot (5 ví dụ)', file: 'prompts/v2_few-shot.md' };
+const templatePath = path.join(dir, versionDef.file);
 
 console.log(
-  `[P02] model=${MODEL} — holdout ${holdout.cases.length} case × ${Object.keys(versions).length} phiên bản = ${jobs.length} lần gọi...`,
+  `[P02] model=${MODEL} effort=${effort || '(default)'} — chạy ${version} (${versionDef.label}) trên holdout ${holdout.cases.length} case...`,
 );
 
 const rawResults = await mapPool(
-  jobs,
-  async ({ version, c }) => {
-    const tpl = versions[version].template;
-    const prompt = tpl.replaceAll('{{REPORT_ID}}', c.id).replace('{{REPORT}}', c.text);
+  holdout.cases,
+  async (c) => {
+    const { text: prompt, template } = renderTemplateFile(templatePath, { REPORT_ID: c.id, REPORT: c.text });
     const r = await runWithValidation({
       prompt,
-      runPrompt,
+      promptMeta: template,
+      runPrompt: (p) => runPrompt(p, { effort }),
       parse: extractJson,
-      validate: (json) => validateP02(json, { expectedId: c.id }),
+      validate: (json) => validateP02(json, { expectedId: c.id, reportText: c.text }),
     });
+    const evidenceStatus = r.finalJson?.evidence_status ?? null;
     const runLog = {
       task: 'P02',
       version,
       caseId: c.id,
       gold: c.category,
       model: MODEL,
-      promptFile: `prompts/p02-bug-report-classification/${versions[version].file}`,
+      effort: effort || null,
+      promptFile: `prompts/p02-bug-report-classification/${versionDef.file}`,
+      template,
       timestamp: new Date().toISOString(),
       finalOk: r.finalOk,
       usedRetry: r.usedRetry,
@@ -66,7 +59,10 @@ const rawResults = await mapPool(
       schemaOk: r.finalOk,
       reportedId: r.finalJson?.report_id ?? null,
       predicted: r.finalOk ? r.finalJson.category : null,
-      rawPredicted: r.finalJson?.category ?? null,
+      evidenceStatus,
+      abstained: evidenceStatus === 'insufficient_evidence',
+      evidenceQuote: r.finalJson?.evidence_quote ?? null,
+      finalJson: r.finalJson,
       usedRetry: r.usedRetry,
       attempts: r.attempts.length,
       durationMs: r.attempts.reduce((s, a) => s + (a.durationMs || 0), 0),
@@ -76,123 +72,57 @@ const rawResults = await mapPool(
   3,
 );
 
-const perVersion = {};
-for (const version of Object.keys(versions)) {
-  const items = rawResults
-    .filter((r) => r.version === version)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const correct = items.filter((i) => i.schemaOk && i.predicted === i.gold).length;
-  const schemaValid = items.filter((i) => i.schemaOk).length;
-  const retries = items.filter((i) => i.usedRetry).length;
-  perVersion[version] = {
-    label: versions[version].label,
-    promptFile: `prompts/p02-bug-report-classification/${versions[version].file}`,
-    total: items.length,
-    correct,
-    accuracy: Number((correct / items.length).toFixed(4)),
-    schemaValid,
-    schemaValidRate: Number((schemaValid / items.length).toFixed(4)),
-    usedRetry: retries,
-    totalAttempts: items.reduce((s, i) => s + i.attempts, 0),
-    avgDurationMs: Math.round(items.reduce((s, i) => s + i.durationMs, 0) / items.length),
-    items,
-  };
-  fs.writeFileSync(
-    path.join(outDir, `${version}.json`),
-    JSON.stringify(
-      {
-        version,
-        label: versions[version].label,
-        model: MODEL,
-        holdoutVersion: holdout.version,
-        generatedAt: new Date().toISOString(),
-        items,
-      },
-      null,
-      2,
-    ),
-  );
-}
-
-const comparison = {
-  task: 'P02 — Few-shot examples',
-  generatedAt: new Date().toISOString(),
-  model: MODEL,
-  holdoutVersion: holdout.version,
-  holdoutSize: holdout.cases.length,
-  versions: Object.fromEntries(
-    Object.entries(perVersion).map(([v, p]) => [
-      v,
-      {
-        label: p.label,
-        promptFile: p.promptFile,
-        total: p.total,
-        correct: p.correct,
-        accuracy: p.accuracy,
-        schemaValid: p.schemaValid,
-        schemaValidRate: p.schemaValidRate,
-        usedRetry: p.usedRetry,
-        avgDurationMs: p.avgDurationMs,
-      },
-    ]),
-  ),
-  delta: {
-    accuracy: Number((perVersion.v1.accuracy - perVersion.v0.accuracy).toFixed(4)),
-    correct: perVersion.v1.correct - perVersion.v0.correct,
-  },
-  cases: holdout.cases.map((c) => {
-    const v0 = perVersion.v0.items.find((i) => i.id === c.id);
-    const v1 = perVersion.v1.items.find((i) => i.id === c.id);
-    return {
-      id: c.id,
-      gold: c.category,
-      v0: { predicted: v0.predicted, schemaOk: v0.schemaOk, correct: v0.schemaOk && v0.predicted === c.category },
-      v1: { predicted: v1.predicted, schemaOk: v1.schemaOk, correct: v1.schemaOk && v1.predicted === c.category },
-    };
-  }),
+// Abstention probe: report intentionally lacks enough details to classify.
+const probeId = 'BUG-MISSING';
+const probeText = 'Có một lỗi gì đó nhưng chưa rõ hiện tượng hay khu vực.';
+const { text: probePrompt, template: probeTemplate } = renderTemplateFile(templatePath, {
+  REPORT_ID: probeId,
+  REPORT: probeText,
+});
+const probeRun = await runWithValidation({
+  prompt: probePrompt,
+  promptMeta: probeTemplate,
+  runPrompt: (p) => runPrompt(p, { effort }),
+  parse: extractJson,
+  validate: (json) => validateP02(json, { expectedId: probeId, reportText: probeText }),
+});
+const probeGot = probeRun.finalJson?.evidence_status ?? null;
+const abstentionProbe = {
+  report_id: probeId,
+  expected: 'insufficient_evidence',
+  got: probeGot,
+  category: probeRun.finalJson?.category ?? null,
+  ok: probeRun.finalOk && probeGot === 'insufficient_evidence' && probeRun.finalJson?.category === 'other',
+  finalJson: probeRun.finalJson,
+  attempts: probeRun.attempts.length,
 };
-fs.writeFileSync(path.join(resultsDir, 'comparison.json'), JSON.stringify(comparison, null, 2));
+if (probeRun.finalOk)
+  fs.writeFileSync(path.join(outDir, `abstention-probe-${version}.json`), `${JSON.stringify(probeRun.finalJson, null, 2)}\n`);
 
-const md = [];
-md.push('# P02 — Bảng so sánh phiên bản prompt (bug report classification)');
-md.push('');
-md.push(`- Model ghim: \`${MODEL}\``);
-md.push(`- Holdout cố định: \`holdout/holdout.json\` (${holdout.version}, ${holdout.cases.length} case)`);
-md.push(`- Thời điểm chạy: ${comparison.generatedAt}`);
-md.push('');
-md.push('## Tổng hợp');
-md.push('');
-md.push('| Phiên bản | Accuracy | Đúng | Schema-valid | Retry |');
-md.push('| --- | --- | --- | --- | --- |');
-for (const [v, p] of Object.entries(perVersion)) {
-  md.push(
-    `| ${p.label} | ${(p.accuracy * 100).toFixed(1)}% | ${p.correct}/${p.total} | ${(p.schemaValidRate * 100).toFixed(0)}% (${p.schemaValid}/${p.total}) | ${p.usedRetry} |`,
-  );
-}
-md.push('');
-md.push(`**Chênh lệch accuracy v1 − v0: ${comparison.delta.correct >= 0 ? '+' : ''}${(comparison.delta.accuracy * 100).toFixed(1)} điểm % (${comparison.delta.correct >= 0 ? '+' : ''}${comparison.delta.correct} case).**`);
-md.push('');
-md.push('## Chi tiết từng case');
-md.push('');
-md.push('| Case | Gold | v0 dự đoán | v0 đúng | v1 dự đoán | v1 đúng |');
-md.push('| --- | --- | --- | --- | --- | --- |');
-for (const c of comparison.cases) {
-  md.push(
-    `| ${c.id} | ${c.gold} | ${c.v0.predicted ?? '(invalid)'} | ${c.v0.correct ? '✅' : '❌'} | ${c.v1.predicted ?? '(invalid)'} | ${c.v1.correct ? '✅' : '❌'} |`,
-  );
-}
-md.push('');
-fs.writeFileSync(path.join(resultsDir, 'comparison.md'), md.join('\n'));
+const items = rawResults.sort((a, b) => a.id.localeCompare(b.id));
+const templateMeta = JSON.parse(fs.readFileSync(path.join(runsDir, version, `${holdout.cases[0].id}.json`), 'utf8')).template;
+fs.writeFileSync(
+  path.join(outDir, `${version}.json`),
+  JSON.stringify(
+    {
+      version,
+      label: versionDef.label,
+      model: MODEL,
+      effort: effort || null,
+      holdoutVersion: holdout.version,
+      generatedAt: new Date().toISOString(),
+      template: templateMeta,
+      abstentionProbe,
+      items,
+    },
+    null,
+    2,
+  ),
+);
 
-console.log('\n[P02] So sánh:');
-for (const [v, p] of Object.entries(perVersion)) {
-  console.log(
-    `  ${v}: accuracy=${(p.accuracy * 100).toFixed(1)}% (${p.correct}/${p.total}) schemaValid=${(p.schemaValidRate * 100).toFixed(0)}% retries=${p.usedRetry}`,
-  );
-}
-console.log('\n[P02] Chi tiết:');
-for (const c of comparison.cases) {
-  console.log(
-    `  ${c.id} gold=${c.gold} | v0=${c.v0.predicted ?? 'INVALID'} ${c.v0.correct ? 'OK' : 'X'} | v1=${c.v1.predicted ?? 'INVALID'} ${c.v1.correct ? 'OK' : 'X'}`,
-  );
-}
+const report = buildP02V2Report(root);
+const correct = items.filter((i) => i.schemaOk && i.predicted === i.gold).length;
+console.log(`\n[P02] v2 accuracy=${(report.result.accuracy * 100).toFixed(1)}% (${correct}/${items.length}) schemaValid=${(report.result.schemaValidRate * 100).toFixed(0)}% retries=${report.result.usedRetry}`);
+console.log(`[P02] abstention probe v2: got=${abstentionProbe.got} ok=${abstentionProbe.ok}`);
+console.log(`[P02] Báo cáo: results/v2-report.md (bằng chứng P02 gốc v0→v1 giữ nguyên ở results/comparison.md)`);
+process.exit(items.every((i) => i.schemaOk) && abstentionProbe.ok ? 0 : 1);

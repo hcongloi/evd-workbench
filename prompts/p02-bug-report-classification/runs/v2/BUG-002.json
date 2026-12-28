@@ -1,0 +1,46 @@
+{
+  "task": "P02",
+  "version": "v2",
+  "caseId": "BUG-002",
+  "gold": "capture",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "high",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v2_few-shot.md",
+  "template": {
+    "template_id": "p02-bug-report-classification",
+    "version": "2.0.0",
+    "route": "P02",
+    "sha256": "38d4d64d96c9a3be684cd6b35ac18456f1d42abc7e8d1ccb93ebab121b03b453",
+    "placeholders": [
+      "REPORT_ID",
+      "REPORT"
+    ],
+    "escaped_variables": [
+      "REPORT_ID",
+      "REPORT"
+    ]
+  },
+  "timestamp": "2026-12-28T16:26:44.978Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 8398,
+      "raw": "{\"report_id\": \"BUG-002\", \"category\": \"capture\", \"evidence_quote\": \"công cụ đánh số bước đặt số lệch ra ngoài khung đỏ mình vừa vẽ\", \"evidence_status\": \"sufficient\"}",
+      "json": {
+        "report_id": "BUG-002",
+        "category": "capture",
+        "evidence_quote": "công cụ đánh số bước đặt số lệch ra ngoài khung đỏ mình vừa vẽ",
+        "evidence_status": "sufficient"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "abstained": false
+      }
+    }
+  ]
+}

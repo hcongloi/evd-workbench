@@ -1,0 +1,64 @@
+{
+  "task": "P02 — v2 prompt validation (few-shot + P05/P06/P08 improvements)",
+  "generatedAt": "2026-12-28T16:29:34.223Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "high",
+  "holdoutVersion": "holdout-v1",
+  "holdoutSize": 12,
+  "template": {
+    "template_id": "p02-bug-report-classification",
+    "version": "2.0.0",
+    "route": "P02",
+    "sha256": "38d4d64d96c9a3be684cd6b35ac18456f1d42abc7e8d1ccb93ebab121b03b453",
+    "placeholders": [
+      "REPORT_ID",
+      "REPORT"
+    ],
+    "escaped_variables": [
+      "REPORT_ID",
+      "REPORT"
+    ]
+  },
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v2_few-shot.md",
+  "result": {
+    "total": 12,
+    "correct": 12,
+    "accuracy": 1,
+    "schemaValid": 12,
+    "schemaValidRate": 1,
+    "abstained": 0,
+    "abstentionRate": 0,
+    "usedRetry": 0
+  },
+  "abstentionProbe": {
+    "report_id": "BUG-MISSING",
+    "expected": "insufficient_evidence",
+    "got": "insufficient_evidence",
+    "category": "other",
+    "ok": true,
+    "finalJson": {
+      "report_id": "BUG-MISSING",
+      "category": "other",
+      "evidence_quote": "Report không nêu hiện tượng, khu vực hay triệu chứng cụ thể",
+      "evidence_status": "insufficient_evidence"
+    },
+    "attempts": 1
+  },
+  "historicalBaseline": {
+    "note": "Bằng chứng P02 gốc (v0 zero-shot → v1 few-shot, mentor đã xác nhận) giữ nguyên trong results/comparison.md; v2 kế thừa few-shot và bổ sung P05/P06/P08. Holdout không đổi.",
+    "v0": {
+      "accuracy": 0.8333,
+      "correct": 10,
+      "total": 12
+    },
+    "v1": {
+      "accuracy": 1,
+      "correct": 12,
+      "total": 12
+    }
+  },
+  "comparison": {
+    "accuracy_v2_minus_frozen_v0": 0.1667,
+    "correct_v2_minus_frozen_v0": 2
+  }
+}

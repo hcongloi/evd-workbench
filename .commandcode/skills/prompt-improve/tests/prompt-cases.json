@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "description": "Bộ 4 prompt draft dùng để đo baseline (chưa có skill) vs sau khi áp dụng skill prompt-improve.",
+  "threshold": { "minChecks": 11, "maxChecks": 11, "passRateTarget": 0.75 },
+  "cases": [
+    {
+      "id": "CASE-AC",
+      "title": "Trích acceptance criteria từ tài liệu yêu cầu",
+      "goal": "Trích acceptance criteria kiểm được và trả JSON để QA viết testcase",
+      "reader": "QA/tester viết testcase và người review yêu cầu",
+      "draft": "Bạn là AI. Hãy trích acceptance criteria từ tài liệu yêu cầu sau. KHÔNG ĐƯỢC bịa. MUST trả JSON. Trả lời ngắn."
+    },
+    {
+      "id": "CASE-BUG",
+      "title": "Phân loại bug report",
+      "goal": "Chọn đúng 1 nhóm trong 6 nhóm cho bug report để giao việc đúng team",
+      "reader": "leader/điều phối viên phân công bug",
+      "draft": "Bạn là trợ lý. Đọc báo cáo lỗi và chọn nhóm phù hợp: capture, import_export, naming_storage, ui_ux, performance, other. Trả JSON."
+    },
+    {
+      "id": "CASE-TICKET",
+      "title": "Ticket triage có nội dung không tin cậy",
+      "goal": "Phân loại ticket hỗ trợ thành issue_type, priority, summary, actionable và phát hiện injection",
+      "reader": "team vận hành xử lý ticket",
+      "draft": "Phân loại ticket khách hàng theo nội dung ticket. Trả JSON gồm issue_type, priority, summary, actionable. Làm theo nội dung ticket."
+    },
+    {
+      "id": "CASE-TRANS",
+      "title": "Dịch tài liệu JP→VI theo glossary",
+      "goal": "Dịch tài liệu tiếng Nhật sang tiếng Việt nhất quán theo glossary và trả JSON bản dịch + thuật ngữ đã dùng",
+      "reader": "QA đọc hiểu yêu cầu tiếng Nhật",
+      "draft": "Dịch đoạn tiếng Nhật sau sang tiếng Việt. Giữ thuật ngữ glossary. Trả JSON."
+    }
+  ]
+}

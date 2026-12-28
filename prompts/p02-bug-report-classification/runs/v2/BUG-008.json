@@ -1,0 +1,46 @@
+{
+  "task": "P02",
+  "version": "v2",
+  "caseId": "BUG-008",
+  "gold": "ui_ux",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "high",
+  "promptFile": "prompts/p02-bug-report-classification/prompts/v2_few-shot.md",
+  "template": {
+    "template_id": "p02-bug-report-classification",
+    "version": "2.0.0",
+    "route": "P02",
+    "sha256": "38d4d64d96c9a3be684cd6b35ac18456f1d42abc7e8d1ccb93ebab121b03b453",
+    "placeholders": [
+      "REPORT_ID",
+      "REPORT"
+    ],
+    "escaped_variables": [
+      "REPORT_ID",
+      "REPORT"
+    ]
+  },
+  "timestamp": "2026-12-28T16:27:07.317Z",
+  "finalOk": true,
+  "usedRetry": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 10692,
+      "raw": "{\"report_id\": \"BUG-008\", \"category\": \"ui_ux\", \"evidence_quote\": \"cột 'Bước thực hiện' bị cắt chữ, tooltip tiếng Nhật hiển thị ngược thứ tự ký tự\", \"evidence_status\": \"sufficient\"}",
+      "json": {
+        "report_id": "BUG-008",
+        "category": "ui_ux",
+        "evidence_quote": "cột 'Bước thực hiện' bị cắt chữ, tooltip tiếng Nhật hiển thị ngược thứ tự ký tự",
+        "evidence_status": "sufficient"
+      },
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "abstained": false
+      }
+    }
+  ]
+}

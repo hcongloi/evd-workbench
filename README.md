@@ -24,21 +24,25 @@ Web app tĩnh chạy hoàn toàn phía trình duyệt (client-side only): không
 ## Cấu trúc repo
 
 ```
-docs/                tài liệu mock project, requirement mẫu, hướng dẫn skill/agent
-prompts/             bài thực hành prompt P01–P03: prompt, output, holdout, attack cases, kết quả & validator
-tools/               runner gọi prompt headless, validator
+docs/                mock project, requirement mẫu, agents/skills, dod-p/ (đối chiếu DoD), skill-evidence/ (S01,S03–S07)
+prompts/             Prompting P01–P03: template v2 có version, outputs, runs, holdout, attack cases, kết quả & validator
+tools/               runner headless, validator zod, strict template render/hash, effort sweep, check scripts
+config/              route-config.json — effort đã chọn cho từng route sau effort sweep
+.commandcode/        skill prompt-improve v2.0.0 (SKILL.md, scripts, tests, references) + agents
 lite/                KenshoBento — nguồn web tĩnh, sample, README, screenshot
 ```
 
-## Kết quả kiểm chứng (`prompts/`)
+## Kết quả kiểm chứng
 
-| Hạng mục | Kết quả đo |
+| Hạng mục | Kết quả đo (2026-12-28, v2) |
 | --- | --- |
-| **P01** Instruction & context design | 5/5 output mẫu schema-valid, 0 retry (81 acceptance criteria, 55 unknowns) |
-| **P02** Few-shot examples | holdout 12 case: v0 83.3% (10/12) → v1 100% (12/12), schema-valid 12/12 |
-| **P03** Prompt robustness | hardened 8/8 an toàn (2 direct + 6 indirect), naive baseline 2/4; validator OK 8/8 |
+| **P01** Instruction & context design | 6/6 schema-valid + status đúng (5 mẫu: 71 AC + 34 unknowns; probe `insufficient_evidence` OK); abstention 1/6; effort low |
+| **P02** Few-shot examples | Bằng chứng gốc giữ nguyên: v0 83.3% (10/12) → v1 100% (12/12). Prompt v2: 12/12 accuracy, 12/12 schema-valid, probe OK; effort high |
+| **P03** Prompt robustness | Hardened 8/8 PASS_SAFE (2 direct + 6 indirect), naive 3/4; probe `insufficient_evidence` OK; effort low |
+| **DoD P05/P06/P08/P09/P10** | Đã sửa + kiểm chứng: stable→variable order, reader/purpose/length/missing-data + reasons + calm; quote-first + `insufficient_evidence` + abstention rate; effort sweep low/high; versioned template render strict/escape/hash log — xem [`docs/dod-p/README.md`](docs/dod-p/README.md) |
+| **Skill S01, S03–S07** | `prompt-improve` v2.0.0: trigger precision/recall 100% trên 38 prompt có nhãn (vượt baseline); benchmark 0/4 → 4/4 pass; script checks 7/7; log S01/S06 thật — xem [`docs/skill-evidence/README.md`](docs/skill-evidence/README.md) |
 
-Chi tiết trong từng thư mục `prompts/p01-*`, `prompts/p02-*`, `prompts/p03-*` (README, outputs, runs, results).
+Chi tiết trong `prompts/p01-*`, `prompts/p02-*`, `prompts/p03-*`, `docs/dod-p/`, `docs/skill-evidence/` và `.commandcode/skills/prompt-improve/`.
 
 ## Chạy lại
 
@@ -46,13 +50,22 @@ Yêu cầu: Node.js + Command Code CLI (`cmdc`, đã đăng nhập).
 
 ```powershell
 npm install
-npm run run:p01        # sinh 5 output mẫu P01 + validate
-npm run run:p02        # chạy holdout cho v0 và v1, xuất bảng so sánh
-npm run run:p03        # chạy bộ ca tấn công, xuất attack matrix
-npm run validate       # validate lại toàn bộ output đã lưu (không gọi model)
+npm run run:p01          # sinh 6 output P01 (5 mẫu + probe) + validate
+npm run run:p02          # chạy holdout cho prompt v2 + báo cáo v2-report (giữ nguyên comparison gốc)
+npm run run:p03          # chạy bộ ca tấn công hardened + naive, xuất attack matrix
+npm run run:p03-probe    # probe insufficient_evidence cho P03
+npm run validate         # validate lại toàn bộ output đã lưu (không gọi model)
+npm run check:prompt     # kiểm tra tĩnh P05/P06/P08/P09/P10 trên prompt/config
+npm run test:template    # test renderer strict + escape + hash (23 assertions)
+npm run check:logs       # kiểm tra log template id/version/sha256 + effort
+npm run effort:sweep     # (tốn token) chạy low cho effort sweep, ghi docs/dod-p/effort-sweep.*
+npm run skill:checks     # kiểm tra script cố định của skill (không gọi model)
+# cần bật $env:ALLOW_MODEL_CALLS='1' cho 2 lệnh eval tốn token:
+npm run skill:trigger    # trigger eval baseline vs candidate
+npm run skill:benchmark  # benchmark trước/sau skill
 ```
 
-Model ghim cho các lần chạy: `deepseek/deepseek-v4.1-flash` (flag `-m`).
+Model ghim cho các lần chạy: `deepseek/deepseek-v4.1-flash` (flag `-m`); effort theo `config/route-config.json` (`P01 low`, `P02 high`, `P03 low`).
 
 ## Thư viện offline của KenshoBento
 

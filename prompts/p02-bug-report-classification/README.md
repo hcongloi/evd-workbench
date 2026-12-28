@@ -4,33 +4,34 @@
 **Bài mẫu:** phân loại bug report.
 **Cần nộp:** link prompt có ví dụ, **tập holdout** và **bảng so sánh ít nhất hai phiên bản**.
 
-## Hai phiên bản prompt
+## Bằng chứng gốc P02 (giữ nguyên, mentor đã xác nhận)
 | Version | File | Mô tả |
 | --- | --- | --- |
-| **v0** (baseline) | `prompts/v0_zero-shot.md` | Bản nháp đầu: chỉ nêu tên 6 nhóm, chưa có định nghĩa và chưa có ví dụ. |
-| **v1** (few-shot) | `prompts/v1_few-shot.md` | Có định nghĩa từng nhóm + quy tắc chọn theo root cause + **5 ví dụ đa dạng** trong `<example>` (mỗi ví dụ gồm `<report>` + `<output>` đúng hệt định dạng cần nhận). Ví dụ tách riêng khỏi `<instructions>`. |
+| **v0** (baseline) | `prompts/v0_zero-shot.md` | Zero-shot: chỉ nêu tên 6 nhóm, chưa có định nghĩa và ví dụ. |
+| **v1** (few-shot) | `prompts/v1_few-shot.md` | Có định nghĩa nhóm + quy tắc root cause + **5 ví dụ đa dạng** trong `<example>` (tách khỏi instructions). |
 
-## Tập holdout
-- `holdout/holdout.json`: **12 bug report cố định**, gán nhãn thủ công (gold), phủ đủ 6 nhóm; không chỉnh sửa sau khi chốt.
-- Mỗi case được chạy **riêng lẻ** (một report một lần gọi), cùng model đã ghim `deepseek/deepseek-v4.1-flash`, temperature/effort mặc định như nhau giữa v0 và v1.
-
-## Cách đo
-- **Schema-valid %**: output parse được JSON + đúng schema `{"report_id", "category"}` (zod strict).
-- **Accuracy**: `category` trùng nhãn gold.
-- **Bảng so sánh**: sinh tự động ra `results/comparison.md` + `results/comparison.json` từ kết quả chạy thật.
-- Retry policy: nếu sai schema, gửi lại tối đa 1 lần kèm lỗi validator cụ thể (không bao giờ gửi lại y hệt prompt cũ).
-
-## Cách chạy
-```powershell
-node tools/run-p02.mjs
-```
-
-## Kết quả chạy thật (2026-12-26)
 | Version | Accuracy | Đúng | Schema-valid | Retry |
 | --- | --- | --- | --- | --- |
 | v0 zero-shot baseline | 83.3% | 10/12 | 12/12 | 0 |
 | v1 few-shot (5 ví dụ) | 100.0% | 12/12 | 12/12 | 0 |
 
-- Chênh lệch: **+2 case / +16.7 điểm % accuracy** trên cùng holdout 12 case.
-- Chi tiết: `results/comparison.md`, `results/comparison.json`, `outputs/v0.json`, `outputs/v1.json`, log từng lần gọi ở `runs/v0`, `runs/v1`.
-- Kết quả/minh chứng nằm trong `outputs/`, `runs/` và `results/` của thư mục này.
+- Holdout cố định `holdout/holdout.json`: **12 bug report**, gold gán thủ công, phủ 6 nhóm; không đổi.
+- Chênh lệch v1 − v0: **+2 case / +16.7 điểm % accuracy**; chi tiết: `results/comparison.md/json`, `outputs/v0.json`, `outputs/v1.json`, `runs/v0`, `runs/v1` (bằng chứng gốc, không chỉnh sửa).
+
+## Prompt hiện tại v2 (`prompts/v2_few-shot.md`) — bổ sung P05/P06/P08/P10
+- Frontmatter `template_id: p02-bug-report-classification`, `version: 2.0.0`, `route: P02`.
+- Thứ tự stable → variable: `<system>` (reader/purpose/length/missing-data + quy tắc có lý do, không ALL CAPS/MUST) → `<instructions>` → `<context>` (định nghĩa 6 nhóm) → `<examples>` (5 ví dụ, mỗi output có `evidence_quote` + `evidence_status`) → `<report id>` (untagged data đã escape) → `<question>` (schema output cuối).
+- Thêm chống hallucination: `evidence_quote` phải là trích nguyên văn từ `<report>` (validator kiểm substring); outcome `evidence_status: sufficient | insufficient_evidence`; report thiếu thông tin → `category: other`.
+- Template render strict + hash log: `tools/lib/prompt-template.mjs`; log `runs/v2/*.json` có template id/version/sha256 + effort.
+
+## Kết quả chạy thật v2 (2026-12-28)
+- Model `deepseek/deepseek-v4.1-flash` · effort `high` (chọn từ effort sweep).
+- Holdout 12 case: **accuracy 12/12 (100%)**, **schema-valid 12/12 (100%)**, **abstention 0/12**, 0 retry.
+- Abstention probe (`BUG-MISSING` — report thiếu thông tin): `insufficient_evidence`/`other` → **PASS**.
+- Báo cáo: `results/v2-report.md` + `results/v2-report.json`; outputs `outputs/v2.json`, `outputs/abstention-probe-v2.json`; log `runs/v2/BUG-001..012.json`.
+- Đối chiếu bằng chứng gốc: v2 12/12 vs v0 đóng băng 10/12 (+2 case) trên cùng holdout; phép so sánh có kiểm soát v0 → v1 vẫn giữ ở `results/comparison.md`.
+
+## Cách chạy
+```powershell
+node tools/run-p02.mjs
+```
