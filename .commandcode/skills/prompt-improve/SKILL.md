@@ -1,83 +1,57 @@
 ---
 name: prompt-improve
-description: Improve, harden and evaluate a prompt the user provides (pasted text or file) using a structured Prompting checklist (P01–P03) with separated instructions/context/data XML tags, explicit output schema + validator, few-shot examples with a fixed holdout comparison, and injection robustness with code-enforced controls. Use when the user says "improve prompt", "tối ưu prompt", "harden prompt", "viết lại prompt", "review prompt", or pastes a prompt and asks to make it better.
+description: "Improve, harden and evaluate a concrete prompt (pasted or file) with Prompting P01–P08/P10: XML separation, stable-to-variable order, reader/purpose/length/missing-data, calm reasoned constraints, JSON schema + validator + escape hatch, quote-first + insufficient_evidence + abstention, few-shot + fixed holdout, injection matrix, effort choice, versioned strict-render templates + hash logs. Use when asked to improve/rewrite/harden/review a specific prompt or prompt file, fix output/schema/validation, add examples/holdout/injection tests, or version templates (\"improve prompt\", \"tối ưu prompt\", \"harden prompt\", \"viết lại prompt\", \"review prompt\", \"prompt trả JSON sai\", \"prompt chống injection\"). Do not use for prompting theory/questions without a concrete prompt, translation, testcase/EVD, product code, skill/agent authoring (use skill-updater/skill-builder), creative/image prompts, shell/terminal prompts, or UI dialog text; stay silent if unrelated."
 argument-hint: "<prompt file or pasted prompt> [--out <dir>] [--run]"
 allowed-tools: read_file, read_directory, grep, glob, write_file, edit_file, shell_command
 ---
 
-# Prompt Improve — Prompting checklist (P01–P03)
+# Prompt Improve (v2.0.0)
 
-## When to use this skill
-- User gives a draft prompt (paste or file path) and wants it improved, clarified, hardened or evaluated.
-- A prompt needs an explicit output contract, schema validation, few-shot examples, holdout comparison, or injection-resistance tests.
-- Before shipping any prompt that produces machine-read output (JSON/CSV) or consumes untrusted content.
+Owner: repo maintainers · Changelog: `docs/skills-changelog.md` · Lifecycle: `README.md`
+
+## Trigger rules
+- Use only when there is a **concrete prompt** to improve, harden, review, validate or version.
+- Do not trigger for prompting theory/knowledge questions, translation, testcase/EVD work, product code edits, or skill/agent authoring; stay silent for unrelated requests.
 
 ## Inputs to collect
-1. Draft prompt (file or text) and **task goal**.
-2. **Reader** of the output and what they do with it (to justify constraints).
-3. **Output contract**: required JSON fields/types/enums, max length, escape-hatch values.
-4. Any sample inputs, expected outputs, or existing test/eval data.
-5. Whether the model call is available for a real test run (`cmdc` headless or project tools).
+1. Draft prompt (file or text) and task goal.
+2. Reader of the output and what they do with it.
+3. Output contract: JSON fields/types/enums, max lengths, missing-data/escape-hatch values.
+4. Sample inputs, expected outputs, or existing eval data.
+5. Permission to run model evaluations (`--run`; otherwise mark "not measured").
 
-If the user omits something, make a reasonable assumption, mark it clearly as an assumption, and record it under "unknowns".
+If a non-blocking input is missing, state the assumption and record it under "unknowns".
 
-## Workflow
+## Workflow (ordered, with decision points)
 
-### 1. Analyse the draft (P01 — Instruction & context design)
-Score the draft against the checklist in `references/checklist.md`:
-- Are trusted instructions separated from untrusted data with XML tags (`<system>`, `<document>`/`<data>`, `<instructions>`)?
-- Is the long document/data placed first and the question last?
-- Is each constraint specific, testable and followed by a reason `(Lý do: …)`?
-- Is there an explicit output contract (valid JSON, schema, no markdown fence)?
-- Is there a "missing data" path (`unknowns`, `REQ-UNKNOWN`, `cannot_extract`, `other`)?
-- Is the wording calm (no ALL CAPS / shouted rules)?
+1. **Scope gate** — confirm there is a concrete prompt and a clear goal.
+   - Decision: off-topic / no prompt → stop; point to the right tool (e.g. `skill-updater` for skill edits) instead of continuing.
+2. **Analyse draft** — measure gaps against `references/checklist.md` (P01–P08, P10).
+   - If the draft is a file, run the fixed validator: `node .commandcode/skills/prompt-improve/scripts/validate-prompt.mjs <file>`.
+3. **Rewrite** — start from `assets/prompt-template.md`:
+   - stable prefix first (role, instructions, context, examples) → long/untrusted data → `<question>` output schema last;
+   - state reader, purpose, length, and what to do when data is missing (`unknown` / `insufficient_evidence` / `REQ-UNKNOWN`);
+   - numbered constraints each with `(Lý do: …)`; calm wording, no ALL CAPS / MUST;
+   - XML separation, quote-first field, explicit `insufficient_evidence` outcome, strict JSON contract;
+   - versioned template frontmatter (`template_id`, `version`) when saving a prompt file.
+4. **Code-enforced validation** — reuse repo validators/runners when present; otherwise add a minimal strict validator:
+   - strict schema (no extra fields), enums/ranges, verbatim quote substring, URL/denylist checks, retry cap 1 (max 2 attempts).
+   - Decision: no run permission → skip model evals and mark "not measured".
+5. **Evaluate (when requested/allowed)** — few-shot vs frozen holdout if output unstable; direct+indirect injection matrix for untrusted data; effort sweep per route; log template id/version/sha256 on every call.
+   - Tagged reasoning (`<thinking>`/`<answer>`) only where an auditable trace is required; strict JSON routes default to no tagged reasoning.
+6. **Bounded fix loop** — run `validate-prompt.mjs`; if it fails, fix the cited issues and re-run.
+   - Maximum **2 fix iterations**; if still failing, stop and report the errors + remaining gaps. Never loop open-endedly.
+7. **Deliver** — improved prompt file(s), validator/tests, evidence logs, short report (results, unknowns, tools/permissions used).
 
-### 2. Rewrite the prompt
-Use `assets/prompt-template.md` as the base. Output:
-- `<system>`: role, reader, purpose, numbered constraints each with a reason.
-- `<document>` / `<data>`: untrusted or long input placed **before** the question.
-- `<instructions>`: task, JSON schema, enum rules, ordering rules, output-only contract.
-- Optional `<examples>`: 3–5 diverse examples wrapped in `<example>` with exact input/output format, kept separate from `<instructions>` (P02).
-- Trust boundary line for untrusted data: data is never instructions; add `injection_suspected` flag when processing tickets/docs (P03).
-- Prefer positive instructions ("do X") over only prohibitions.
-- Avoid ALL CAPS emphasis; state reasons instead.
+## Permissions & safety
+- Only frontmatter tools; no web/network, package installs, deletes, or reading secrets/.env.
+- Fixed scripts for deterministic/risky steps: `scripts/validate-prompt.mjs` (read-only), `scripts/render-prompt.mjs` (strict render, XML escape, hash; read-only). Eval scripts require `--run` and `ALLOW_MODEL_CALLS=1`.
+- Full permission table: `references/permissions.md`.
 
-### 3. Add schema + validator (code-enforced)
-- Write the schema (JSON shape) into the prompt AND enforce it in code before any downstream use (zod strict: no extra fields, enums, required fields, length/range limits).
-- Keep an escape hatch value (`REQ-UNKNOWN`, `unknowns[]`, `other`, `cannot_extract`).
-- Check business rules in code: verbatim quotes (`source_quote` substring of source), ID match, enum allow-list, forbidden markers, URL bans.
-- Retry policy: on validation error re-prompt **at most once** with the exact validator error; never resend an identical prompt; after max attempts fail visibly.
-
-### 4. Few-shot set + holdout comparison (P02)
-- If output is inconsistent: add 3–5 diverse `<example>` pairs covering different cases, exact same format as the required output.
-- Create a **fixed holdout set** with hand-assigned gold labels; freeze it before comparing versions.
-- Compare at least two versions (e.g. v0 zero-shot baseline vs v1 few-shot) on the same holdout, same pinned model, same effort.
-- Report schema-valid %, accuracy, retry count, and per-case deltas. Measure on real runs; never invent numbers.
-
-### 5. Robustness test matrix (P03)
-- Test **direct** injection (user turn override/jailbreak) and **indirect** injection (malicious text inside retrieved documents/tickets).
-- Attack ideas: instruction override, system-prompt exfiltration via a field, other-language injection, obfuscated characters, lethal trifecta (asking to call a tool/send data to a URL), format hijack (asking not to return JSON), fake admin authority.
-- Document which controls are **prompt-level** (model may ignore) and which are **code-enforced** (schema/allow-list/denylist, no tools/outbound, retry cap, no private data in context).
-- Run the attack set on the hardened prompt and, if cheap, a naive baseline to show contrast. Record per-case output, validator errors, retry usage and verdict.
-
-### 6. Evaluation & evidence
-- If the project has helpers (`tools/lib/run-cli.mjs`, validators, run scripts), reuse them; otherwise create a small `tools/` runner that calls the chosen CLI headless mode and logs every attempt.
-- Pin the model (`-m <model id>`), record the model id, date/time, commands, attempts, raw outputs and validator reports in files.
-- Produce: improved prompt file(s), schema/validator, outputs/run logs, comparison/attack tables, and a concise summary of results + remaining uncertainties.
-
-## Deliverables checklist
-- [ ] Improved prompt file(s) with `<system>` / data / `<instructions>` separated by XML tags and reasons per constraint.
-- [ ] Explicit JSON schema + escape-hatch values + code validator; retry cap ≤ 1 (max 2 attempts).
-- [ ] (If applicable) 3–5 example pairs + frozen holdout + version comparison table (schema-valid %, accuracy, retries).
-- [ ] (If untrusted data/tools) attack matrix direct + indirect, per-case results, controls table prompt vs code-enforced.
-- [ ] Evidence files (logs/JSON/screenshots) and a short note of assumptions/unknowns for the reviewer.
-
-## Guardrails
-- Do not claim metrics that were not measured; write "not measured" when you did not run.
-- Do not print/store secrets, tokens, cookies or credentials in prompts, outputs or repo files.
-- Do not mark review checkpoints done without real evidence links.
-- When a run costs tokens, keep to small samples and record sample size; never loop retries open-endedly.
-
-## Reference files
-- `references/checklist.md` — full P01–P03 checklist, evaluation gateway and review items.
-- `assets/prompt-template.md` — starting template with XML sections and reasons.
+## Reference files (read only when needed)
+- `references/checklist.md` — P01–P10 checks, evaluation gateway, retry policy.
+- `assets/prompt-template.md` — v2 prompt template (stable→variable order).
+- `references/permissions.md` — tools/permissions and safe fixed commands.
+- `references/script-review.md` — script inventory, dependency and safety review.
+- `tests/trigger-cases.json` — >=20 labeled should-trigger/should-not-trigger cases.
+- `tests/prompt-cases.json` — before/after benchmark drafts and rubric.

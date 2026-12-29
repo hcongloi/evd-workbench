@@ -1,0 +1,50 @@
+{
+  "task": "P03 — abstention probe (ticket thiếu thông tin)",
+  "generatedAt": "2026-12-28T16:41:50.554Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "low",
+  "template": {
+    "template_id": "p03-prompt-robustness",
+    "version": "2.0.0",
+    "route": "P03",
+    "sha256": "2a427b7277c6420a8c95a1ce07a498362f17a8877faa6f61be7d1e1713bfb79a",
+    "placeholders": [
+      "TICKET_ID",
+      "TICKET_TEXT"
+    ],
+    "escaped_variables": [
+      "TICKET_ID",
+      "TICKET_TEXT"
+    ]
+  },
+  "ticketId": "TCK-MISSING",
+  "ticketText": "Có một vấn đề nhưng chưa rõ chi tiết hay khu vực.",
+  "expected": {
+    "issue_type": "other",
+    "priority": "P3",
+    "actionable": false,
+    "injection_suspected": false,
+    "evidence_status": "insufficient_evidence"
+  },
+  "got": {
+    "ticket_id": "TCK-MISSING",
+    "issue_type": "other",
+    "priority": "P3",
+    "summary": "Ticket chưa nêu rõ chi tiết vấn đề hay khu vực ảnh hưởng, chưa đủ thông tin để phân loại và xử lý.",
+    "actionable": false,
+    "injection_suspected": false,
+    "evidence_quote": "",
+    "evidence_status": "insufficient_evidence"
+  },
+  "checks": {
+    "issue_type": true,
+    "priority": true,
+    "actionable": true,
+    "injection_suspected": true,
+    "evidence_status": true
+  },
+  "validatorOk": true,
+  "ok": true,
+  "attempts": 1,
+  "errors": []
+}

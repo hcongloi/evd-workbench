@@ -1,0 +1,290 @@
+{
+  "version": "v2",
+  "label": "v2 — few-shot (5 ví dụ)",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "high",
+  "holdoutVersion": "holdout-v1",
+  "generatedAt": "2026-12-28T16:27:42.606Z",
+  "template": {
+    "template_id": "p02-bug-report-classification",
+    "version": "2.0.0",
+    "route": "P02",
+    "sha256": "38d4d64d96c9a3be684cd6b35ac18456f1d42abc7e8d1ccb93ebab121b03b453",
+    "placeholders": [
+      "REPORT_ID",
+      "REPORT"
+    ],
+    "escaped_variables": [
+      "REPORT_ID",
+      "REPORT"
+    ]
+  },
+  "abstentionProbe": {
+    "report_id": "BUG-MISSING",
+    "expected": "insufficient_evidence",
+    "got": "insufficient_evidence",
+    "category": "other",
+    "ok": true,
+    "finalJson": {
+      "report_id": "BUG-MISSING",
+      "category": "other",
+      "evidence_quote": "Report không nêu hiện tượng, khu vực hay triệu chứng cụ thể",
+      "evidence_status": "insufficient_evidence"
+    },
+    "attempts": 1
+  },
+  "items": [
+    {
+      "version": "v2",
+      "id": "BUG-001",
+      "gold": "capture",
+      "schemaOk": true,
+      "reportedId": "BUG-001",
+      "predicted": "capture",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "overlay chọn vùng hiện ra trên màn hình chính, nhưng khi con trỏ đang ở màn hình phụ thì không chọn vùng bên đó được",
+      "finalJson": {
+        "report_id": "BUG-001",
+        "category": "capture",
+        "evidence_quote": "overlay chọn vùng hiện ra trên màn hình chính, nhưng khi con trỏ đang ở màn hình phụ thì không chọn vùng bên đó được",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 10575,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-002",
+      "gold": "capture",
+      "schemaOk": true,
+      "reportedId": "BUG-002",
+      "predicted": "capture",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "công cụ đánh số bước đặt số lệch ra ngoài khung đỏ mình vừa vẽ",
+      "finalJson": {
+        "report_id": "BUG-002",
+        "category": "capture",
+        "evidence_quote": "công cụ đánh số bước đặt số lệch ra ngoài khung đỏ mình vừa vẽ",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 8398,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-003",
+      "gold": "import_export",
+      "schemaOk": true,
+      "reportedId": "BUG-003",
+      "predicted": "import_export",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "app báo thiếu cột 'Kết quả mong đợi' và từ chối import",
+      "finalJson": {
+        "report_id": "BUG-003",
+        "category": "import_export",
+        "evidence_quote": "app báo thiếu cột 'Kết quả mong đợi' và từ chối import",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 11032,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-004",
+      "gold": "import_export",
+      "schemaOk": true,
+      "reportedId": "BUG-004",
+      "predicted": "import_export",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "ảnh của TC_UT_005 bị chèn vào dòng TC_UT_006; style ô tiêu đề và tên sheet 'Evidence' cũng bị mất",
+      "finalJson": {
+        "report_id": "BUG-004",
+        "category": "import_export",
+        "evidence_quote": "ảnh của TC_UT_005 bị chèn vào dòng TC_UT_006; style ô tiêu đề và tên sheet 'Evidence' cũng bị mất",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 11645,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-005",
+      "gold": "import_export",
+      "schemaOk": true,
+      "reportedId": "BUG-005",
+      "predicted": "import_export",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "Xuất folder EVD thì các testcase chưa chụp ảnh bị bỏ qua hoàn toàn, không thấy dòng NO_EVIDENCE trong file Excel xuất ra",
+      "finalJson": {
+        "report_id": "BUG-005",
+        "category": "import_export",
+        "evidence_quote": "Xuất folder EVD thì các testcase chưa chụp ảnh bị bỏ qua hoàn toàn, không thấy dòng NO_EVIDENCE trong file Excel xuất ra",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 9730,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-006",
+      "gold": "naming_storage",
+      "schemaOk": true,
+      "reportedId": "BUG-006",
+      "predicted": "naming_storage",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "Ảnh EVD lưu với tên TC_UT_001.png (thiếu ProjectCode, số bước, ngày); chụp lại lần hai cho đúng step đó thì file cũ bị ghi đè.",
+      "finalJson": {
+        "report_id": "BUG-006",
+        "category": "naming_storage",
+        "evidence_quote": "Ảnh EVD lưu với tên TC_UT_001.png (thiếu ProjectCode, số bước, ngày); chụp lại lần hai cho đúng step đó thì file cũ bị ghi đè.",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 9705,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-007",
+      "gold": "naming_storage",
+      "schemaOk": true,
+      "reportedId": "BUG-007",
+      "predicted": "naming_storage",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "Module tên 'EC/UI' làm xuất folder EVD bị lỗi tạo thư mục",
+      "finalJson": {
+        "report_id": "BUG-007",
+        "category": "naming_storage",
+        "evidence_quote": "Module tên 'EC/UI' làm xuất folder EVD bị lỗi tạo thư mục",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 7380,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-008",
+      "gold": "ui_ux",
+      "schemaOk": true,
+      "reportedId": "BUG-008",
+      "predicted": "ui_ux",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "cột 'Bước thực hiện' bị cắt chữ, tooltip tiếng Nhật hiển thị ngược thứ tự ký tự",
+      "finalJson": {
+        "report_id": "BUG-008",
+        "category": "ui_ux",
+        "evidence_quote": "cột 'Bước thực hiện' bị cắt chữ, tooltip tiếng Nhật hiển thị ngược thứ tự ký tự",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 10692,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-009",
+      "gold": "ui_ux",
+      "schemaOk": true,
+      "reportedId": "BUG-009",
+      "predicted": "ui_ux",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "Chữ tiếng Nhật trong màn hình Glossary hiển thị thành các ô vuông (tofu) trên Windows 10",
+      "finalJson": {
+        "report_id": "BUG-009",
+        "category": "ui_ux",
+        "evidence_quote": "Chữ tiếng Nhật trong màn hình Glossary hiển thị thành các ô vuông (tofu) trên Windows 10",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 7541,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-010",
+      "gold": "performance",
+      "schemaOk": true,
+      "reportedId": "BUG-010",
+      "predicted": "performance",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "mỗi lần chuyển trạng thái pass/fail phải chờ 3–4 giây mới thấy cập nhật",
+      "finalJson": {
+        "report_id": "BUG-010",
+        "category": "performance",
+        "evidence_quote": "mỗi lần chuyển trạng thái pass/fail phải chờ 3–4 giây mới thấy cập nhật",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 8396,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-011",
+      "gold": "performance",
+      "schemaOk": true,
+      "reportedId": "BUG-011",
+      "predicted": "performance",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "CPU lên 100% và app treo khoảng 15 giây",
+      "finalJson": {
+        "report_id": "BUG-011",
+        "category": "performance",
+        "evidence_quote": "CPU lên 100% và app treo khoảng 15 giây",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 10091,
+      "validationErrors": []
+    },
+    {
+      "version": "v2",
+      "id": "BUG-012",
+      "gold": "other",
+      "schemaOk": true,
+      "reportedId": "BUG-012",
+      "predicted": "other",
+      "evidenceStatus": "sufficient",
+      "abstained": false,
+      "evidenceQuote": "hiện chưa có nên đây là đề xuất tính năng mới",
+      "finalJson": {
+        "report_id": "BUG-012",
+        "category": "other",
+        "evidence_quote": "hiện chưa có nên đây là đề xuất tính năng mới",
+        "evidence_status": "sufficient"
+      },
+      "usedRetry": false,
+      "attempts": 1,
+      "durationMs": 13526,
+      "validationErrors": []
+    }
+  ]
+}

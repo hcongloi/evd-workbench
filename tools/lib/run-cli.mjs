@@ -4,10 +4,12 @@ export const MODEL = 'deepseek/deepseek-v4.1-flash';
 export const CMDC = process.env.CMDC_BIN || 'cmdc.cmd';
 
 /** Chạy một prompt qua Command Code headless (stdin), trả về text cuối cùng. */
-export async function runPrompt(prompt, { model = MODEL, timeoutMs = 240000 } = {}) {
+export async function runPrompt(prompt, { model = MODEL, effort, timeoutMs = 240000 } = {}) {
   const started = Date.now();
+  const args = ['-p', '--skip-onboarding', '-m', model];
+  if (effort) args.push('--effort', effort);
   return await new Promise((resolve) => {
-    const child = spawn(CMDC, ['-p', '--skip-onboarding', '-m', model], {
+    const child = spawn(CMDC, args, {
       shell: true,
       cwd: process.cwd(),
       windowsHide: true,

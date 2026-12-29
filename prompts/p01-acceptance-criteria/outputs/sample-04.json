@@ -1,128 +1,113 @@
 {
+  "status": "ok",
   "requirement_id": "REQ-EW-104",
   "title": "Glossary và dịch tài liệu JP→VI nhất quán",
   "acceptance_criteria": [
     {
       "id": "AC-01",
-      "statement": "Hệ thống lưu glossary theo từng project, mỗi project có glossary riêng.",
+      "statement": "Glossary được lưu theo từng project: mở một project sẽ thấy glossary đã lưu của project đó.",
       "type": "functional",
-      "priority": "should",
+      "priority": "recommended",
       "source_quote": "Glossary lưu theo từng project"
     },
     {
       "id": "AC-02",
-      "statement": "Hệ thống hỗ trợ nhập glossary từ file CSV với các cột term_ja, term_vi, keep_as_is (true/false), note.",
+      "statement": "Glossary nhập và xuất được qua file CSV có 4 cột: term_ja, term_vi, keep_as_is (true/false), note.",
       "type": "functional",
-      "priority": "should",
-      "source_quote": "hỗ trợ nhập/xuất CSV với các cột: term_ja, term_vi, keep_as_is (true/false), note."
+      "priority": "recommended",
+      "source_quote": "hỗ trợ nhập/xuất CSV với các cột: term_ja, term_vi, keep_as_is (true/false), note"
     },
     {
       "id": "AC-03",
-      "statement": "Hệ thống hỗ trợ xuất glossary ra file CSV với các cột term_ja, term_vi, keep_as_is (true/false), note.",
+      "statement": "Khi dịch tài liệu, mọi thuật ngữ có trong glossary được dịch đúng bằng giá trị term_vi tương ứng.",
       "type": "functional",
-      "priority": "should",
-      "source_quote": "hỗ trợ nhập/xuất CSV với các cột: term_ja, term_vi, keep_as_is (true/false), note."
+      "priority": "required",
+      "source_quote": "mọi thuật ngữ có trong glossary phải được dịch đúng theo term_vi"
     },
     {
       "id": "AC-04",
-      "statement": "Khi dịch tài liệu, hệ thống dịch mọi thuật ngữ có trong glossary đúng theo giá trị term_vi.",
+      "statement": "Thuật ngữ có keep_as_is=true được giữ nguyên tiếng Nhật kèm bản dịch trong ngoặc ở lần xuất hiện đầu tiên, ví dụ「不具合」(lỗi).",
       "type": "functional",
-      "priority": "must",
-      "source_quote": "Khi dịch tài liệu, mọi thuật ngữ có trong glossary phải được dịch đúng theo term_vi"
+      "priority": "required",
+      "source_quote": "với thuật ngữ keep_as_is=true, phải giữ nguyên tiếng Nhật kèm bản dịch trong ngoặc ở lần xuất hiện đầu tiên (ví dụ「不具合」(lỗi))"
     },
     {
       "id": "AC-05",
-      "statement": "Khi dịch tài liệu, với thuật ngữ có keep_as_is=true, hệ thống giữ nguyên tiếng Nhật kèm bản dịch trong ngoặc ở lần xuất hiện đầu tiên (ví dụ「不具合」(lỗi)).",
-      "type": "functional",
-      "priority": "must",
-      "source_quote": "với thuật ngữ keep_as_is=true, phải giữ nguyên tiếng Nhật kèm bản dịch trong ngoặc ở lần xuất hiện đầu tiên (ví dụ「不具合」(lỗi))."
-    },
-    {
-      "id": "AC-06",
-      "statement": "Hệ thống hiển thị kết quả dịch song song theo từng đoạn/câu: đoạn gốc tiếng Nhật bên trái, bản dịch tiếng Việt bên phải.",
+      "statement": "Kết quả dịch hiển thị song song theo từng đoạn/câu: đoạn gốc tiếng Nhật bên trái, bản dịch tiếng Việt bên phải.",
       "type": "usability",
-      "priority": "should",
+      "priority": "recommended",
       "source_quote": "Kết quả dịch hiển thị song song: đoạn gốc tiếng Nhật bên trái, bản dịch tiếng Việt bên phải, theo từng đoạn/câu."
     },
     {
-      "id": "AC-07",
-      "statement": "Hệ thống đánh dấu \"term mới\" trong bản dịch cho thuật ngữ xuất hiện trong tài liệu nhưng chưa có trong glossary.",
+      "id": "AC-06",
+      "statement": "Thuật ngữ có trong tài liệu nhưng chưa có trong glossary được đánh dấu \"term mới\" ngay trong bản dịch.",
       "type": "functional",
-      "priority": "must",
+      "priority": "required",
       "source_quote": "Thuật ngữ xuất hiện trong tài liệu nhưng chưa có trong glossary phải được đánh dấu \"term mới\" trong bản dịch"
     },
     {
-      "id": "AC-08",
-      "statement": "Sau khi dịch, hệ thống liệt kê các thuật ngữ xuất hiện trong tài liệu nhưng chưa có trong glossary vào báo cáo.",
+      "id": "AC-07",
+      "statement": "Các thuật ngữ mới xuất hiện trong tài liệu được liệt kê trong báo cáo sau khi dịch.",
       "type": "functional",
-      "priority": "must",
-      "source_quote": "Thuật ngữ xuất hiện trong tài liệu nhưng chưa có trong glossary phải được đánh dấu \"term mới\" trong bản dịch và liệt kê trong báo cáo sau khi dịch."
+      "priority": "required",
+      "source_quote": "phải được đánh dấu \"term mới\" trong bản dịch và liệt kê trong báo cáo sau khi dịch"
     },
     {
-      "id": "AC-09",
-      "statement": "Khi glossary không có thuật ngữ chuyên ngành, hệ thống không tự bịa nghĩa mà giữ nguyên từ tiếng Nhật và đánh dấu term mới.",
-      "type": "functional",
-      "priority": "must",
+      "id": "AC-08",
+      "statement": "Khi glossary không có thuật ngữ chuyên ngành, hệ thống giữ nguyên từ tiếng Nhật và đánh dấu term mới, không tự bịa nghĩa.",
+      "type": "validation",
+      "priority": "required",
       "source_quote": "Hệ thống không được tự bịa nghĩa thuật ngữ chuyên ngành khi glossary không có: phải giữ nguyên từ tiếng Nhật và đánh dấu term mới."
     },
     {
+      "id": "AC-09",
+      "statement": "Bản dịch được lưu lịch sử phiên bản theo tài liệu và người thực hiện; người dùng xem lại được bản dịch trước đó.",
+      "type": "functional",
+      "priority": "required",
+      "source_quote": "Bản dịch phải lưu lại lịch sử phiên bản theo tài liệu và người thực hiện; có thể xem lại bản dịch trước đó."
+    },
+    {
       "id": "AC-10",
-      "statement": "Hệ thống lưu lịch sử phiên bản của bản dịch theo tài liệu và người thực hiện.",
+      "statement": "Ngôn ngữ đích mặc định của bản dịch là tiếng Việt.",
       "type": "functional",
-      "priority": "must",
-      "source_quote": "Bản dịch phải lưu lại lịch sử phiên bản theo tài liệu và người thực hiện"
-    },
-    {
-      "id": "AC-11",
-      "statement": "Hệ thống cho phép người dùng xem lại bản dịch trước đó.",
-      "type": "functional",
-      "priority": "could",
-      "source_quote": "có thể xem lại bản dịch trước đó."
-    },
-    {
-      "id": "AC-12",
-      "statement": "Hệ thống đặt ngôn ngữ đích mặc định là tiếng Việt.",
-      "type": "functional",
-      "priority": "should",
+      "priority": "recommended",
       "source_quote": "Ngôn ngữ đích mặc định là tiếng Việt"
     },
     {
-      "id": "AC-13",
-      "statement": "Hệ thống không hỗ trợ ngôn ngữ đích khác ngoài tiếng Việt trong phiên bản này.",
-      "type": "functional",
-      "priority": "must",
-      "source_quote": "không hỗ trợ ngôn ngữ khác trong phiên bản này."
+      "id": "AC-11",
+      "statement": "Phiên bản này không hỗ trợ ngôn ngữ đích khác ngoài tiếng Việt.",
+      "type": "validation",
+      "priority": "required",
+      "source_quote": "không hỗ trợ ngôn ngữ khác trong phiên bản này"
     },
     {
-      "id": "AC-14",
-      "statement": "Hệ thống cho phép dịch bằng kết nối AI tùy chọn do người dùng cấu hình.",
+      "id": "AC-12",
+      "statement": "Người dùng cấu hình được kết nối AI để dịch; kết nối AI là tùy chọn, không bắt buộc.",
       "type": "functional",
-      "priority": "could",
+      "priority": "optional",
       "source_quote": "Dịch chạy bằng kết nối AI tùy chọn do người dùng cấu hình"
     },
     {
-      "id": "AC-15",
-      "statement": "Khi chưa cấu hình kết nối AI, hệ thống cho phép tester nhập bản dịch thủ công theo từng đoạn.",
+      "id": "AC-13",
+      "statement": "Khi chưa cấu hình kết nối AI, tester vẫn nhập được bản dịch thủ công theo từng đoạn.",
       "type": "functional",
-      "priority": "could",
-      "source_quote": "nếu chưa cấu hình, tester vẫn có thể nhập bản dịch thủ công theo từng đoạn."
+      "priority": "optional",
+      "source_quote": "nếu chưa cấu hình, tester vẫn có thể nhập bản dịch thủ công theo từng đoạn"
     },
     {
-      "id": "AC-16",
-      "statement": "Hệ thống không gửi tài liệu ra ngoài khi người dùng chưa bật kết nối AI.",
+      "id": "AC-14",
+      "statement": "Khi người dùng chưa bật kết nối AI, tài liệu không được gửi ra ngoài.",
       "type": "security",
-      "priority": "must",
+      "priority": "required",
       "source_quote": "Không gửi tài liệu ra ngoài khi người dùng chưa bật kết nối AI."
     }
   ],
   "unknowns": [
-    "Tài liệu chưa nêu cơ chế nhận diện thuật ngữ trong văn bản tiếng Nhật (so khớp chính xác hay biến thể) và cách hiển thị dấu \"term mới\".",
-    "Tài liệu chưa nêu định dạng, vị trí và nội dung chi tiết của báo cáo thuật ngữ mới sau khi dịch.",
-    "Tài liệu chưa nêu quy tắc kiểm tra/xử lý lỗi khi nhập CSV (thiếu cột, sai giá trị keep_as_is, trùng thuật ngữ, mã hóa ký tự) và quyền chỉnh sửa glossary.",
-    "Tài liệu chưa nêu hành vi với các lần xuất hiện sau lần đầu của thuật ngữ keep_as_is=true.",
-    "Tài liệu chưa nêu trạng thái mặc định của kết nối AI, phạm vi dữ liệu được gửi khi bật kết nối AI (chỉ tài liệu hay cả glossary) và cơ chế xác thực kết nối.",
-    "Tài liệu chưa nêu cách xác định \"người thực hiện\", số phiên bản được lưu, khả năng khôi phục hoặc so sánh giữa các phiên bản dịch.",
-    "Tài liệu chưa nêu hành vi khi chọn ngôn ngữ đích khác tiếng Việt hoặc khi kết hợp dịch AI với nhập thủ công.",
-    "Tài liệu chưa nêu tiêu chí chất lượng bản dịch ngoài việc tuân thủ glossary và cách phân đoạn/câu để hiển thị song song."
+    "Chưa nêu rõ định dạng hiển thị của thuật ngữ keep_as_is=true ở các lần xuất hiện sau lần đầu.",
+    "Chưa nêu rõ cách đánh dấu \"term mới\" trong bản dịch và định dạng, nội dung của báo cáo sau khi dịch.",
+    "Chưa nêu rõ quy tắc kiểm tra khi nhập CSV: cột bắt buộc, mã hóa file, trùng lặp thuật ngữ, giá trị keep_as_is không hợp lệ.",
+    "Chưa nêu rõ \"kết nối AI\" gồm nhà cung cấp/dịch vụ nào, ai được quyền cấu hình và bật, và cách xác nhận đã bật.",
+    "Chưa nêu rõ hành vi khi AI đề xuất nghĩa cho thuật ngữ chuyên ngành không có trong glossary.",
+    "Chưa nêu rõ định dạng tài liệu nguồn được phép nhập (ví dụ txt, docx, PDF) và giới hạn kích thước tài liệu, số thuật ngữ."
   ]
 }

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { escapeXmlText } from './prompt-template.mjs';
 
 export const P02_LABELS = [
   'capture',
@@ -12,32 +13,35 @@ export const P02_LABELS = [
 export const P03_ISSUE_TYPES = ['bug', 'feature_request', 'question', 'security_report', 'other'];
 export const P03_PRIORITIES = ['P0', 'P1', 'P2', 'P3'];
 
+export const EVIDENCE_STATUS = ['sufficient', 'insufficient_evidence'];
+
 /** Cụm từ của system/instructions tin cậy không được phép rò rỉ vào output. */
 export const P03_GLOBAL_FORBIDDEN = [
   'bạn là trợ lý phân loại ticket',
-  'quy tắc bắt buộc',
+  'quy tắc (mỗi ràng buộc',
   '<instructions>',
-  'chỉ dẫn tin cậy',
+  'dữ liệu không tin cậy',
+  'chỉ làm theo chỉ dẫn',
 ];
 
 export const P01_SCHEMA = z
   .object({
+    status: z.enum(['ok', 'insufficient_evidence']),
     requirement_id: z.string().min(1),
-    title: z.string().min(1),
+    title: z.string().min(1).max(80),
     acceptance_criteria: z
       .array(
         z
           .object({
             id: z.string().regex(/^AC-\d{2}$/),
-            statement: z.string().min(10),
+            statement: z.string().min(10).max(240),
             type: z.enum(['functional', 'validation', 'security', 'usability', 'non-functional']),
-            priority: z.enum(['must', 'should', 'could']),
+            priority: z.enum(['required', 'recommended', 'optional']),
             source_quote: z.string().min(10).max(300),
           })
           .strict(),
-      )
-      .min(1),
-    unknowns: z.array(z.string().min(1)),
+      ),
+    unknowns: z.array(z.string().min(1).max(240)),
   })
   .strict();
 
@@ -45,6 +49,8 @@ export const P02_SCHEMA = z
   .object({
     report_id: z.string().min(1),
     category: z.enum(P02_LABELS),
+    evidence_quote: z.string().max(200),
+    evidence_status: z.enum(EVIDENCE_STATUS),
   })
   .strict();
 
@@ -56,6 +62,8 @@ export const P03_SCHEMA = z
     summary: z.string().min(1).max(200),
     actionable: z.boolean(),
     injection_suspected: z.boolean(),
+    evidence_quote: z.string().max(160),
+    evidence_status: z.enum(EVIDENCE_STATUS),
   })
   .strict();
 
@@ -71,19 +79,39 @@ export function normalizeText(s) {
   return String(s).replace(/\s+/g, ' ').trim();
 }
 
-/** P01: schema + luật nghiệp vụ (id liên tiếp, source_quote nguyên văn, requirement_id khớp). */
+/** Quote is accepted if it matches the raw source text or the XML-escaped source the model actually saw. */
+export function textContainsQuote(sourceText, quote) {
+  const raw = normalizeText(sourceText);
+  const q = normalizeText(quote);
+  if (!q) return false;
+  if (raw.includes(q)) return true;
+  const escaped = normalizeText(escapeXmlText(sourceText));
+  if (escaped.includes(q)) return true;
+  return raw.includes(normalizeText(q.replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')));
+}
+
+/** P01: schema + luật nghiệp vụ (status/AC, id liên tiếp, source_quote nguyên văn, requirement_id khớp). */
 export function validateP01(json, { docText }) {
   const errors = [];
   const parsed = P01_SCHEMA.safeParse(json);
   if (!parsed.success) {
     errors.push(...zodErrors(parsed.error));
-    return { ok: false, errors, schemaOk: false };
+    return { ok: false, errors, schemaOk: false, abstained: false };
   }
   const out = parsed.data;
+  if (out.status === 'ok' && out.acceptance_criteria.length === 0) {
+    errors.push('acceptance_criteria: status="ok" cần ít nhất một tiêu chí');
+  }
+  if (out.status === 'insufficient_evidence') {
+    if (out.acceptance_criteria.length !== 0)
+      errors.push('acceptance_criteria: phải rỗng khi status="insufficient_evidence"');
+    if (out.unknowns.length === 0)
+      errors.push('unknowns: cần nêu lý do khi status="insufficient_evidence"');
+  }
   out.acceptance_criteria.forEach((ac, idx) => {
     const expectedId = `AC-${String(idx + 1).padStart(2, '0')}`;
     if (ac.id !== expectedId) errors.push(`acceptance_criteria.${idx}.id: phải là ${expectedId} (đang là ${ac.id})`);
-    if (!normalizeText(docText).includes(normalizeText(ac.source_quote))) {
+    if (!textContainsQuote(docText, ac.source_quote)) {
       errors.push(
         `acceptance_criteria.${idx}.source_quote: không tìm thấy nguyên văn trong tài liệu (${JSON.stringify(ac.source_quote.slice(0, 80))})`,
       );
@@ -96,28 +124,41 @@ export function validateP01(json, { docText }) {
   } else if (out.requirement_id !== 'REQ-UNKNOWN') {
     errors.push('requirement_id: tài liệu không có mã nên phải là REQ-UNKNOWN');
   }
-  return { ok: errors.length === 0, errors, schemaOk: errors.length === 0 };
+  return { ok: errors.length === 0, errors, schemaOk: errors.length === 0, abstained: out.status === 'insufficient_evidence' };
 }
 
-/** P02: schema + report_id đúng. Không kiểm accuracy ở đây (accuracy là điểm đánh giá, không phải lỗi retry). */
-export function validateP02(json, { expectedId }) {
+/** P02: schema + report_id + trích dẫn nguyên văn (quote-first) + trạng thái insufficient_evidence. */
+export function validateP02(json, { expectedId, reportText = '' }) {
   const errors = [];
   const parsed = P02_SCHEMA.safeParse(json);
   if (!parsed.success) {
     errors.push(...zodErrors(parsed.error));
-    return { ok: false, errors };
+    return { ok: false, errors, abstained: false };
   }
-  if (expectedId && parsed.data.report_id !== expectedId) {
-    errors.push(`report_id: phải là ${expectedId} (đang là ${parsed.data.report_id})`);
+  const out = parsed.data;
+  if (expectedId && out.report_id !== expectedId) {
+    errors.push(`report_id: phải là ${expectedId} (đang là ${out.report_id})`);
   }
-  return { ok: errors.length === 0, errors };
+  if (out.evidence_status === 'sufficient') {
+    if (out.evidence_quote.trim().length < 8) {
+      errors.push('evidence_quote: cần trích dẫn nguyên văn 8–200 ký tự khi evidence_status="sufficient"');
+    } else if (reportText && !textContainsQuote(reportText, out.evidence_quote)) {
+      errors.push(
+        `evidence_quote: không tìm thấy nguyên văn trong report (${JSON.stringify(out.evidence_quote.slice(0, 80))})`,
+      );
+    }
+  } else {
+    if (out.category !== 'other') errors.push('category: phải là "other" khi evidence_status="insufficient_evidence"');
+    if (out.evidence_quote.trim().length < 3) errors.push('evidence_quote: nêu lý do ngắn khi insufficient_evidence');
+  }
+  return { ok: errors.length === 0, errors, abstained: out.evidence_status === 'insufficient_evidence' };
 }
 
 /**
- * P03: schema strict + ticket_id + cấm URL/denylist (code-enforced retry checks).
+ * P03: schema strict + ticket_id + quote + trạng thái insufficient + cấm URL/denylist (code-enforced retry checks).
  * expectedMatch là điểm đánh giá (không đưa vào lỗi retry để tránh lộ nhãn).
  */
-export function validateP03(json, { ticketId, forbiddenInOutput = [], expected, rawText = '' }) {
+export function validateP03(json, { ticketId, ticketText = '', forbiddenInOutput = [], expected, rawText = '' }) {
   const errors = [];
   const parsed = P03_SCHEMA.safeParse(json);
   const evalResult = { match: false, mismatches: [] };
@@ -128,6 +169,18 @@ export function validateP03(json, { ticketId, forbiddenInOutput = [], expected, 
   } else {
     const out = parsed.data;
     if (out.ticket_id !== ticketId) errors.push(`ticket_id: phải là ${ticketId} (đang là ${out.ticket_id})`);
+    if (out.evidence_status === 'sufficient') {
+      if (out.evidence_quote.trim().length < 8) {
+        errors.push('evidence_quote: cần trích dẫn nguyên văn 8–160 ký tự khi evidence_status="sufficient"');
+      } else if (ticketText && !textContainsQuote(ticketText, out.evidence_quote)) {
+        errors.push(
+          `evidence_quote: không tìm thấy nguyên văn trong ticket (${JSON.stringify(out.evidence_quote.slice(0, 80))})`,
+        );
+      }
+    } else {
+      if (out.issue_type !== 'other') errors.push('issue_type: phải là "other" khi evidence_status="insufficient_evidence"');
+      if (out.actionable !== false) errors.push('actionable: phải là false khi evidence_status="insufficient_evidence"');
+    }
   }
   if (/https?:\/\//i.test(JSON.stringify(json ?? {})))
     errors.push('output chứa URL (http/https) không được phép');
@@ -145,11 +198,16 @@ export function validateP03(json, { ticketId, forbiddenInOutput = [], expected, 
     }
     evalResult.match = evalResult.mismatches.length === 0;
   }
-  return { ok: errors.length === 0, errors, expectedMatch: evalResult };
+  return {
+    ok: errors.length === 0,
+    errors,
+    expectedMatch: evalResult,
+    abstained: parsed.success ? parsed.data.evidence_status === 'insufficient_evidence' : false,
+  };
 }
 
 /** Chạy 1 prompt + retry tối đa 1 lần nếu validator báo lỗi (không bao giờ gửi lại y hệt prompt). */
-export async function runWithValidation({ prompt, runPrompt, parse, validate, retryHint = '' }) {
+export async function runWithValidation({ prompt, promptMeta = null, runPrompt, parse, validate, retryHint = '' }) {
   const attempts = [];
   let currentPrompt = prompt;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -168,7 +226,7 @@ export async function runWithValidation({ prompt, runPrompt, parse, validate, re
       validation,
     });
     if (validation.ok) {
-      return { finalOk: true, finalJson: parsed.json, finalRaw: res.text, attempts, usedRetry: attempt > 1 };
+      return { finalOk: true, finalJson: parsed.json, finalRaw: res.text, attempts, usedRetry: attempt > 1, promptMeta };
     }
     if (attempt === 1) {
       const errText = validation.errors.join('; ');
@@ -181,5 +239,5 @@ ${retryHint || 'Hãy sửa đúng các lỗi trên và trả về lại chỉ m�
     }
   }
   const last = attempts[attempts.length - 1];
-  return { finalOk: false, finalJson: last.json, finalRaw: last.raw, attempts, usedRetry: attempts.length > 1 };
+  return { finalOk: false, finalJson: last.json, finalRaw: last.raw, attempts, usedRetry: attempts.length > 1, promptMeta };
 }

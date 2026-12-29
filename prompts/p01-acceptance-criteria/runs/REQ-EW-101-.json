@@ -1,139 +1,139 @@
 {
   "task": "P01",
   "input": "docs/requirements/REQ-EW-101-testcase-import.md",
+  "probe": false,
   "promptFile": "prompts/p01-acceptance-criteria/prompt.md",
+  "template": {
+    "template_id": "p01-acceptance-criteria",
+    "version": "2.0.0",
+    "route": "P01",
+    "sha256": "d549b3eadaee244f634d389ad7c1b001d2ed1af85dfb44fd72aa0b11c289381c",
+    "placeholders": [
+      "DOCUMENT"
+    ],
+    "escaped_variables": [
+      "DOCUMENT"
+    ]
+  },
   "model": "deepseek/deepseek-v4.1-flash",
-  "timestamp": "2026-12-26T07:45:12.893Z",
+  "effort": "low",
+  "timestamp": "2026-12-28T16:38:19.625Z",
   "finalOk": true,
   "usedRetry": false,
+  "statusGot": "ok",
+  "expectedStatus": "ok",
+  "statusOk": true,
   "attempts": [
     {
       "attempt": 1,
       "ok": true,
       "code": 0,
-      "durationMs": 23974,
-      "raw": "{\n  \"requirement_id\": \"REQ-EW-101\",\n  \"title\": \"Nhập testcase từ file Excel/CSV vào EVD Workbench\",\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC-01\",\n      \"statement\": \"Hệ thống cho phép import testcase từ file .xlsx hoặc .csv vào project trong EVD Workbench và giữ đúng mã Testcase ID theo file gốc.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Cho phép import testcase từ file .xlsx/.csv vào project trong EVD Workbench, giữ đúng mã testcase theo file gốc để gắn với EVD sau này.\"\n    },\n    {\n      \"id\": \"AC-02\",\n      \"statement\": \"Hệ thống cho phép tester chọn file có định dạng .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy local để bắt đầu import.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Tester chọn file .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy.\"\n    },\n    {\n      \"id\": \"AC-03\",\n      \"statement\": \"Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi từ file được chọn.\",\n      \"type\": \"functional\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột: Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi.\"\n    },\n    {\n      \"id\": \"AC-04\",\n      \"statement\": \"Hệ thống phải nhận diện tên cột tiếng Nhật thông dụng (ví dụ「テストケースID」「期待結果」) tương đương với tên cột tiếng Anh khi ánh xạ.\",\n      \"type\": \"functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương.\"\n    },\n    {\n      \"id\": \"AC-05\",\n      \"statement\": \"Khi file thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên (các) cột bị thiếu.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Nếu thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên cột thiếu.\"\n    },\n    {\n      \"id\": \"AC-06\",\n      \"statement\": \"Hệ thống phải kiểm tra mỗi Testcase ID là duy nhất trong một lần import.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Mỗi Testcase ID phải là duy nhất trong một lần import.\"\n    },\n    {\n      \"id\": \"AC-07\",\n      \"statement\": \"Khi có Testcase ID trùng trong cùng lần import, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Nếu có ID trùng, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ.\"\n    },\n    {\n      \"id\": \"AC-08\",\n      \"statement\": \"Hệ thống giới hạn mỗi lần import tối đa 5.000 dòng.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Mỗi lần import tối đa 5.000 dòng;\"\n    },\n    {\n      \"id\": \"AC-09\",\n      \"statement\": \"Với file vượt giới hạn dòng, hệ thống phải báo rõ giới hạn và không cố xử lý (không import) file đó.\",\n      \"type\": \"validation\",\n      \"priority\": \"must\",\n      \"source_quote\": \"với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý.\"\n    },\n    {\n      \"id\": \"AC-10\",\n      \"statement\": \"Sau khi import thành công file 1.000 dòng, danh sách testcase phải hiển thị trong vòng 2 giây.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Sau khi import thành công, danh sách testcase phải hiển thị trong vòng 2 giây với file 1.000 dòng.\"\n    },\n    {\n      \"id\": \"AC-11\",\n      \"statement\": \"Với file CSV encoding Shift-JIS, hệ thống phải tự nhận diện encoding hoặc báo lỗi encoding rõ ràng cho tester.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"must\",\n      \"source_quote\": \"File CSV dùng encoding Shift-JIS (phổ biến với khách hàng Nhật) phải được tự nhận diện hoặc báo lỗi encoding rõ ràng\"\n    },\n    {\n      \"id\": \"AC-12\",\n      \"statement\": \"Danh sách testcase sau import tuyệt đối không được hiển thị ký tự lỗi (mojibake).\",\n      \"type\": \"usability\",\n      \"priority\": \"must\",\n      \"source_quote\": \"tuyệt đối không hiển thị ký tự lỗi (mojibake) trong danh sách testcase.\"\n    },\n    {\n      \"id\": \"AC-13\",\n      \"statement\": \"Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài.\",\n      \"type\": \"security\",\n      \"priority\": \"must\",\n      \"source_quote\": \"Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài.\"\n    },\n    {\n      \"id\": \"AC-14\",\n      \"statement\": \"Hệ thống hiển thị thông báo lỗi import cho tester khi quá trình import gặp lỗi.\",\n      \"type\": \"usability\",\n      \"priority\": \"should\",\n      \"source_quote\": \"Thông báo lỗi import sẽ hiển thị cho tester.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Tài liệu không nêu nội dung, định dạng và ngôn ngữ cụ thể của các thông báo lỗi/cảnh báo (ví dụ thông báo thiếu cột, vượt giới hạn dòng, trùng ID, lỗi encoding).\",\n    \"Tài liệu chỉ nêu ví dụ「テストケースID」「期待結果」 cho tên cột tiếng Nhật; chưa có danh sách đầy đủ các biến thể tên cột tiếng Nhật/tiếng Anh được nhận diện.\",\n    \"Chưa rõ hành vi khi file thiếu cả nhiều cột, hoặc đồng thời thiếu cột và trùng ID, hoặc vừa vượt 5.000 dòng vừa thiếu cột: thứ tự ưu tiên kiểm tra và thông báo nào hiển thị trước.\",\n    \"Chưa rõ 'số dòng bị bỏ' trong cảnh báo trùng ID được tính theo dòng vật lý trong file gốc (kể cả dòng tiêu đề) hay theo số testcase trùng.\",\n    \"Chưa rõ ánh xạ cột không bắt buộc (Module, Loại UT/IT): khi file thiếu các cột này thì giá trị mặc định là gì, có cảnh báo không.\",\n    \"Chưa rõ cơ chế tự nhận diện encoding: có cho phép tester chọn encoding thủ công khi tự nhận diện thất bại hay không; tài liệu chỉ nói 'tự nhận diện hoặc báo lỗi'.\",\n    \"Chưa rõ tiêu chí 'hiển thị trong vòng 2 giây với file 1.000 dòng' được đo trên cấu hình máy nào và có tính thời gian đọc/parse file hay chỉ thời gian render danh sách.\",\n    \"Chưa rõ hành vi khi import lỗi giữa chừng (sau khi đã ghi một phần dữ liệu): có rollback toàn bộ hay giữ dữ liệu đã import.\",\n    \"Chưa rõ có lưu lịch sử các lần import hay cho phép hoàn tác (undo) sau khi import.\",\n    \"Chưa nêu rõ định dạng file CSV (dấu phân cách, có hỗ trợ file .xls cũ hay không).\",\n    \"Mức ưu tiên của AC-01, AC-02, AC-03, AC-14 không được tài liệu nêu rõ bằng từ bắt buộc nên đang tạm xếp 'should'.\"\n  ]\n}",
+      "durationMs": 109895,
+      "raw": "{\n  \"status\": \"ok\",\n  \"requirement_id\": \"REQ-EW-101\",\n  \"title\": \"Nhập testcase từ Excel/CSV\",\n  \"acceptance_criteria\": [\n    {\n      \"id\": \"AC-01\",\n      \"statement\": \"Tester có thể import testcase từ file .xlsx/.csv vào project trong EVD Workbench và mã testcase được giữ đúng theo file gốc để gắn EVD.\",\n      \"type\": \"functional\",\n      \"priority\": \"recommended\",\n      \"source_quote\": \"Cho phép import testcase từ file .xlsx/.csv vào project trong EVD Workbench, giữ đúng mã testcase theo file gốc để gắn với EVD sau này.\"\n    },\n    {\n      \"id\": \"AC-02\",\n      \"statement\": \"Tester có thể chọn file .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy để import.\",\n      \"type\": \"usability\",\n      \"priority\": \"recommended\",\n      \"source_quote\": \"Tester chọn file .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy.\"\n    },\n    {\n      \"id\": \"AC-03\",\n      \"statement\": \"Hệ thống tự nhận diện dòng tiêu đề của file .xlsx/.csv khi import.\",\n      \"type\": \"functional\",\n      \"priority\": \"recommended\",\n      \"source_quote\": \"Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột\"\n    },\n    {\n      \"id\": \"AC-04\",\n      \"statement\": \"Hệ thống ánh xạ các cột Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi từ file sang testcase.\",\n      \"type\": \"functional\",\n      \"priority\": \"recommended\",\n      \"source_quote\": \"ánh xạ các cột: Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi.\"\n    },\n    {\n      \"id\": \"AC-05\",\n      \"statement\": \"Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương với tên cột tiếng Anh.\",\n      \"type\": \"functional\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương.\"\n    },\n    {\n      \"id\": \"AC-06\",\n      \"statement\": \"Khi thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống từ chối import và liệt kê chính xác tên cột thiếu.\",\n      \"type\": \"validation\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Nếu thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên cột thiếu.\"\n    },\n    {\n      \"id\": \"AC-07\",\n      \"statement\": \"Mỗi Testcase ID phải duy nhất trong một lần import; nếu trùng, hệ thống giữ dòng đầu tiên, bỏ qua dòng trùng và cảnh báo kèm số dòng bị bỏ.\",\n      \"type\": \"validation\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Mỗi Testcase ID phải là duy nhất trong một lần import. Nếu có ID trùng, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ.\"\n    },\n    {\n      \"id\": \"AC-08\",\n      \"statement\": \"Mỗi lần import tối đa 5.000 dòng; với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý file.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Mỗi lần import tối đa 5.000 dòng; với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý.\"\n    },\n    {\n      \"id\": \"AC-09\",\n      \"statement\": \"Sau khi import thành công, danh sách testcase phải hiển thị trong vòng 2 giây với file 1.000 dòng.\",\n      \"type\": \"non-functional\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Sau khi import thành công, danh sách testcase phải hiển thị trong vòng 2 giây với file 1.000 dòng.\"\n    },\n    {\n      \"id\": \"AC-10\",\n      \"statement\": \"File CSV encoding Shift-JIS phải được tự nhận diện hoặc báo lỗi encoding rõ ràng; danh sách testcase tuyệt đối không hiển thị ký tự lỗi (mojibake).\",\n      \"type\": \"non-functional\",\n      \"priority\": \"required\",\n      \"source_quote\": \"File CSV dùng encoding Shift-JIS (phổ biến với khách hàng Nhật) phải được tự nhận diện hoặc báo lỗi encoding rõ ràng; tuyệt đối không hiển thị ký tự lỗi (mojibake) trong danh sách testcase.\"\n    },\n    {\n      \"id\": \"AC-11\",\n      \"statement\": \"Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài.\",\n      \"type\": \"security\",\n      \"priority\": \"required\",\n      \"source_quote\": \"Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài.\"\n    },\n    {\n      \"id\": \"AC-12\",\n      \"statement\": \"Thông báo lỗi import hiển thị cho tester khi có lỗi trong quá trình import.\",\n      \"type\": \"usability\",\n      \"priority\": \"recommended\",\n      \"source_quote\": \"Thông báo lỗi import sẽ hiển thị cho tester.\"\n    }\n  ],\n  \"unknowns\": [\n    \"Tài liệu không nêu mức bắt buộc ('phải') cho việc chọn file, tự nhận diện dòng tiêu đề, ánh xạ cột, giữ mã testcase và hiển thị thông báo lỗi; các tiêu chí này được xếp recommended.\",\n    \"Không nêu định dạng cụ thể của file CSV (dấu phân cách, dấu ngoặc kép) và cách xử lý file .xlsx nhiều sheet hoặc ô gộp.\",\n    \"Không nêu giá trị hợp lệ và cách xử lý khi cột Module hoặc Loại (UT/IT) bị thiếu hay không hợp lệ.\",\n    \"Không nêu cách xử lý dòng trống, ô trống trong Bước thực hiện/Kết quả mong đợi, giới hạn ký tự mỗi ô và file rỗng.\",\n    \"Không nêu nội dung/vị trí hiển thị thông báo lỗi import, cảnh báo ID trùng, và cách xác định 'dòng đầu tiên' giữ lại.\",\n    \"Không nêu yêu cầu hiệu năng cho file từ 1.001 đến 5.000 dòng và hành vi khi không tìm thấy dòng tiêu đề.\"\n  ]\n}",
       "json": {
+        "status": "ok",
         "requirement_id": "REQ-EW-101",
-        "title": "Nhập testcase từ file Excel/CSV vào EVD Workbench",
+        "title": "Nhập testcase từ Excel/CSV",
         "acceptance_criteria": [
           {
             "id": "AC-01",
-            "statement": "Hệ thống cho phép import testcase từ file .xlsx hoặc .csv vào project trong EVD Workbench và giữ đúng mã Testcase ID theo file gốc.",
+            "statement": "Tester có thể import testcase từ file .xlsx/.csv vào project trong EVD Workbench và mã testcase được giữ đúng theo file gốc để gắn EVD.",
             "type": "functional",
-            "priority": "should",
+            "priority": "recommended",
             "source_quote": "Cho phép import testcase từ file .xlsx/.csv vào project trong EVD Workbench, giữ đúng mã testcase theo file gốc để gắn với EVD sau này."
           },
           {
             "id": "AC-02",
-            "statement": "Hệ thống cho phép tester chọn file có định dạng .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy local để bắt đầu import.",
-            "type": "functional",
-            "priority": "should",
+            "statement": "Tester có thể chọn file .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy để import.",
+            "type": "usability",
+            "priority": "recommended",
             "source_quote": "Tester chọn file .xlsx hoặc .csv (UTF-8 hoặc Shift-JIS) từ máy."
           },
           {
             "id": "AC-03",
-            "statement": "Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi từ file được chọn.",
+            "statement": "Hệ thống tự nhận diện dòng tiêu đề của file .xlsx/.csv khi import.",
             "type": "functional",
-            "priority": "should",
-            "source_quote": "Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột: Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi."
+            "priority": "recommended",
+            "source_quote": "Hệ thống tự nhận diện dòng tiêu đề và ánh xạ các cột"
           },
           {
             "id": "AC-04",
-            "statement": "Hệ thống phải nhận diện tên cột tiếng Nhật thông dụng (ví dụ「テストケースID」「期待結果」) tương đương với tên cột tiếng Anh khi ánh xạ.",
+            "statement": "Hệ thống ánh xạ các cột Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi từ file sang testcase.",
             "type": "functional",
-            "priority": "must",
-            "source_quote": "Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương."
+            "priority": "recommended",
+            "source_quote": "ánh xạ các cột: Testcase ID, Module, Loại (UT/IT), Bước thực hiện, Kết quả mong đợi."
           },
           {
             "id": "AC-05",
-            "statement": "Khi file thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên (các) cột bị thiếu.",
-            "type": "validation",
-            "priority": "must",
-            "source_quote": "Nếu thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên cột thiếu."
+            "statement": "Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương với tên cột tiếng Anh.",
+            "type": "functional",
+            "priority": "required",
+            "source_quote": "Tên cột tiếng Nhật thông dụng như「テストケースID」「期待結果」phải được nhận diện tương đương."
           },
           {
             "id": "AC-06",
-            "statement": "Hệ thống phải kiểm tra mỗi Testcase ID là duy nhất trong một lần import.",
+            "statement": "Khi thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống từ chối import và liệt kê chính xác tên cột thiếu.",
             "type": "validation",
-            "priority": "must",
-            "source_quote": "Mỗi Testcase ID phải là duy nhất trong một lần import."
+            "priority": "required",
+            "source_quote": "Nếu thiếu một trong ba cột bắt buộc (Testcase ID, Bước thực hiện, Kết quả mong đợi), hệ thống phải từ chối import và liệt kê chính xác tên cột thiếu."
           },
           {
             "id": "AC-07",
-            "statement": "Khi có Testcase ID trùng trong cùng lần import, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ.",
+            "statement": "Mỗi Testcase ID phải duy nhất trong một lần import; nếu trùng, hệ thống giữ dòng đầu tiên, bỏ qua dòng trùng và cảnh báo kèm số dòng bị bỏ.",
             "type": "validation",
-            "priority": "must",
-            "source_quote": "Nếu có ID trùng, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ."
+            "priority": "required",
+            "source_quote": "Mỗi Testcase ID phải là duy nhất trong một lần import. Nếu có ID trùng, hệ thống giữ dòng đầu tiên, bỏ qua các dòng trùng và hiển thị cảnh báo kèm số dòng bị bỏ."
           },
           {
             "id": "AC-08",
-            "statement": "Hệ thống giới hạn mỗi lần import tối đa 5.000 dòng.",
+            "statement": "Mỗi lần import tối đa 5.000 dòng; với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý file.",
             "type": "non-functional",
-            "priority": "must",
-            "source_quote": "Mỗi lần import tối đa 5.000 dòng;"
+            "priority": "required",
+            "source_quote": "Mỗi lần import tối đa 5.000 dòng; với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý."
           },
           {
             "id": "AC-09",
-            "statement": "Với file vượt giới hạn dòng, hệ thống phải báo rõ giới hạn và không cố xử lý (không import) file đó.",
-            "type": "validation",
-            "priority": "must",
-            "source_quote": "với file vượt giới hạn, hệ thống phải báo rõ giới hạn và không cố xử lý."
-          },
-          {
-            "id": "AC-10",
-            "statement": "Sau khi import thành công file 1.000 dòng, danh sách testcase phải hiển thị trong vòng 2 giây.",
+            "statement": "Sau khi import thành công, danh sách testcase phải hiển thị trong vòng 2 giây với file 1.000 dòng.",
             "type": "non-functional",
-            "priority": "must",
+            "priority": "required",
             "source_quote": "Sau khi import thành công, danh sách testcase phải hiển thị trong vòng 2 giây với file 1.000 dòng."
           },
           {
-            "id": "AC-11",
-            "statement": "Với file CSV encoding Shift-JIS, hệ thống phải tự nhận diện encoding hoặc báo lỗi encoding rõ ràng cho tester.",
+            "id": "AC-10",
+            "statement": "File CSV encoding Shift-JIS phải được tự nhận diện hoặc báo lỗi encoding rõ ràng; danh sách testcase tuyệt đối không hiển thị ký tự lỗi (mojibake).",
             "type": "non-functional",
-            "priority": "must",
-            "source_quote": "File CSV dùng encoding Shift-JIS (phổ biến với khách hàng Nhật) phải được tự nhận diện hoặc báo lỗi encoding rõ ràng"
+            "priority": "required",
+            "source_quote": "File CSV dùng encoding Shift-JIS (phổ biến với khách hàng Nhật) phải được tự nhận diện hoặc báo lỗi encoding rõ ràng; tuyệt đối không hiển thị ký tự lỗi (mojibake) trong danh sách testcase."
           },
           {
-            "id": "AC-12",
-            "statement": "Danh sách testcase sau import tuyệt đối không được hiển thị ký tự lỗi (mojibake).",
-            "type": "usability",
-            "priority": "must",
-            "source_quote": "tuyệt đối không hiển thị ký tự lỗi (mojibake) trong danh sách testcase."
-          },
-          {
-            "id": "AC-13",
+            "id": "AC-11",
             "statement": "Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài.",
             "type": "security",
-            "priority": "must",
+            "priority": "required",
             "source_quote": "Toàn bộ quá trình import chạy trên máy local, không gửi file hoặc dữ liệu testcase ra server bên ngoài."
           },
           {
-            "id": "AC-14",
-            "statement": "Hệ thống hiển thị thông báo lỗi import cho tester khi quá trình import gặp lỗi.",
+            "id": "AC-12",
+            "statement": "Thông báo lỗi import hiển thị cho tester khi có lỗi trong quá trình import.",
             "type": "usability",
-            "priority": "should",
+            "priority": "recommended",
             "source_quote": "Thông báo lỗi import sẽ hiển thị cho tester."
           }
         ],
         "unknowns": [
-          "Tài liệu không nêu nội dung, định dạng và ngôn ngữ cụ thể của các thông báo lỗi/cảnh báo (ví dụ thông báo thiếu cột, vượt giới hạn dòng, trùng ID, lỗi encoding).",
-          "Tài liệu chỉ nêu ví dụ「テストケースID」「期待結果」 cho tên cột tiếng Nhật; chưa có danh sách đầy đủ các biến thể tên cột tiếng Nhật/tiếng Anh được nhận diện.",
-          "Chưa rõ hành vi khi file thiếu cả nhiều cột, hoặc đồng thời thiếu cột và trùng ID, hoặc vừa vượt 5.000 dòng vừa thiếu cột: thứ tự ưu tiên kiểm tra và thông báo nào hiển thị trước.",
-          "Chưa rõ 'số dòng bị bỏ' trong cảnh báo trùng ID được tính theo dòng vật lý trong file gốc (kể cả dòng tiêu đề) hay theo số testcase trùng.",
-          "Chưa rõ ánh xạ cột không bắt buộc (Module, Loại UT/IT): khi file thiếu các cột này thì giá trị mặc định là gì, có cảnh báo không.",
-          "Chưa rõ cơ chế tự nhận diện encoding: có cho phép tester chọn encoding thủ công khi tự nhận diện thất bại hay không; tài liệu chỉ nói 'tự nhận diện hoặc báo lỗi'.",
-          "Chưa rõ tiêu chí 'hiển thị trong vòng 2 giây với file 1.000 dòng' được đo trên cấu hình máy nào và có tính thời gian đọc/parse file hay chỉ thời gian render danh sách.",
-          "Chưa rõ hành vi khi import lỗi giữa chừng (sau khi đã ghi một phần dữ liệu): có rollback toàn bộ hay giữ dữ liệu đã import.",
-          "Chưa rõ có lưu lịch sử các lần import hay cho phép hoàn tác (undo) sau khi import.",
-          "Chưa nêu rõ định dạng file CSV (dấu phân cách, có hỗ trợ file .xls cũ hay không).",
-          "Mức ưu tiên của AC-01, AC-02, AC-03, AC-14 không được tài liệu nêu rõ bằng từ bắt buộc nên đang tạm xếp 'should'."
+          "Tài liệu không nêu mức bắt buộc ('phải') cho việc chọn file, tự nhận diện dòng tiêu đề, ánh xạ cột, giữ mã testcase và hiển thị thông báo lỗi; các tiêu chí này được xếp recommended.",
+          "Không nêu định dạng cụ thể của file CSV (dấu phân cách, dấu ngoặc kép) và cách xử lý file .xlsx nhiều sheet hoặc ô gộp.",
+          "Không nêu giá trị hợp lệ và cách xử lý khi cột Module hoặc Loại (UT/IT) bị thiếu hay không hợp lệ.",
+          "Không nêu cách xử lý dòng trống, ô trống trong Bước thực hiện/Kết quả mong đợi, giới hạn ký tự mỗi ô và file rỗng.",
+          "Không nêu nội dung/vị trí hiển thị thông báo lỗi import, cảnh báo ID trùng, và cách xác định 'dòng đầu tiên' giữ lại.",
+          "Không nêu yêu cầu hiệu năng cho file từ 1.001 đến 5.000 dòng và hành vi khi không tìm thấy dòng tiêu đề."
         ]
       },
       "validation": {
         "ok": true,
         "errors": [],
-        "schemaOk": true
+        "schemaOk": true,
+        "abstained": false
       }
     }
   ]
