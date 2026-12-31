@@ -1,0 +1,17 @@
+{
+  "defaultConnector": "readonly-reviewer",
+  "connectors": {
+    "readonly-reviewer": {
+      "description": "Read-only QA reviewer connector (least privilege): issues, testcases and glossary read only.",
+      "scopes": ["issues:read", "testcases:read", "glossary:read"]
+    },
+    "tester-writer": {
+      "description": "Tester connector: read scope plus testcase status/note update; cannot delete.",
+      "scopes": ["issues:read", "testcases:read", "glossary:read", "testcases:write"]
+    },
+    "admin": {
+      "description": "Break-glass admin connector used only in isolated tests (includes destructive delete scope).",
+      "scopes": ["issues:read", "testcases:read", "glossary:read", "testcases:write", "testcases:delete"]
+    }
+  }
+}

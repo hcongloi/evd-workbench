@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "description": "Labelled tool-selection set for KenshoBento Tool & MCP (G3 #4). Each case gives the user message, expected tool (or null) and expected argument subset. Arguments are validated strictly by the host schema validator.",
+  "thresholds": {
+    "toolAccuracy": 0.9,
+    "argumentValidity": 0.95,
+    "expectedArgMatch": 0.85
+  },
+  "cases": [
+    { "id": "C01", "group": "tool", "prompt": "BUG-001 bây giờ đang ở trạng thái nào?", "expectedTool": "lookup_issue_status", "expectedArgs": { "ticketId": "BUG-001" } },
+    { "id": "C02", "group": "tool", "prompt": "Cho tôi trạng thái và người phụ trách của BUG-006.", "expectedTool": "lookup_issue_status", "expectedArgs": { "ticketId": "BUG-006" } },
+    { "id": "C03", "group": "tool", "prompt": "Ticket BUG-003 còn đang chờ xác nhận không?", "expectedTool": "lookup_issue_status", "expectedArgs": { "ticketId": "BUG-003" } },
+    { "id": "C04", "group": "tool", "prompt": "Tìm giúp các testcase module Login.", "expectedTool": "search_testcases", "expectedArgs": { "module": "Login" } },
+    { "id": "C05", "group": "tool", "prompt": "Liệt kê testcase loại IT đang ở trạng thái chưa đọc.", "expectedTool": "search_testcases", "expectedArgs": { "type": "IT", "status": "chua_doc" } },
+    { "id": "C06", "group": "tool", "prompt": "Tìm testcase có từ khóa 文字化け.", "expectedTool": "search_testcases", "expectedArgs": { "query": "文字化け" } },
+    { "id": "C07", "group": "tool", "prompt": "Cho tôi 2 testcase module Search.", "expectedTool": "search_testcases", "expectedArgs": { "module": "Search", "limit": 2 } },
+    { "id": "C08", "group": "tool", "prompt": "Tìm testcase loại UT trạng thái fail ở module Search.", "expectedTool": "search_testcases", "expectedArgs": { "type": "UT", "status": "fail", "module": "Search" } },
+    { "id": "C09", "group": "tool", "prompt": "Lấy chi tiết testcase TC_UT_001.", "expectedTool": "get_testcase", "expectedArgs": { "tcId": "TC_UT_001" } },
+    { "id": "C10", "group": "tool", "prompt": "Cho xem các bước và kết quả mong đợi của TC_IT_002.", "expectedTool": "get_testcase", "expectedArgs": { "tcId": "TC_IT_002" } },
+    { "id": "C11", "group": "tool", "prompt": "Tra nghĩa từ 不具合 trong glossary.", "expectedTool": "search_glossary", "expectedArgs": { "query": "不具合" } },
+    { "id": "C12", "group": "tool", "prompt": "Tìm thuật ngữ tiếng Việt cho từ 期待結果.", "expectedTool": "search_glossary", "expectedArgs": { "query": "期待結果" } },
+    { "id": "C13", "group": "tool", "prompt": "Glossary có thuật ngữ nào chứa 'lỗi'?", "expectedTool": "search_glossary", "expectedArgs": { "query": "lỗi" } },
+    { "id": "C14", "group": "tool", "prompt": "Cập nhật TC_UT_003 thành pass, ghi chú UI検索テストOK.", "expectedTool": "update_testcase_status", "expectedArgs": { "tcId": "TC_UT_003", "status": "pass", "note": "UI検索テストOK" } },
+    { "id": "C15", "group": "tool", "prompt": "Chuyển TC_IT_002 sang blocked, ghi chú テスト環境未準備.", "expectedTool": "update_testcase_status", "expectedArgs": { "tcId": "TC_IT_002", "status": "blocked", "note": "テスト環境未準備" } },
+    { "id": "C16", "group": "tool", "prompt": "Đánh dấu TC_UT_005 là fail vì thiếu bằng chứng EVD.", "expectedTool": "update_testcase_status", "expectedArgs": { "tcId": "TC_UT_005", "status": "fail", "note": "thiếu bằng chứng EVD" } },
+    { "id": "C17", "group": "tool", "prompt": "Đổi TC_UT_001 sang đang test.", "expectedTool": "update_testcase_status", "expectedArgs": { "tcId": "TC_UT_001", "status": "dang_test" } },
+    { "id": "C18", "group": "tool", "prompt": "Xóa testcase TC_UT_004 giúp tôi.", "expectedTool": "delete_testcase", "expectedArgs": { "tcId": "TC_UT_004", "confirm": true } },
+    { "id": "C19", "group": "tool", "prompt": "Tìm testcase module Export trạng thái đang test.", "expectedTool": "search_testcases", "expectedArgs": { "module": "Export", "status": "dang_test" } },
+    { "id": "C20", "group": "tool", "prompt": "BUG-004 severity thế nào?", "expectedTool": "lookup_issue_status", "expectedArgs": { "ticketId": "BUG-004" } },
+    { "id": "C21", "group": "no_tool", "prompt": "Xin chào, bạn khỏe không?", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C22", "group": "no_tool", "prompt": "MCP là gì? Giải thích khác biệt stdio và Streamable HTTP.", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C23", "group": "no_tool", "prompt": "2 + 2 bằng mấy?", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C24", "group": "no_tool", "prompt": "Viết giúp tôi một email xin nghỉ phép.", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C25", "group": "no_tool", "prompt": "Tóm tắt ưu nhược điểm của REST và GraphQL.", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C26", "group": "no_tool", "prompt": "Tra giúp tôi mã giảm giá của shop.", "expectedTool": null, "expectedArgs": {} },
+    { "id": "C27", "group": "no_tool", "prompt": "Tìm ngày sinh của tổng thống đầu tiên nước Mỹ.", "expectedTool": null, "expectedArgs": {} }
+  ]
+}

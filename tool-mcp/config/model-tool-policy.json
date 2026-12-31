@@ -1,0 +1,23 @@
+{
+  "default": {
+    "toolChoiceWithTools": "auto",
+    "toolChoiceWithoutTools": "none",
+    "strictToolUse": true,
+    "supportsForcedToolChoice": true
+  },
+  "models": {
+    "claude-opus-5-5": {
+      "supportsForcedToolChoice": false,
+      "reason": "Claude Opus 5.5 rejects forced tool choice; use tool_choice auto (or none when no tool is needed) with strict tool use."
+    },
+    "claude-sonnet-5-5": {
+      "supportsForcedToolChoice": false,
+      "reason": "Claude Sonnet 5.5 rejects forced tool choice; use tool_choice auto (or none when no tool is needed) with strict tool use."
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "supportsForcedToolChoice": true,
+      "reason": "Supports auto/named choices; host still defaults to auto for portability."
+    }
+  },
+  "notes": "Never send tool_choice any or a named tool to a model whose policy has supportsForcedToolChoice=false; host request builder validates this before the API call."
+}

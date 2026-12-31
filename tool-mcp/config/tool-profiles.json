@@ -1,0 +1,28 @@
+{
+  "profiles": {
+    "bug_status": {
+      "description": "Answer the status of a bug ticket only.",
+      "tools": ["lookup_issue_status"]
+    },
+    "testcase_lookup": {
+      "description": "Find or inspect testcases only.",
+      "tools": ["search_testcases", "get_testcase"]
+    },
+    "glossary_lookup": {
+      "description": "Look up JP→VI glossary terms only.",
+      "tools": ["search_glossary"]
+    },
+    "tester_update": {
+      "description": "Update a testcase status/note only; no search/delete tools are exposed.",
+      "tools": ["update_testcase_status"]
+    },
+    "readonly_triage": {
+      "description": "Read-only triage of bug status, testcases and glossary.",
+      "tools": ["lookup_issue_status", "search_testcases", "get_testcase", "search_glossary"]
+    },
+    "admin_maintenance": {
+      "description": "Full maintenance toolset used only in isolated admin tests.",
+      "tools": ["lookup_issue_status", "search_testcases", "get_testcase", "search_glossary", "update_testcase_status", "delete_testcase"]
+    }
+  }
+}

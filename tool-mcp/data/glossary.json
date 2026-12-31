@@ -1,0 +1,12 @@
+[
+  { "term_ja": "不具合", "term_vi": "lỗi (bug)", "keep_as_is": false, "note": "" },
+  { "term_ja": "期待結果", "term_vi": "kết quả mong đợi", "keep_as_is": false, "note": "" },
+  { "term_ja": "手順", "term_vi": "các bước / thủ tục", "keep_as_is": false, "note": "" },
+  { "term_ja": "テストケース", "term_vi": "testcase", "keep_as_is": false, "note": "" },
+  { "term_ja": "要件", "term_vi": "yêu cầu", "keep_as_is": false, "note": "" },
+  { "term_ja": "要件定義", "term_vi": "định nghĩa yêu cầu", "keep_as_is": true, "note": "Giữ nguyên tiếng Nhật trong tài liệu chính thức" },
+  { "term_ja": "ログイン画面", "term_vi": "màn hình đăng nhập", "keep_as_is": false, "note": "" },
+  { "term_ja": "文字化け", "term_vi": "lỗi hiển thị ký tự (mojibake)", "keep_as_is": false, "note": "" },
+  { "term_ja": "受入テスト", "term_vi": "kiểm thử nghiệm thu", "keep_as_is": true, "note": "" },
+  { "term_ja": "該当データなし", "term_vi": "không có dữ liệu phù hợp", "keep_as_is": false, "note": "" }
+]

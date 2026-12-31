@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "description": "Host-side permission rules for the KenshoBento MCP connector. Evaluated by the host before any request is sent to the MCP server.",
+  "defaultAction": "deny",
+  "rules": [
+    {
+      "tool": "lookup_issue_status",
+      "action": "allow",
+      "reason": "Read-only bug status lookup; no state change."
+    },
+    {
+      "tool": "search_testcases",
+      "action": "allow",
+      "reason": "Read-only paginated testcase search."
+    },
+    {
+      "tool": "get_testcase",
+      "action": "allow",
+      "reason": "Read-only testcase detail lookup."
+    },
+    {
+      "tool": "search_glossary",
+      "action": "allow",
+      "reason": "Read-only glossary lookup for JP→VI translation."
+    },
+    {
+      "tool": "update_testcase_status",
+      "action": "ask",
+      "reason": "Writes tester progress data (status/note); requires explicit human approval before execution."
+    },
+    {
+      "tool": "delete_testcase",
+      "action": "deny",
+      "reason": "Destructive operation is denied for QA connectors; deletion must use a separate 4-eyes admin flow."
+    }
+  ],
+  "repeatGuard": {
+    "maxIdenticalCalls": 3,
+    "note": "Host rejects the 4th identical (tool name + canonical arguments) call in one context."
+  },
+  "redaction": {
+    "patterns": [
+      "Bearer\\s+[A-Za-z0-9._-]+",
+      "tok_[A-Za-z0-9._-]+",
+      "sk-[A-Za-z0-9._-]+",
+      "ghp_[A-Za-z0-9]+"
+    ],
+    "replacement": "[REDACTED]"
+  }
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "TC_UT_001",
+    "module": "Login",
+    "type": "UT",
+    "status": "chua_doc",
+    "steps": "ログイン画面で有効なIDとパスワードを入力し、ログインボタンを押す",
+    "expected": "メインメニュー画面に遷移すること",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_002",
+    "module": "Login",
+    "type": "UT",
+    "status": "pass",
+    "steps": "無効なパスワードでログインを試行する",
+    "expected": "エラーメッセージが表示され、ログインできないこと",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_003",
+    "module": "Search",
+    "type": "UT",
+    "status": "pass",
+    "steps": "キーワード「検索」で検索を実行する",
+    "expected": "該当するデータ一覧が表示されること",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_004",
+    "module": "Search",
+    "type": "UT",
+    "status": "fail",
+    "steps": "キーワード「ログイン」で検索し件数を確認する",
+    "expected": "検索結果の件数が合計件数と一致すること",
+    "note": "検索結果の件数が一致しない"
+  },
+  {
+    "id": "TC_IT_001",
+    "module": "Login",
+    "type": "IT",
+    "status": "fail",
+    "steps": "ユーザー登録からログインまで一連の操作を行う",
+    "expected": "正常にログインできること",
+    "note": "ログイン後の遷移が遅い"
+  },
+  {
+    "id": "TC_IT_002",
+    "module": "Search",
+    "type": "IT",
+    "status": "blocked",
+    "steps": "CSV出力した結果をExcelで開く",
+    "expected": "文字化けせず表示されること",
+    "note": "テスト環境未準備"
+  },
+  {
+    "id": "TC_UT_005",
+    "module": "Export",
+    "type": "UT",
+    "status": "chua_doc",
+    "steps": "Exportボタンを1回押す",
+    "expected": "1ファイルのみ生成されること",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_006",
+    "module": "Export",
+    "type": "UT",
+    "status": "dang_test",
+    "steps": "出力ボタン連打で二重出力されないこと",
+    "expected": "1ファイルのみ生成されること",
+    "note": ""
+  },
+  {
+    "id": "TC_IT_003",
+    "module": "Export",
+    "type": "IT",
+    "status": "chua_doc",
+    "steps": "一覧画面から ZIP 出力を実行する",
+    "expected": "EVD フォルダと CSV/HTML が含まれる ZIP が出力されること",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_007",
+    "module": "Glossary",
+    "type": "UT",
+    "status": "pass",
+    "steps": "用語集に「受入テスト」を追加する",
+    "expected": "用語集一覧に追加され、再読み込み後も保持されること",
+    "note": ""
+  },
+  {
+    "id": "TC_IT_004",
+    "module": "Translate",
+    "type": "IT",
+    "status": "chua_doc",
+    "steps": "Word の要件定義書を開き、翻訳タブで訳文を入力する",
+    "expected": "訳文が保存され、Markdown 出力に含まれること",
+    "note": ""
+  },
+  {
+    "id": "TC_UT_008",
+    "module": "Login",
+    "type": "UT",
+    "status": "dang_test",
+    "steps": "ログイン画面でEnterキーを押してログインする",
+    "expected": "ボタンクリックと同じ結果になること",
+    "note": ""
+  }
+]

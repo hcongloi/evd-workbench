@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kenshobento-tool-mcp": {
+      "transport": "stdio",
+      "enabled": true,
+      "command": "node",
+      "args": ["tool-mcp/server/mcp-server.mjs"],
+      "env": {
+        "MCP_CONNECTOR": "readonly-reviewer"
+      }
+    }
+  }
+}

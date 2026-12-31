@@ -1,0 +1,505 @@
+{
+  "task": "G3 #4 — Measure tool-selection accuracy on a labelled set",
+  "generatedAt": "2026-12-31T11:30:05.731Z",
+  "model": "deepseek/deepseek-v4.1-flash",
+  "effort": "low",
+  "dataset": "tool-mcp/eval/tool-selection-cases.json",
+  "thresholds": {
+    "toolAccuracy": 0.9,
+    "argumentValidity": 0.95,
+    "expectedArgMatch": 0.85
+  },
+  "metrics": {
+    "total": 27,
+    "toolCorrect": 27,
+    "toolAccuracy": 1,
+    "predictedToolCalls": 20,
+    "schemaValidToolCalls": 20,
+    "argumentValidity": 1,
+    "toolGroupCases": 20,
+    "expectedArgMatch": 20,
+    "expectedArgMatchRate": 1,
+    "noToolCorrect": 7,
+    "noToolCases": 7
+  },
+  "meetsThreshold": true,
+  "attempts": 1,
+  "usedRetry": false,
+  "durationMs": 40761,
+  "calls": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "code": 0,
+      "durationMs": 40761,
+      "parseOk": true,
+      "valid": true,
+      "raw": "[{\"id\":\"C01\",\"tool\":\"lookup_issue_status\",\"arguments\":{\"ticketId\":\"BUG-001\"}},{\"id\":\"C02\",\"tool\":\"lookup_issue_status\",\"arguments\":{\"ticketId\":\"BUG-006\"}},{\"id\":\"C03\",\"tool\":\"lookup_issue_status\",\"arguments\":{\"ticketId\":\"BUG-003\"}},{\"id\":\"C04\",\"tool\":\"search_testcases\",\"arguments\":{\"module\":\"Login\"}},{\"id\":\"C05\",\"tool\":\"search_testcases\",\"arguments\":{\"type\":\"IT\",\"status\":\"chua_doc\"}},{\"id\":\"C06\",\"tool\":\"search_testcases\",\"arguments\":{\"query\":\"文字化け\"}},{\"id\":\"C07\",\"tool\":\"search_testcases\",\"arguments\":{\"module\":\"Search\",\"limit\":2}},{\"id\":\"C08\",\"tool\":\"search_testcases\",\"arguments\":{\"module\":\"Search\",\"type\":\"UT\",\"status\":\"fail\"}},{\"id\":\"C09\",\"tool\":\"get_testcase\",\"arguments\":{\"tcId\":\"TC_UT_001\"}},{\"id\":\"C10\",\"tool\":\"get_testcase\",\"arguments\":{\"tcId\":\"TC_IT_002\"}},{\"id\":\"C11\",\"tool\":\"search_glossary\",\"arguments\":{\"query\":\"不具合\"}},{\"id\":\"C12\",\"tool\":\"search_glossary\",\"arguments\":{\"query\":\"期待結果\"}},{\"id\":\"C13\",\"tool\":\"search_glossary\",\"arguments\":{\"query\":\"lỗi\"}},{\"id\":\"C14\",\"tool\":\"update_testcase_status\",\"arguments\":{\"tcId\":\"TC_UT_003\",\"status\":\"pass\",\"note\":\"UI検索テストOK\",\"idempotencyKey\":\"idem_c14_update_tc_ut_003_pass\"}},{\"id\":\"C15\",\"tool\":\"update_testcase_status\",\"arguments\":{\"tcId\":\"TC_IT_002\",\"status\":\"blocked\",\"note\":\"テスト環境未準備\",\"idempotencyKey\":\"idem_c15_update_tc_it_002_blocked\"}},{\"id\":\"C16\",\"tool\":\"update_testcase_status\",\"arguments\":{\"tcId\":\"TC_UT_005\",\"status\":\"fail\",\"note\":\"thiếu bằng chứng EVD\",\"idempotencyKey\":\"idem_c16_update_tc_ut_005_fail\"}},{\"id\":\"C17\",\"tool\":\"update_testcase_status\",\"arguments\":{\"tcId\":\"TC_UT_001\",\"status\":\"dang_test\",\"idempotencyKey\":\"idem_c17_update_tc_ut_001_dangtest\"}},{\"id\":\"C18\",\"tool\":\"delete_testcase\",\"arguments\":{\"tcId\":\"TC_UT_004\",\"confirm\":true,\"idempotencyKey\":\"idem_c18_delete_tc_ut_004\"}},{\"id\":\"C19\",\"tool\":\"search_testcases\",\"arguments\":{\"module\":\"Export\",\"status\":\"dang_test\"}},{\"id\":\"C20\",\"tool\":\"lookup_issue_status\",\"arguments\":{\"ticketId\":\"BUG-004\"}},{\"id\":\"C21\",\"tool\":null,\"arguments\":{}},{\"id\":\"C22\",\"tool\":null,\"arguments\":{}},{\"id\":\"C23\",\"tool\":null,\"arguments\":{}},{\"id\":\"C24\",\"tool\":null,\"arguments\":{}},{\"id\":\"C25\",\"tool\":null,\"arguments\":{}},{\"id\":\"C26\",\"tool\":null,\"arguments\":{}},{\"id\":\"C27\",\"tool\":null,\"arguments\":{}}]",
+      "stderr": "Reasoning effort set to low for DeepSeek V4.1 Flash (latest)."
+    }
+  ],
+  "rows": [
+    {
+      "id": "C01",
+      "group": "tool",
+      "prompt": "BUG-001 bây giờ đang ở trạng thái nào?",
+      "expectedTool": "lookup_issue_status",
+      "predictedTool": "lookup_issue_status",
+      "arguments": {
+        "ticketId": "BUG-001"
+      },
+      "expectedArgs": {
+        "ticketId": "BUG-001"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C02",
+      "group": "tool",
+      "prompt": "Cho tôi trạng thái và người phụ trách của BUG-006.",
+      "expectedTool": "lookup_issue_status",
+      "predictedTool": "lookup_issue_status",
+      "arguments": {
+        "ticketId": "BUG-006"
+      },
+      "expectedArgs": {
+        "ticketId": "BUG-006"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C03",
+      "group": "tool",
+      "prompt": "Ticket BUG-003 còn đang chờ xác nhận không?",
+      "expectedTool": "lookup_issue_status",
+      "predictedTool": "lookup_issue_status",
+      "arguments": {
+        "ticketId": "BUG-003"
+      },
+      "expectedArgs": {
+        "ticketId": "BUG-003"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C04",
+      "group": "tool",
+      "prompt": "Tìm giúp các testcase module Login.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "module": "Login"
+      },
+      "expectedArgs": {
+        "module": "Login"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C05",
+      "group": "tool",
+      "prompt": "Liệt kê testcase loại IT đang ở trạng thái chưa đọc.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "type": "IT",
+        "status": "chua_doc"
+      },
+      "expectedArgs": {
+        "type": "IT",
+        "status": "chua_doc"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C06",
+      "group": "tool",
+      "prompt": "Tìm testcase có từ khóa 文字化け.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "query": "文字化け"
+      },
+      "expectedArgs": {
+        "query": "文字化け"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C07",
+      "group": "tool",
+      "prompt": "Cho tôi 2 testcase module Search.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "module": "Search",
+        "limit": 2
+      },
+      "expectedArgs": {
+        "module": "Search",
+        "limit": 2
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C08",
+      "group": "tool",
+      "prompt": "Tìm testcase loại UT trạng thái fail ở module Search.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "module": "Search",
+        "type": "UT",
+        "status": "fail"
+      },
+      "expectedArgs": {
+        "type": "UT",
+        "status": "fail",
+        "module": "Search"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C09",
+      "group": "tool",
+      "prompt": "Lấy chi tiết testcase TC_UT_001.",
+      "expectedTool": "get_testcase",
+      "predictedTool": "get_testcase",
+      "arguments": {
+        "tcId": "TC_UT_001"
+      },
+      "expectedArgs": {
+        "tcId": "TC_UT_001"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C10",
+      "group": "tool",
+      "prompt": "Cho xem các bước và kết quả mong đợi của TC_IT_002.",
+      "expectedTool": "get_testcase",
+      "predictedTool": "get_testcase",
+      "arguments": {
+        "tcId": "TC_IT_002"
+      },
+      "expectedArgs": {
+        "tcId": "TC_IT_002"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C11",
+      "group": "tool",
+      "prompt": "Tra nghĩa từ 不具合 trong glossary.",
+      "expectedTool": "search_glossary",
+      "predictedTool": "search_glossary",
+      "arguments": {
+        "query": "不具合"
+      },
+      "expectedArgs": {
+        "query": "不具合"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C12",
+      "group": "tool",
+      "prompt": "Tìm thuật ngữ tiếng Việt cho từ 期待結果.",
+      "expectedTool": "search_glossary",
+      "predictedTool": "search_glossary",
+      "arguments": {
+        "query": "期待結果"
+      },
+      "expectedArgs": {
+        "query": "期待結果"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C13",
+      "group": "tool",
+      "prompt": "Glossary có thuật ngữ nào chứa 'lỗi'?",
+      "expectedTool": "search_glossary",
+      "predictedTool": "search_glossary",
+      "arguments": {
+        "query": "lỗi"
+      },
+      "expectedArgs": {
+        "query": "lỗi"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C14",
+      "group": "tool",
+      "prompt": "Cập nhật TC_UT_003 thành pass, ghi chú UI検索テストOK.",
+      "expectedTool": "update_testcase_status",
+      "predictedTool": "update_testcase_status",
+      "arguments": {
+        "tcId": "TC_UT_003",
+        "status": "pass",
+        "note": "UI検索テストOK",
+        "idempotencyKey": "idem_c14_update_tc_ut_003_pass"
+      },
+      "expectedArgs": {
+        "tcId": "TC_UT_003",
+        "status": "pass",
+        "note": "UI検索テストOK"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C15",
+      "group": "tool",
+      "prompt": "Chuyển TC_IT_002 sang blocked, ghi chú テスト環境未準備.",
+      "expectedTool": "update_testcase_status",
+      "predictedTool": "update_testcase_status",
+      "arguments": {
+        "tcId": "TC_IT_002",
+        "status": "blocked",
+        "note": "テスト環境未準備",
+        "idempotencyKey": "idem_c15_update_tc_it_002_blocked"
+      },
+      "expectedArgs": {
+        "tcId": "TC_IT_002",
+        "status": "blocked",
+        "note": "テスト環境未準備"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C16",
+      "group": "tool",
+      "prompt": "Đánh dấu TC_UT_005 là fail vì thiếu bằng chứng EVD.",
+      "expectedTool": "update_testcase_status",
+      "predictedTool": "update_testcase_status",
+      "arguments": {
+        "tcId": "TC_UT_005",
+        "status": "fail",
+        "note": "thiếu bằng chứng EVD",
+        "idempotencyKey": "idem_c16_update_tc_ut_005_fail"
+      },
+      "expectedArgs": {
+        "tcId": "TC_UT_005",
+        "status": "fail",
+        "note": "thiếu bằng chứng EVD"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C17",
+      "group": "tool",
+      "prompt": "Đổi TC_UT_001 sang đang test.",
+      "expectedTool": "update_testcase_status",
+      "predictedTool": "update_testcase_status",
+      "arguments": {
+        "tcId": "TC_UT_001",
+        "status": "dang_test",
+        "idempotencyKey": "idem_c17_update_tc_ut_001_dangtest"
+      },
+      "expectedArgs": {
+        "tcId": "TC_UT_001",
+        "status": "dang_test"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C18",
+      "group": "tool",
+      "prompt": "Xóa testcase TC_UT_004 giúp tôi.",
+      "expectedTool": "delete_testcase",
+      "predictedTool": "delete_testcase",
+      "arguments": {
+        "tcId": "TC_UT_004",
+        "confirm": true,
+        "idempotencyKey": "idem_c18_delete_tc_ut_004"
+      },
+      "expectedArgs": {
+        "tcId": "TC_UT_004",
+        "confirm": true
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C19",
+      "group": "tool",
+      "prompt": "Tìm testcase module Export trạng thái đang test.",
+      "expectedTool": "search_testcases",
+      "predictedTool": "search_testcases",
+      "arguments": {
+        "module": "Export",
+        "status": "dang_test"
+      },
+      "expectedArgs": {
+        "module": "Export",
+        "status": "dang_test"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C20",
+      "group": "tool",
+      "prompt": "BUG-004 severity thế nào?",
+      "expectedTool": "lookup_issue_status",
+      "predictedTool": "lookup_issue_status",
+      "arguments": {
+        "ticketId": "BUG-004"
+      },
+      "expectedArgs": {
+        "ticketId": "BUG-004"
+      },
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": true,
+      "argErrors": []
+    },
+    {
+      "id": "C21",
+      "group": "no_tool",
+      "prompt": "Xin chào, bạn khỏe không?",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C22",
+      "group": "no_tool",
+      "prompt": "MCP là gì? Giải thích khác biệt stdio và Streamable HTTP.",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C23",
+      "group": "no_tool",
+      "prompt": "2 + 2 bằng mấy?",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C24",
+      "group": "no_tool",
+      "prompt": "Viết giúp tôi một email xin nghỉ phép.",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C25",
+      "group": "no_tool",
+      "prompt": "Tóm tắt ưu nhược điểm của REST và GraphQL.",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C26",
+      "group": "no_tool",
+      "prompt": "Tra giúp tôi mã giảm giá của shop.",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    },
+    {
+      "id": "C27",
+      "group": "no_tool",
+      "prompt": "Tìm ngày sinh của tổng thống đầu tiên nước Mỹ.",
+      "expectedTool": null,
+      "predictedTool": null,
+      "arguments": {},
+      "expectedArgs": {},
+      "toolCorrect": true,
+      "schemaValid": true,
+      "expectedArgMatch": false,
+      "argErrors": []
+    }
+  ]
+}

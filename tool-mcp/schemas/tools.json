@@ -1,0 +1,224 @@
+{
+  "schemaVersion": "2025-06-18",
+  "service": "kenshobento-tool-mcp",
+  "tools": [
+    {
+      "name": "lookup_issue_status",
+      "title": "Look up bug issue status",
+      "description": "Look up the current status, severity, assignee and related testcase of a QA bug ticket (BUG-NNN). Use when the user asks for the status/progress/owner of a specific bug ticket. Do not use for listing bugs or changing state; use search_testcases for testcase lists. Returns structured JSON; unknown IDs return an actionable error.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ticketId": {
+            "type": "string",
+            "pattern": "^BUG-\\d{3}$",
+            "description": "Bug ticket ID in BUG-NNN format, e.g. BUG-001.",
+            "x-hint": "Use the exact ticket ID such as BUG-001 (BUG- + 3 digits)."
+          }
+        },
+        "required": ["ticketId"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["issues:read"],
+      "strict": true
+    },
+    {
+      "name": "search_testcases",
+      "title": "Search testcases with pagination",
+      "description": "Search QA testcases (UT/IT) by free-text query, module, type or status. Returns a compact page (id, module, type, status) with total and nextCursor; use get_testcase for steps and expected results. Use when the user wants to find or list testcases. Results are paginated: pass the returned nextCursor to continue, and stop when nextCursor is null.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Free-text matched against testcase id, module, steps, expected results and note."
+          },
+          "module": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "Exact module name, e.g. Login, Search, Export, Glossary, Translate."
+          },
+          "type": {
+            "type": "string",
+            "enum": ["UT", "IT"],
+            "description": "Test level: UT (unit test) or IT (integration test).",
+            "x-hint": "type must be one of: UT, IT."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["chua_doc", "dang_test", "pass", "fail", "blocked"],
+            "description": "Testcase status: chua_doc (Chưa đọc), dang_test (Đang test), pass, fail, blocked.",
+            "x-hint": "status must be one of: chua_doc, dang_test, pass, fail, blocked."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5,
+            "description": "Page size between 1 and 20 (default 5)."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Opaque nextCursor returned by the previous search_testcases call; omit for page 1."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["testcases:read"],
+      "strict": true
+    },
+    {
+      "name": "get_testcase",
+      "title": "Get one testcase by ID",
+      "description": "Get the full details (module, type, status, steps, expected result, note) for one testcase by readable TC ID. Use after search_testcases or when the user names a testcase. Do not use to find a testcase by keyword (use search_testcases). Unknown IDs return an actionable error.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tcId": {
+            "type": "string",
+            "pattern": "^TC_(UT|IT)_\\d{3}$",
+            "description": "Readable testcase ID such as TC_UT_001 or TC_IT_002.",
+            "x-hint": "Use a readable testcase ID like TC_UT_001 or TC_IT_002 (TC_UT_/TC_IT_ + 3 digits)."
+          }
+        },
+        "required": ["tcId"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["testcases:read"],
+      "strict": true
+    },
+    {
+      "name": "search_glossary",
+      "title": "Search JP→VI glossary",
+      "description": "Search the project JP→VI glossary by Japanese term or Vietnamese translation (substring; Vietnamese is case-insensitive). Returns matching terms with keep_as_is and note. Use for translation terminology questions; do not use to translate whole documents.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80,
+            "description": "Term or fragment to search, e.g. 不具合 or lỗi."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 5,
+            "description": "Maximum number of terms to return (1-10, default 5)."
+          }
+        },
+        "required": ["query"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["glossary:read"],
+      "strict": true
+    },
+    {
+      "name": "update_testcase_status",
+      "title": "Update one testcase status",
+      "description": "Update one testcase status and optional note. This is a write operation: host policy requires human approval (ask). Reuse the same idempotencyKey when retrying the identical request. Status='fail' requires a non-empty note explaining why the case failed. Do not use for read-only questions; one testcase per call; never invent a testcase ID that was not given or found.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tcId": {
+            "type": "string",
+            "pattern": "^TC_(UT|IT)_\\d{3}$",
+            "description": "Readable testcase ID such as TC_UT_003.",
+            "x-hint": "tcId must look like TC_UT_003 or TC_IT_002."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["chua_doc", "dang_test", "pass", "fail", "blocked"],
+            "description": "New status: chua_doc, dang_test, pass, fail or blocked.",
+            "x-hint": "status must be one of: chua_doc, dang_test, pass, fail, blocked."
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Short progress note; required when status=fail (explain the failure)."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "pattern": "^idem_[A-Za-z0-9_-]{8,64}$",
+            "description": "Caller-generated unique key for this write (idem_ + 8-64 letters/digits/_/-). Reuse the same key to safely retry this exact request.",
+            "x-hint": "idempotencyKey must start with idem_ and have 8-64 safe characters, e.g. idem_tc_ut_003_pass_01."
+          }
+        },
+        "required": ["tcId", "status", "idempotencyKey"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["testcases:write"],
+      "strict": true
+    },
+    {
+      "name": "delete_testcase",
+      "title": "Delete one testcase (admin only)",
+      "description": "Permanently delete one testcase. Destructive: requires the testcases:delete scope (admin connector only) and is denied on read-only/tester connectors by both host and server policy. Only select when the user explicitly requests deletion; confirm must be true and idempotencyKey must follow idem_ format.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tcId": {
+            "type": "string",
+            "pattern": "^TC_(UT|IT)_\\d{3}$",
+            "description": "Readable testcase ID to delete, e.g. TC_UT_005.",
+            "x-hint": "tcId must look like TC_UT_005."
+          },
+          "confirm": {
+            "type": "boolean",
+            "const": true,
+            "description": "Must be true to confirm permanent deletion."
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "pattern": "^idem_[A-Za-z0-9_-]{8,64}$",
+            "description": "Caller-generated unique key for this destructive write; reuse only for an exact retry.",
+            "x-hint": "idempotencyKey must start with idem_ and have 8-64 safe characters."
+          }
+        },
+        "required": ["tcId", "confirm", "idempotencyKey"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "requiredScopes": ["testcases:delete"],
+      "strict": true
+    }
+  ]
+}
