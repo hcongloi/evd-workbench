@@ -1,0 +1,80 @@
+== tool-mcp deterministic tests ==
+timestamp: 2026-12-31T11:29:13.140Z
+
+--- 1) Schema validation & actionable errors ---
+PASS: lookup_issue_status accepts BUG-001
+PASS: lookup_issue_status rejects BUG-1
+PASS: invalid arg error is actionable (mentions format/hint/retry)
+PASS: strict schema rejects unknown extra field
+PASS: strict schema rejects missing required field
+PASS: limit boundary validated (<=20)
+PASS: annotations describe idempotent write / destructive delete
+
+--- 2) MCP protocol: initialize, tools/resources/prompts, calls, errors ---
+PASS: initialize negotiates protocol + serverInfo
+PASS: capabilities expose tools, resources, prompts
+PASS: readonly connector exposes only the 4 read tools (least privilege; update/delete hidden)
+PASS: exposed tools carry strict inputSchema
+PASS: resources/list lists 3 resources
+PASS: resources/read progress computes counts from data
+PASS: resources/read requirement serves mock requirement text
+PASS: unknown resource returns actionable protocol error
+PASS: prompts/list returns server prompt templates
+PASS: prompts/get renders prompt with arguments
+PASS: prompts/get validates arguments with actionable error
+
+--- 3) Tool calls: lookup, get, search pagination, glossary, domain errors ---
+PASS: lookup_issue_status returns structured issue data
+PASS: server rejects invalid arguments with INVALID_ARGUMENTS + hint
+PASS: server rejects unknown tool name with UNKNOWN_TOOL
+PASS: unknown issue returns is_error ISSUE_NOT_FOUND with valid examples
+PASS: get_testcase returns full readable detail
+PASS: missing testcase returns actionable error suggesting search_testcases
+PASS: search_testcases paginates with nextCursor/truncated
+PASS: page 2 has no overlap and readable IDs
+PASS: last page returns nextCursor=null
+PASS: invalid cursor returns actionable INVALID_CURSOR
+PASS: search_glossary returns matching JP→VI term
+
+--- 4) Parallel tool calls: all results in ONE next message with matching ids ---
+PASS: every parallel call has a tool_result with matching tool_use_id in one message
+PASS: parallel successes false + failures true (is_error)
+PASS: failure blocks carry actionable text (schema hint / not-found suggestion)
+
+--- 5) Repeat guard (infinite-loop guard) ---
+PASS: 4th identical call rejected with LOOP_GUARD
+
+--- 6) Task tool profiles (only tools the task needs) ---
+PASS: bug_status profile exposes only lookup_issue_status
+PASS: tester_update profile exposes only update_testcase_status
+PASS: request-builder uses the same profile filter
+PASS: call outside task profile rejected with TOOL_NOT_IN_TASK_PROFILE
+
+--- 7) Host deny (delete_testcase) + server-side scope deny + state unchanged ---
+PASS: host rule denies delete_testcase with PERMISSION_DENIED
+PASS: host trace records deny decision
+PASS: server independently denies delete (missing testcases:delete scope)
+PASS: denied delete left TC_UT_005 intact
+
+--- 8) Ask rule + human approval + idempotency + fail note requirement ---
+PASS: ask rule blocks write until explicit approval
+PASS: approved write succeeds and updates status
+PASS: identical retry with same idempotencyKey replays stored result (no duplicate side effect)
+PASS: same idempotencyKey with different args rejected (IDEMPOTENCY_KEY_REUSED)
+PASS: status=fail without note rejected server-side (NOTE_REQUIRED)
+
+--- 9) Token redaction in trace ---
+PASS: sanitizeTraceRecord redacts Bearer/tok_ credentials and scan passes
+
+--- 10) tool_choice auto/none + strict tool use policy ---
+PASS: Claude Opus 5.5 with tools uses tool_choice auto
+PASS: strict tool use enabled with strict schema
+PASS: Claude Sonnet 5.5 without tools uses tool_choice none
+PASS: forced tool choice (any/named) rejected on models that reject it
+PASS: model that supports forced choice accepts any when explicitly requested
+
+--- 11) Labelled eval dataset integrity ---
+PASS: labelled dataset has unique IDs and >=20 cases
+PASS: every expectedTool exists and every expectedArg key is in the tool inputSchema
+
+RESULT: 54 passed, 0 failed

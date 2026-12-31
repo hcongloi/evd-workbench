@@ -1,0 +1,41 @@
+== G3 #7 (PE 11 / Claude docs) — tool_choice auto (or none) + strict tool use ==
+policy file: tool-mcp/config/model-tool-policy.json
+
+claude-opus-5-5 with tools -> {
+  "model": "claude-opus-5-5",
+  "tool_choice": {
+    "type": "auto"
+  },
+  "metadata": {
+    "strict_tool_use": true,
+    "supports_forced_tool_choice": false,
+    "profile": "bug_status",
+    "exposed_tool_names": [
+      "lookup_issue_status"
+    ]
+  },
+  "tools": [
+    {
+      "name": "lookup_issue_status",
+      "strict": true,
+      "additionalProperties": false
+    }
+  ]
+}
+claude-sonnet-5-5 without tools -> {
+  "model": "claude-sonnet-5-5",
+  "tool_choice": {
+    "type": "none"
+  },
+  "metadata": {
+    "strict_tool_use": true,
+    "supports_forced_tool_choice": false,
+    "profile": "all",
+    "exposed_tool_names": []
+  },
+  "tools": []
+}
+forcing tool_choice any on claude-sonnet-5-5 -> rejected: FORCED_TOOL_CHOICE_UNSUPPORTED: Model "claude-sonnet-5-5" rejects tool_choice "any". Policy: use tool_choice auto (or none when no tool is needed) with strict tool use. Claude Sonnet 5.5 rejects forced tool choice; use tool_choice auto (or none when no tool is needed) with strict tool use.
+forcing named tool on claude-opus-5-5 -> rejected: FORCED_TOOL_CHOICE_UNSUPPORTED: Model "claude-opus-5-5" rejects tool_choice "tool". Policy: use tool_choice auto (or none when no tool is needed) with strict tool use. Claude Opus 5.5 rejects forced tool choice; use tool_choice auto (or none when no tool is needed) with strict tool use.
+assertions: opusAuto=auto nothingNeededNone=none strictTools=true strictSchema=true forcedRejected=true ok=true
+RESULT: auto with tools, none when no tools; strict tool use enabled; forced tool choice rejected with actionable policy error on Claude Opus 5.5 / Sonnet 5.5.

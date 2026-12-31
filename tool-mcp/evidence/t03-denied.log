@@ -1,0 +1,200 @@
+== T03 — MCP permissions: allow / ask / deny + denied unauthorised call + token redaction ==
+policy file: tool-mcp/config/permissions.json
+connector scopes: tool-mcp/config/connectors.json
+
+--- 1) ALLOW rule: lookup_issue_status (read-only) ---
+tool_use: {"id":"call_t03_allow_read","name":"lookup_issue_status","arguments":{"ticketId":"BUG-001"}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t03_allow_read",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ticketId\":\"BUG-001\",\"status\":\"Open\",\"severity\":\"重大\",\"assignee\":\"Nguyễn Minh\",\"relatedTcId\":\"TC_UT_004\",\"summary\":\"Search result count mismatch for keyword 検索\",\"updatedAt\":\"2026-12-29T02:00:00.000Z\"}"
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t03_allow_read",
+    "tool": "lookup_issue_status",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only bug status lookup; no state change."
+  },
+  {
+    "callId": "call_t03_allow_read",
+    "tool": "lookup_issue_status",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_t03_allow_read",
+    "tool": "lookup_issue_status",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0001_d6442a",
+    "code": null
+  }
+]
+
+--- 2) DENY rule (host-side): delete_testcase with readonly-reviewer connector ---
+tool_use: {"id":"call_t03_delete_denied","name":"delete_testcase","arguments":{"tcId":"TC_UT_005","confirm":true,"idempotencyKey":"idem_t03_delete_tc_ut_005"}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t03_delete_denied",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "PERMISSION_DENIED: Tool \"delete_testcase\" is denied by host permission policy: Destructive operation is denied for QA connectors; deletion must use a separate 4-eyes admin flow. No request was sent to the MCP server and no data was changed."
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t03_delete_denied",
+    "tool": "delete_testcase",
+    "type": "permission_rule",
+    "action": "deny",
+    "reason": "Destructive operation is denied for QA connectors; deletion must use a separate 4-eyes admin flow."
+  },
+  {
+    "callId": "call_t03_delete_denied",
+    "tool": "delete_testcase",
+    "type": "permission_decision",
+    "result": "denied",
+    "rule": "deny"
+  }
+]
+note: host rule deny rejected before any MCP request; is_error=true, no state change.
+
+--- 3) SERVER-SIDE enforcement: bypass host and call delete_testcase directly on the server ---
+raw tool result: {
+  "content": [
+    {
+      "type": "text",
+      "text": "PERMISSION_DENIED: Tool \"delete_testcase\" requires scope \"testcases:delete\" but connector \"readonly-reviewer\" has only [issues:read, testcases:read, glossary:read]. The call was rejected by the server; no data was changed. Do not retry blindly; ask a human with the required role to perform this action if needed. Audit: aud_0002_b5b9cc"
+    }
+  ],
+  "structuredContent": {
+    "code": "PERMISSION_DENIED",
+    "tool": "delete_testcase",
+    "missingScopes": [
+      "testcases:delete"
+    ],
+    "connector": "readonly-reviewer"
+  },
+  "isError": true,
+  "_meta": {
+    "auditId": "aud_0002_b5b9cc"
+  }
+}
+state check get_testcase(TC_UT_005): isError=false -> {"id":"TC_UT_005","module":"Export","type":"UT","status":"chua_doc","steps":"Exportボタンを1回押す","expected":"1ファイルのみ生成されること","note":""}
+note: server checked connector scope (testcases:delete missing) and rejected the tool call itself; TC_UT_005 still exists.
+
+--- 4) Token redaction: trace must not contain credentials ---
+raw trace (redacted before any log write): {
+  "connector": "readonly-reviewer",
+  "headers": {
+    "Authorization": "[REDACTED]"
+  },
+  "env": {
+    "MCP_AUTH_TOKEN": "[REDACTED]"
+  },
+  "tool": "lookup_issue_status"
+}
+checks: tokenInRawTrace=true tokenInRedactedTrace=false tokenInClientProtocolTrace=false
+
+--- 5) ASK rule: update_testcase_status requires explicit human approval ---
+(a) without approval -> tool_use: {"id":"call_t03_update_ask","name":"update_testcase_status","arguments":{"tcId":"TC_UT_003","status":"pass","note":"検索テストOK","idempotencyKey":"idem_t03_tc_ut_003_pass_01"}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t03_update_ask",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "APPROVAL_REQUIRED: Tool \"update_testcase_status\" requires explicit human approval before execution (host rule: ask — Writes tester progress data (status/note); requires explicit human approval before execution.). No request was sent to the MCP server. Ask the user to approve this call (id \"call_t03_update_ask\") before retrying; do not retry without approval."
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t03_update_ask",
+    "tool": "update_testcase_status",
+    "type": "permission_rule",
+    "action": "ask",
+    "reason": "Writes tester progress data (status/note); requires explicit human approval before execution."
+  },
+  {
+    "callId": "call_t03_update_ask",
+    "tool": "update_testcase_status",
+    "type": "permission_decision",
+    "result": "approval_required",
+    "rule": "ask"
+  }
+]
+
+(b) human approval given for call_t03_update_approved -> tool_use: {"id":"call_t03_update_approved","name":"update_testcase_status","arguments":{"tcId":"TC_UT_003","status":"pass","note":"検索テストOK","idempotencyKey":"idem_t03_tc_ut_003_pass_01"}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t03_update_approved",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"tcId\":\"TC_UT_003\",\"status\":\"pass\",\"note\":\"検索テストOK\",\"updatedAt\":\"2026-12-31T11:33:44.497Z\",\"idempotencyKey\":\"idem_t03_tc_ut_003_pass_01\",\"idempotentReplay\":false}"
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t03_update_approved",
+    "tool": "update_testcase_status",
+    "type": "permission_rule",
+    "action": "ask",
+    "reason": "Writes tester progress data (status/note); requires explicit human approval before execution."
+  },
+  {
+    "callId": "call_t03_update_approved",
+    "tool": "update_testcase_status",
+    "type": "permission_decision",
+    "result": "approved",
+    "rule": "ask",
+    "approvedBy": "human"
+  },
+  {
+    "callId": "call_t03_update_approved",
+    "tool": "update_testcase_status",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0001_fa1c38",
+    "code": null
+  }
+]
+note: ask rule required human approval; no request was sent until call id was approved.
+
+RESULT: T03 demo completed — allow read OK, ask gate enforced/approved, deny blocked at host AND server; token redaction passes.

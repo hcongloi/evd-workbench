@@ -1,0 +1,207 @@
+== T02 — MCP client ↔ server demo over stdio (JSON-RPC 2.0) ==
+host: tool-mcp/host/harness.mjs (MCP client)
+server: tool-mcp/server/mcp-server.mjs
+transport: stdio (local child process, one JSON-RPC message per line)
+connector: readonly-reviewer
+
+--- 1) initialize (capability negotiation) ---
+{
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "kenshobento-tool-mcp",
+    "version": "1.0.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  }
+}
+
+--- 2) tools/list (server primitive: tools) ---
+{
+  "count": 4,
+  "tools": [
+    {
+      "name": "lookup_issue_status",
+      "title": "Look up bug issue status",
+      "readOnlyHint": true,
+      "strict": true
+    },
+    {
+      "name": "search_testcases",
+      "title": "Search testcases with pagination",
+      "readOnlyHint": true,
+      "strict": true
+    },
+    {
+      "name": "get_testcase",
+      "title": "Get one testcase by ID",
+      "readOnlyHint": true,
+      "strict": true
+    },
+    {
+      "name": "search_glossary",
+      "title": "Search JP→VI glossary",
+      "readOnlyHint": true,
+      "strict": true
+    }
+  ]
+}
+
+--- 3) resources/list + resources/read (server primitive: resources) ---
+resources: [
+  {
+    "uri": "kenshobento://requirements/REQ-EW-101",
+    "name": "REQ-EW-101 — Testcase import",
+    "description": "Requirement mock document (import testcase from Excel/CSV).",
+    "mimeType": "text/markdown"
+  },
+  {
+    "uri": "kenshobento://testcases/progress",
+    "name": "Testcase progress summary",
+    "description": "Current counts of testcases by status and module.",
+    "mimeType": "application/json"
+  },
+  {
+    "uri": "kenshobento://glossary/terms",
+    "name": "JP→VI glossary terms",
+    "description": "Project glossary terms with keep_as_is and note.",
+    "mimeType": "application/json"
+  }
+]
+read kenshobento://testcases/progress: { "total": 12, "counts": { "chua_doc": 4, "pass": 3, "fail": 2, "blocked": 1, "dang_test": 2 }, "byModule": { "Login": { "chua_doc": 1, "pass": 1, "fail": 1, "dang_test": 1 }, "Search": { "pass": 1, "fail": 1, "blocked": 1 }, "Export": { "chua_doc": 2, "dang_test": 1 }, "Glossary": { "pass": 1 }, "Translate": { "chua_doc": 1 } } }
+read kenshobento://requirements/REQ-EW-101: text/markdown, 1914 chars, starts="# REQ-EW-101 — Nhập testcase từ Excel/CSV  ## 1. Bối cảnh Tester làm d…"
+
+--- 4) prompts/list + prompts/get (server primitive: prompts) ---
+prompts: [
+  {
+    "name": "bug_triage_summary",
+    "description": "Draft a short triage summary for a bug ticket using lookup_issue_status.",
+    "arguments": [
+      "ticketId"
+    ]
+  },
+  {
+    "name": "testcase_update_note",
+    "description": "Draft a concise note for a testcase status update.",
+    "arguments": [
+      "tcId",
+      "status"
+    ]
+  },
+  {
+    "name": "glossary_lookup_helper",
+    "description": "Ask for a JP→VI glossary explanation using search_glossary.",
+    "arguments": [
+      "term"
+    ]
+  }
+]
+prompt/get bug_triage_summary -> {
+  "description": "Draft a short triage summary for a bug ticket.",
+  "messages": [
+    {
+      "role": "user",
+      "content": {
+        "type": "text",
+        "text": "Call lookup_issue_status with ticketId \"BUG-002\", then summarize status, severity, assignee and related testcase in 2 bullets. Do not guess fields."
+      }
+    }
+  ]
+}
+
+--- 5) tools/call via host: lookup_issue_status { ticketId: "BUG-002" } ---
+tool_use: {"id":"call_t02_lookup","name":"lookup_issue_status","arguments":{"ticketId":"BUG-002"}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t02_lookup",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ticketId\":\"BUG-002\",\"status\":\"修正中\",\"severity\":\"重大\",\"assignee\":\"Trần Hà\",\"relatedTcId\":\"TC_IT_001\",\"summary\":\"Login redirect is slow on first login\",\"updatedAt\":\"2026-12-29T02:10:00.000Z\"}"
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t02_lookup",
+    "tool": "lookup_issue_status",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only bug status lookup; no state change."
+  },
+  {
+    "callId": "call_t02_lookup",
+    "tool": "lookup_issue_status",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_t02_lookup",
+    "tool": "lookup_issue_status",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0001_8af545",
+    "code": null
+  }
+]
+
+--- 6) tools/call via host: search_testcases { module: "Login", limit: 2 } (paginated) ---
+tool_use: {"id":"call_t02_search","name":"search_testcases","arguments":{"module":"Login","limit":2}}
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_t02_search",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"items\":[{\"id\":\"TC_UT_001\",\"module\":\"Login\",\"type\":\"UT\",\"status\":\"chua_doc\"},{\"id\":\"TC_UT_002\",\"module\":\"Login\",\"type\":\"UT\",\"status\":\"pass\"}],\"total\":4,\"returned\":2,\"limit\":2,\"nextCursor\":\"eyJvZmZzZXQiOjJ9\",\"truncated\":true,\"hint\":\"More results exist. Call search_testcases again with cursor=nextCursor to get the next page; do not raise limit beyond 20.\"}"
+        }
+      ]
+    }
+  ]
+}
+host_events: [
+  {
+    "callId": "call_t02_search",
+    "tool": "search_testcases",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only paginated testcase search."
+  },
+  {
+    "callId": "call_t02_search",
+    "tool": "search_testcases",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_t02_search",
+    "tool": "search_testcases",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0002_2f4929",
+    "code": null
+  }
+]
+
+RESULT: T02 demo completed — real MCP client called the stdio server (initialize, tools/list, tools/call, resources, prompts).

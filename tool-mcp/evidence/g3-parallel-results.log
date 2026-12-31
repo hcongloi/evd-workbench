@@ -1,0 +1,202 @@
+== G3 #5 (AG 03) — parallel tool calls: every tool_result in ONE next message with matching id ==
+model tool_use batch (parallel): [
+  {
+    "id": "call_par_1",
+    "name": "lookup_issue_status",
+    "arguments": {
+      "ticketId": "BUG-001"
+    }
+  },
+  {
+    "id": "call_par_2",
+    "name": "search_testcases",
+    "arguments": {
+      "module": "Login",
+      "limit": 2
+    }
+  },
+  {
+    "id": "call_par_3",
+    "name": "get_testcase",
+    "arguments": {
+      "tcId": "BAD-ID"
+    }
+  },
+  {
+    "id": "call_par_4",
+    "name": "get_testcase",
+    "arguments": {
+      "tcId": "TC_UT_999"
+    }
+  }
+]
+next_message (single user message containing ALL tool_result blocks): {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_par_1",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ticketId\":\"BUG-001\",\"status\":\"Open\",\"severity\":\"重大\",\"assignee\":\"Nguyễn Minh\",\"relatedTcId\":\"TC_UT_004\",\"summary\":\"Search result count mismatch for keyword 検索\",\"updatedAt\":\"2026-12-29T02:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_par_2",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"items\":[{\"id\":\"TC_UT_001\",\"module\":\"Login\",\"type\":\"UT\",\"status\":\"chua_doc\"},{\"id\":\"TC_UT_002\",\"module\":\"Login\",\"type\":\"UT\",\"status\":\"pass\"}],\"total\":4,\"returned\":2,\"limit\":2,\"nextCursor\":\"eyJvZmZzZXQiOjJ9\",\"truncated\":true,\"hint\":\"More results exist. Call search_testcases again with cursor=nextCursor to get the next page; do not raise limit beyond 20.\"}"
+        }
+      ]
+    },
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_par_3",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "INVALID_ARGUMENTS: Tool \"get_testcase\" rejected the input before execution.\n- $.tcId: must match pattern ^TC_(UT|IT)_\\d{3}$ (got \"BAD-ID\") Hint: Use a readable testcase ID like TC_UT_001 or TC_IT_002 (TC_UT_/TC_IT_ + 3 digits).\nNo side effects were applied. Fix these arguments and retry once with the corrected call."
+        }
+      ]
+    },
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_par_4",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "TESTCASE_NOT_FOUND: No testcase with id \"TC_UT_999\". Examples of valid IDs: TC_UT_001, TC_UT_002, TC_UT_003. If you only have a keyword or module, call search_testcases first; do not guess IDs. Audit: aud_0001_539c06"
+        }
+      ]
+    }
+  ]
+}
+host details: [
+  {
+    "callId": "call_par_1",
+    "tool": "lookup_issue_status",
+    "outcome": "ok",
+    "auditId": "aud_0002_5b7bd2"
+  },
+  {
+    "callId": "call_par_2",
+    "tool": "search_testcases",
+    "outcome": "ok",
+    "auditId": "aud_0003_9f4a9e"
+  },
+  {
+    "callId": "call_par_3",
+    "tool": "get_testcase",
+    "outcome": "error",
+    "code": "INVALID_ARGUMENTS"
+  },
+  {
+    "callId": "call_par_4",
+    "tool": "get_testcase",
+    "outcome": "error",
+    "code": "TESTCASE_NOT_FOUND",
+    "auditId": "aud_0001_539c06"
+  }
+]
+host events: [
+  {
+    "callId": "call_par_1",
+    "tool": "lookup_issue_status",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only bug status lookup; no state change."
+  },
+  {
+    "callId": "call_par_1",
+    "tool": "lookup_issue_status",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_par_2",
+    "tool": "search_testcases",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only paginated testcase search."
+  },
+  {
+    "callId": "call_par_2",
+    "tool": "search_testcases",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_par_3",
+    "tool": "get_testcase",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only testcase detail lookup."
+  },
+  {
+    "callId": "call_par_3",
+    "tool": "get_testcase",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_par_3",
+    "tool": "get_testcase",
+    "type": "host_validation",
+    "result": "invalid_arguments",
+    "errors": 1
+  },
+  {
+    "callId": "call_par_4",
+    "tool": "get_testcase",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only testcase detail lookup."
+  },
+  {
+    "callId": "call_par_4",
+    "tool": "get_testcase",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_par_1",
+    "tool": "lookup_issue_status",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0002_5b7bd2",
+    "code": null
+  },
+  {
+    "callId": "call_par_2",
+    "tool": "search_testcases",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0003_9f4a9e",
+    "code": null
+  },
+  {
+    "callId": "call_par_4",
+    "tool": "get_testcase",
+    "type": "server_call",
+    "result": "is_error",
+    "auditId": "aud_0001_539c06",
+    "code": "TESTCASE_NOT_FOUND"
+  }
+]
+assertions: blockCount=4/4 idsMatch=true isErrorPattern=false,false,true,true (expected false,false,true,true) errorsOk=true
+error messages actionable:
+  - call_par_3: INVALID_ARGUMENTS: Tool "get_testcase" rejected the input before execution.
+  - call_par_4: TESTCASE_NOT_FOUND: No testcase with id "TC_UT_999". Examples of valid IDs: TC_UT_001, TC_UT_002, TC_UT_003. If you only have a keyword or module, call search_testcases first; do not guess IDs. Audit: aud_0001_539c06
+RESULT: all parallel results returned together; failures use is_error=true with actionable message; no missing/duplicate ids.

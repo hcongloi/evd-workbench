@@ -1,0 +1,127 @@
+== G3 #6 (AG 04 / PE 11) — tool profiles: expose ONLY the tools the task needs ==
+profiles file: tool-mcp/config/tool-profiles.json
+{
+  "bug_status": {
+    "description": "Answer the status of a bug ticket only.",
+    "tools": [
+      "lookup_issue_status"
+    ]
+  },
+  "testcase_lookup": {
+    "description": "Find or inspect testcases only.",
+    "tools": [
+      "search_testcases",
+      "get_testcase"
+    ]
+  },
+  "glossary_lookup": {
+    "description": "Look up JP→VI glossary terms only.",
+    "tools": [
+      "search_glossary"
+    ]
+  },
+  "tester_update": {
+    "description": "Update a testcase status/note only; no search/delete tools are exposed.",
+    "tools": [
+      "update_testcase_status"
+    ]
+  },
+  "readonly_triage": {
+    "description": "Read-only triage of bug status, testcases and glossary.",
+    "tools": [
+      "lookup_issue_status",
+      "search_testcases",
+      "get_testcase",
+      "search_glossary"
+    ]
+  },
+  "admin_maintenance": {
+    "description": "Full maintenance toolset used only in isolated admin tests.",
+    "tools": [
+      "lookup_issue_status",
+      "search_testcases",
+      "get_testcase",
+      "search_glossary",
+      "update_testcase_status",
+      "delete_testcase"
+    ]
+  }
+}
+
+exposed tools for profile "bug_status": ["lookup_issue_status"]
+model tool_use batch: [
+  {
+    "id": "call_prof_ok",
+    "name": "lookup_issue_status",
+    "arguments": {
+      "ticketId": "BUG-001"
+    }
+  },
+  {
+    "id": "call_prof_not_exposed",
+    "name": "search_testcases",
+    "arguments": {
+      "module": "Login"
+    }
+  }
+]
+next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_prof_ok",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"ticketId\":\"BUG-001\",\"status\":\"Open\",\"severity\":\"重大\",\"assignee\":\"Nguyễn Minh\",\"relatedTcId\":\"TC_UT_004\",\"summary\":\"Search result count mismatch for keyword 検索\",\"updatedAt\":\"2026-12-29T02:00:00.000Z\"}"
+        }
+      ]
+    },
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_prof_not_exposed",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "TOOL_NOT_IN_TASK_PROFILE: Tool \"search_testcases\" is not exposed in task profile \"bug_status\" (allowed: lookup_issue_status). Only tools required by the current task are exposed; use one of the allowed tools."
+        }
+      ]
+    }
+  ]
+}
+host events: [
+  {
+    "callId": "call_prof_ok",
+    "tool": "lookup_issue_status",
+    "type": "permission_rule",
+    "action": "allow",
+    "reason": "Read-only bug status lookup; no state change."
+  },
+  {
+    "callId": "call_prof_ok",
+    "tool": "lookup_issue_status",
+    "type": "permission_decision",
+    "result": "allowed",
+    "rule": "allow"
+  },
+  {
+    "callId": "call_prof_not_exposed",
+    "tool": "search_testcases",
+    "type": "tool_profile",
+    "result": "rejected_not_in_profile",
+    "profile": "bug_status"
+  },
+  {
+    "callId": "call_prof_ok",
+    "tool": "lookup_issue_status",
+    "type": "server_call",
+    "result": "ok",
+    "auditId": "aud_0001_cbbfea",
+    "code": null
+  }
+]
+assertion: allowedTools=["lookup_issue_status"] secondIsError=true code=TOOL_NOT_IN_TASK_PROFILE
+RESULT: only lookup_issue_status exposed for bug_status task; calling search_testcases rejected before server call with TOOL_NOT_IN_TASK_PROFILE.

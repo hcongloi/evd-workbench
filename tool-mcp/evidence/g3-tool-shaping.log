@@ -1,0 +1,98 @@
+== G3 #6 (AG 04 / PE 11) — paginated/truncated output, readable identifiers, idempotency on every write ==
+
+--- A) Paginated + truncated output with readable identifiers (search_testcases) ---
+page 1 result: {
+  "items": [
+    {
+      "id": "TC_UT_001",
+      "module": "Login",
+      "type": "UT",
+      "status": "chua_doc"
+    },
+    {
+      "id": "TC_UT_002",
+      "module": "Login",
+      "type": "UT",
+      "status": "pass"
+    }
+  ],
+  "total": 12,
+  "returned": 2,
+  "nextCursor": "eyJvZmZzZXQiOjJ9",
+  "truncated": true
+}
+hint: More results exist. Call search_testcases again with cursor=nextCursor to get the next page; do not raise limit beyond 20.
+page 2 result: {
+  "items": [
+    {
+      "id": "TC_UT_003",
+      "module": "Search",
+      "type": "UT",
+      "status": "pass"
+    },
+    {
+      "id": "TC_UT_004",
+      "module": "Search",
+      "type": "UT",
+      "status": "fail"
+    }
+  ],
+  "total": 12,
+  "returned": 2,
+  "nextCursor": "eyJvZmZzZXQiOjR9",
+  "truncated": true
+}
+assertions: readableIds=true noOverlap=true pageSize=2/2 nextCursorPresent=true truncated=true
+
+--- B) Idempotency key on every write + business validation NOTE_REQUIRED ---
+fail without note -> next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_shape_fail_no_note",
+      "is_error": true,
+      "content": [
+        {
+          "type": "text",
+          "text": "NOTE_REQUIRED: status \"fail\" requires a non-empty note explaining the failure. No status was changed. Pass note with the reason and retry with the same idempotencyKey. Audit: aud_0001_1e5f26"
+        }
+      ]
+    }
+  ]
+}
+first write -> next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_shape_update_1",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"tcId\":\"TC_UT_005\",\"status\":\"pass\",\"note\":\"reviewed OK\",\"updatedAt\":\"2026-12-31T11:29:14.450Z\",\"idempotencyKey\":\"idem_g3_shape_tc_ut_005_pass_01\",\"idempotentReplay\":false}"
+        }
+      ]
+    }
+  ]
+}
+retry with SAME idempotencyKey -> next_message: {
+  "role": "user",
+  "content": [
+    {
+      "type": "tool_result",
+      "tool_use_id": "call_shape_update_2",
+      "is_error": false,
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"tcId\":\"TC_UT_005\",\"status\":\"pass\",\"note\":\"reviewed OK\",\"updatedAt\":\"2026-12-31T11:29:14.450Z\",\"idempotencyKey\":\"idem_g3_shape_tc_ut_005_pass_01\",\"idempotentReplay\":true,\"message\":\"Replayed the stored result for this idempotencyKey; no duplicate side effect was applied.\"}"
+        }
+      ]
+    }
+  ]
+}
+assertions: firstReplayFlag=false retryReplayFlag=true sameUpdatedAt=true ok=true
+
+RESULT: outputs paginated/truncated with readable TC ids; writes require idempotencyKey and replay safely; fail without note rejected with NOTE_REQUIRED.
