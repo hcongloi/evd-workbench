@@ -1,0 +1,13 @@
+== M01 — real git worktrees/branches + merge result ==
+base: e44cc6b (skill/prompt-improve-v2)
+session=docs branch=agent-m01-docs worktree=.work/git-m01/docs commit=6d0dde26f89c8b333328646eb59eadb24ddfa070 files=docs/release-note.md
+session=tests branch=agent-m01-tests worktree=.work/git-m01/tests commit=15f64640db321116ba1313d5370a9b24ad62a7bd files=tests/regression-note.md
+session=review branch=agent-m01-review worktree=.work/git-m01/review commit=acd7fe62dc599f13b2c27ecc16d47710cf4f7478 files=review/api-review.md
+integration branch=agent-m01-integration commit=80e0112a48d23e12db40d8a1296b17517dc10b10
+merge: agent-m01-docs: Merge made by the 'ort' strategy.
+merge: agent-m01-tests: Merge made by the 'ort' strategy.
+merge: agent-m01-review: Merge made by the 'ort' strategy.
+merged file docs/release-note.md: exists=true from=agent-m01-docs sha256=present content="# Release note"
+merged file tests/regression-note.md: exists=true from=agent-m01-tests sha256=present content="# Regression tests"
+merged file review/api-review.md: exists=true from=agent-m01-review sha256=present content="# API review"
+collisions: none (disjoint file ownership enforced before run)

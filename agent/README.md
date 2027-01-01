@@ -40,7 +40,7 @@ agent/
 | **A06 Guardrails** | `config/guardrails.json`, `lib/guardrails.mjs`, `lib/loop.mjs` | `a06-guardrails.log/json` (rm -rf blocked by hook, delete needs approval + approved run, completion gate → reflection/replan) |
 | **A07 Subagents** | `lib/subagent.mjs`, `subagents/log-summarizer.json` | `a07-subagent.log/json` (isolated read-only subagent, schema + verbatim evidence verified, ~98% token savings) |
 | **A08 Observability** | `lib/trace.mjs`, `docs/failure-taxonomy.md` | `traces/*.jsonl` (9 selected real traces), `a08-observability.log/json` |
-| **M01 Agent multiplexing** | `lib/multi-agent.mjs` (`runParallelSessions`) | `m01-parallel-sessions.log/json`, `m01/branches/*.json`, `m01/sessions/*`, `m01/integrated/*` |
+| **M01 Agent multiplexing** | `lib/multi-agent.mjs` (`runParallelSessions`), real git worktrees/branches `agent-m01-docs`, `agent-m01-tests`, `agent-m01-review`, `agent-m01-integration` | `m01-parallel-sessions.log/json`, `m01-git-branches.log/json`, `m01/branches/*.json`, `m01/sessions/*`, `m01/integrated/*`, `m01/integrated-git/*` |
 | **M02 Delegation contracts** | `lib/multi-agent.mjs` (`validateDelegationBrief`, `runDelegatedWorker`) | `m02-delegation.log/json`, `m02/brief.json`, `m02/result.json` |
 | **M03 Result reconciliation** | `lib/multi-agent.mjs` (`reconcileConflicts`) | `m03-reconciliation.log/md/json`, `m03/conflicting-proposals.json`, `m03/decision.json` |
 | **O01 Routing & orchestration** | `lib/orchestrator.mjs`, `config/topology.json` | `o01-routing-orchestration.log/json` (router single vs orchestrator fan-out, concurrency cap, provenance) |
@@ -90,7 +90,7 @@ agent/
 **Transparency notes**
 - Model adapter is deterministic **mock** scripted (not a live LLM). All metrics are reproducible from code: token estimates are `ceil(chars/4)`, latencies are real measured wall-clock of the run.
 - G6 #6 calibration fixture (`calibration/human-ratings-36.json`) is a **mock-project fixture of 36 ratings shaped from the rubric**, not real domain-expert ratings. Replace with real human ratings before production; the calibration harness and threshold (`30–50 ratings`, within±1 agreement ≥ 0.80, Pearson ≥ 0.80) are implemented and ready.
-- M01 branch snapshots are represented by branch manifest JSON + isolated worktree directories in `evidence/m01/`; the harness enforces disjoint file ownership before launch and merges into `m01/integrated/`.
+- M01 branch snapshots are represented by branch manifest JSON + isolated worktree directories in `evidence/m01/`; additionally three real git worktrees/branches (`agent-m01-docs`, `agent-m01-tests`, `agent-m01-review`) were created, each with its own commit, merged with `--no-ff` into `agent-m01-integration` (commits and merge result in `m01-git-branches.log/json`, files in `m01/integrated-git/`).
 
 ## 4. Commands
 

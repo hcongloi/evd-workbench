@@ -1,0 +1,57 @@
+{
+  "baseCommit": "e44cc6b",
+  "baseBranch": "skill/prompt-improve-v2",
+  "branches": [
+    {
+      "session": "docs",
+      "branch": "agent-m01-docs",
+      "worktree": ".work/git-m01/docs",
+      "commit": "6d0dde26f89c8b333328646eb59eadb24ddfa070",
+      "files": [
+        "docs/release-note.md"
+      ]
+    },
+    {
+      "session": "tests",
+      "branch": "agent-m01-tests",
+      "worktree": ".work/git-m01/tests",
+      "commit": "15f64640db321116ba1313d5370a9b24ad62a7bd",
+      "files": [
+        "tests/regression-note.md"
+      ]
+    },
+    {
+      "session": "review",
+      "branch": "agent-m01-review",
+      "worktree": ".work/git-m01/review",
+      "commit": "acd7fe62dc599f13b2c27ecc16d47710cf4f7478",
+      "files": [
+        "review/api-review.md"
+      ]
+    }
+  ],
+  "integrationBranch": "agent-m01-integration",
+  "integrationCommit": "80e0112a48d23e12db40d8a1296b17517dc10b10",
+  "mergeLogs": [
+    "agent-m01-docs: Merge made by the 'ort' strategy.",
+    "agent-m01-tests: Merge made by the 'ort' strategy.",
+    "agent-m01-review: Merge made by the 'ort' strategy."
+  ],
+  "mergedFiles": [
+    {
+      "path": "docs/release-note.md",
+      "branch": "agent-m01-docs",
+      "exists": true
+    },
+    {
+      "path": "tests/regression-note.md",
+      "branch": "agent-m01-tests",
+      "exists": true
+    },
+    {
+      "path": "review/api-review.md",
+      "branch": "agent-m01-review",
+      "exists": true
+    }
+  ]
+}
