@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "tenant": "tenant-a",
+    "user": "tester-1"
+  },
+  "entries": {
+    "login_fix_decision": {
+      "key": "login_fix_decision",
+      "value": "Search count fix verified and regression passed; keep glossary term 受入テスト keep_as_is",
+      "source": "agent/evidence/a03-agent-eval.md#EVAL-01",
+      "date": "2026-12-31",
+      "createdAt": "2027-01-01T06:05:33.581Z",
+      "updatedAt": "2027-01-01T06:05:33.600Z",
+      "version": 2
+    }
+  },
+  "updatedAt": "2027-01-01T06:05:33.600Z"
+}

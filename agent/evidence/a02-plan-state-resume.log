@@ -1,0 +1,21 @@
+run 1 stopped: stopReason=step_cap status=incomplete steps=2 currentStepIndex=2 plan=[S1:done, S2:done, S3:running]
+checkpoints saved: 2 -> tool_step_S1 -> tool_step_S2
+state file: agent/evidence/state/a02-state.json
+resume event: {
+  "ts": "2027-01-01T06:05:16.282Z",
+  "traceId": "trace_a02_resume",
+  "runId": "run_a02_demo",
+  "taskId": "A02",
+  "type": "resume",
+  "freshModelInstance": true,
+  "fromCheckpoints": 2,
+  "currentStepIndex": 2,
+  "modelCursor": 2,
+  "stepCount": 2,
+  "tokensUsed": 1061,
+  "planRevision": 1,
+  "contextTokens": 546
+}
+run 2 result: stopReason=natural_finish status=success steps=4 plan=[S1:done, S2:done, S3:done] sideEffects.writeFileCount=3
+idempotency replay S1 write_file: is_error=false idempotentReplay=true writeFileCount before=3 after=3
+RESULT: plan/state persisted to file, resumed from checkpoint with fresh model instance, idempotency key (runId+step) prevented repeat side effect.

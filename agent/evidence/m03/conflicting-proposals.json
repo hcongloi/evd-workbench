@@ -1,0 +1,37 @@
+[
+  {
+    "id": "API-A",
+    "worker": "worker-api-senior",
+    "proposal": {
+      "contractVersion": "v1",
+      "basePath": "/api/v1",
+      "endpoints": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/testcases/{tcId}/status",
+          "idempotencyHeader": "Idempotency-Key"
+        }
+      ],
+      "errorShape": {
+        "code": "string",
+        "message": "string"
+      }
+    }
+  },
+  {
+    "id": "API-B",
+    "worker": "worker-api-junior",
+    "proposal": {
+      "contractVersion": "v1",
+      "basePath": "/testcases",
+      "endpoints": [
+        {
+          "method": "POST",
+          "path": "/testcases/{id}/status",
+          "idempotencyHeader": null
+        }
+      ],
+      "errorShape": "string"
+    }
+  }
+]

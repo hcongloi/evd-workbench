@@ -1,0 +1,13 @@
+== A05 — context engineering & memory ==
+context window override: 2600 tokens, threshold 0.75 (=1950), keepRecentToolResults=1
+compaction events: 2
+  COMPACT step=2 tokensBefore=2472 -> tokensAfter=1527 cleared=1 prefixUnchanged=true systemHash=eb24a2eb...->eb24a2eb... toolsHash=1c543fbc...->1c543fbc...
+  COMPACT step=3 tokensBefore=2521 -> tokensAfter=1545 cleared=1 prefixUnchanged=true systemHash=eb24a2eb...->eb24a2eb... toolsHash=1c543fbc...->1c543fbc...
+final context tokens: 1577 | summary: Compacted at step 3: done=[S1] failed=[] running=S2. Decisions of record live in workspace files; stale tool outputs cleared.
+decision file (agent/evidence/artifacts/a05-decision.md):
+# Decision log
+- decision: keep context minimal; clear stale tool results; decisions persisted in file.
+- source: big logs read only on demand
+
+stopReason=natural_finish status=success steps=5
+RESULT: content loaded on demand, stale results cleared, prefix stable, decision persisted in file

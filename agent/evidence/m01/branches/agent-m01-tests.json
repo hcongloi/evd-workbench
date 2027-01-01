@@ -1,0 +1,19 @@
+{
+  "branch": "agent-m01-tests",
+  "session": "tests",
+  "baseBranch": "skill/prompt-improve-v2",
+  "parentCommit": null,
+  "createdAt": "2027-01-01T06:05:29.263Z",
+  "worktree": ".work/agent-m01/sessions/tests",
+  "files": [
+    {
+      "path": "tests/regression-note.md",
+      "sha256": "2bdc893c445a127bcabbc56fa8b40e2885c21d0eb127e4d948fd4beb7cf20106",
+      "bytes": 87
+    }
+  ],
+  "status": "success",
+  "stopReason": "natural_finish",
+  "tokensUsed": 1074,
+  "stateFile": "agent/evidence/state/m01_tests.state.json"
+}

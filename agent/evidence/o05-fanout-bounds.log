@@ -1,0 +1,10 @@
+== O05 — bounded fan-out: concurrency cap, per-worker timeout, step cap, compact summaries ==
+concurrencyCap=2 maxConcurrentObserved=2
+  worker-docs: status=success attempts=1 class=- reason=- summaryChars=43 compactSummaryOnly=true
+  worker-tests: status=success attempts=1 class=- reason=- summaryChars=47 compactSummaryOnly=true
+  worker-api: status=failed attempts=1 class=transient_exhausted reason=timeout after 1 attempts summaryChars=0 compactSummaryOnly=true
+  worker-review: status=failed attempts=0 class=permanent reason=step_cap_exceeded: worker used 5 steps > cap 2 summaryChars=0 compactSummaryOnly=true
+failedSubtasks=[{"worker":"worker-api","reason":"timeout after 1 attempts"},{"worker":"worker-review","reason":"step_cap_exceeded: worker used 5 steps > cap 2"}]
+synthesis includes named failed subtasks=true provenanceOk=true
+synthesis: Synthesis for Bounded fan-out with timeout and step cap: [worker-docs] Docs summary compact: release note drafted. | [worker-tests] Tests summary compact: regression note drafted. | Failed subtasks: worker-api (timeout after 1 attempts), worker-review (step_cap_exceeded: worker used 5 steps > cap 2) | Evidence: worker compact summaries only; no statements beyond worker outputs.
+RESULT: fan-out bounded by concurrency cap, worker timeout + step cap enforced, workers return compact summaries, failed subtasks named in synthesis.

@@ -1,0 +1,114 @@
+{
+  "runId": "run_m03_reconcile",
+  "at": "2027-01-01T06:05:29.475Z",
+  "integrationOwner": "lead-integrator (KenshoBento QA lead)",
+  "conflictingProposals": [
+    {
+      "id": "API-A",
+      "worker": "worker-api-senior",
+      "score": 1,
+      "failedTests": []
+    },
+    {
+      "id": "API-B",
+      "worker": "worker-api-junior",
+      "score": 0.2,
+      "failedTests": [
+        "versioned basePath /api/v1",
+        "update endpoint is PATCH/PUT or carries idempotency header",
+        "every write endpoint requires Idempotency-Key header",
+        "error shape is structured {code,message}"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "proposal": "API-A",
+      "test": "contractVersion=v1",
+      "passed": true,
+      "detail": "contractVersion=v1"
+    },
+    {
+      "proposal": "API-A",
+      "test": "versioned basePath /api/v1",
+      "passed": true,
+      "detail": "basePath=/api/v1"
+    },
+    {
+      "proposal": "API-A",
+      "test": "update endpoint is PATCH/PUT or carries idempotency header",
+      "passed": true,
+      "detail": "[{\"method\":\"PATCH\",\"path\":\"/api/v1/testcases/{tcId}/status\",\"idempotencyHeader\":\"Idempotency-Key\"}]"
+    },
+    {
+      "proposal": "API-A",
+      "test": "every write endpoint requires Idempotency-Key header",
+      "passed": true,
+      "detail": "headers=Idempotency-Key"
+    },
+    {
+      "proposal": "API-A",
+      "test": "error shape is structured {code,message}",
+      "passed": true,
+      "detail": "{\"code\":\"string\",\"message\":\"string\"}"
+    },
+    {
+      "proposal": "API-B",
+      "test": "contractVersion=v1",
+      "passed": true,
+      "detail": "contractVersion=v1"
+    },
+    {
+      "proposal": "API-B",
+      "test": "versioned basePath /api/v1",
+      "passed": false,
+      "detail": "basePath=/testcases"
+    },
+    {
+      "proposal": "API-B",
+      "test": "update endpoint is PATCH/PUT or carries idempotency header",
+      "passed": false,
+      "detail": "[{\"method\":\"POST\",\"path\":\"/testcases/{id}/status\",\"idempotencyHeader\":null}]"
+    },
+    {
+      "proposal": "API-B",
+      "test": "every write endpoint requires Idempotency-Key header",
+      "passed": false,
+      "detail": "headers="
+    },
+    {
+      "proposal": "API-B",
+      "test": "error shape is structured {code,message}",
+      "passed": false,
+      "detail": "\"string\""
+    }
+  ],
+  "finalDecision": {
+    "chosenId": "API-A",
+    "proposal": {
+      "contractVersion": "v1",
+      "basePath": "/api/v1",
+      "endpoints": [
+        {
+          "method": "PATCH",
+          "path": "/api/v1/testcases/{tcId}/status",
+          "idempotencyHeader": "Idempotency-Key"
+        }
+      ],
+      "errorShape": {
+        "code": "string",
+        "message": "string"
+      }
+    }
+  },
+  "rationale": "Chosen API-A (worker-api-senior) because deterministic contract tests passed 5/5 vs API-B: 1/5. Integration owner lead-integrator (KenshoBento QA lead) owns the merged result; conflicts resolved by tests, not by majority.",
+  "decisionsLog": [
+    {
+      "at": "2027-01-01T06:05:29.476Z",
+      "actor": "lead-integrator (KenshoBento QA lead)",
+      "action": "accept",
+      "proposalId": "API-A",
+      "reason": "deterministic contract test evidence"
+    }
+  ]
+}

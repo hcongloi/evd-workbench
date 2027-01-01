@@ -1,0 +1,176 @@
+{
+  "traces": [
+    {
+      "file": "agent/evidence/traces/trace_a01_natural.jsonl",
+      "traceId": "trace_a01_natural",
+      "runId": "run_a01_natural",
+      "taskId": "A01",
+      "eventCount": 11,
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "toolNames": [
+        "read_file"
+      ],
+      "inputTokens": 996,
+      "outputTokens": 37,
+      "tokensUsed": 1033,
+      "durationMs": 179,
+      "stopReason": "natural_finish",
+      "status": "success"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a01_step_cap.jsonl",
+      "traceId": "trace_a01_step_cap",
+      "runId": "run_a01_step_cap",
+      "taskId": "A01",
+      "eventCount": 15,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "toolNames": [
+        "write_file"
+      ],
+      "inputTokens": 1000,
+      "outputTokens": 60,
+      "tokensUsed": 1060,
+      "durationMs": 53,
+      "stopReason": "step_cap",
+      "status": "incomplete"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a01_no_progress.jsonl",
+      "traceId": "trace_a01_no_progress",
+      "runId": "run_a01_no_progress",
+      "taskId": "A01",
+      "eventCount": 16,
+      "modelCalls": 3,
+      "toolCalls": 3,
+      "toolNames": [
+        "read_file"
+      ],
+      "inputTokens": 1542,
+      "outputTokens": 72,
+      "tokensUsed": 1614,
+      "durationMs": 102,
+      "stopReason": "no_progress",
+      "status": "incomplete"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a01_escalate_to_human.jsonl",
+      "traceId": "trace_a01_escalate_to_human",
+      "runId": "run_a01_escalate_to_human",
+      "taskId": "A01",
+      "eventCount": 9,
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "toolNames": [
+        "delete_file"
+      ],
+      "inputTokens": 485,
+      "outputTokens": 26,
+      "tokensUsed": 511,
+      "durationMs": 25,
+      "stopReason": "escalate_to_human",
+      "status": "awaiting_human"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a02_stop.jsonl",
+      "traceId": "trace_a02_stop",
+      "runId": "run_a02_demo",
+      "taskId": "A02",
+      "eventCount": 15,
+      "modelCalls": 2,
+      "toolCalls": 2,
+      "toolNames": [
+        "write_file"
+      ],
+      "inputTokens": 1001,
+      "outputTokens": 60,
+      "tokensUsed": 1061,
+      "durationMs": 227,
+      "stopReason": "step_cap",
+      "status": "incomplete"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a02_resume.jsonl",
+      "traceId": "trace_a02_resume",
+      "runId": "run_a02_demo",
+      "taskId": "A02",
+      "eventCount": 11,
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "toolNames": [
+        "write_file"
+      ],
+      "inputTokens": 2126,
+      "outputTokens": 108,
+      "tokensUsed": 2234,
+      "durationMs": 303,
+      "stopReason": "natural_finish",
+      "status": "success"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a06_hook_blocked.jsonl",
+      "traceId": "trace_a06_hook_blocked",
+      "runId": "run_a06_hook",
+      "taskId": "A06",
+      "eventCount": 16,
+      "modelCalls": 3,
+      "toolCalls": 2,
+      "toolNames": [
+        "run_shell"
+      ],
+      "inputTokens": 1598,
+      "outputTokens": 76,
+      "tokensUsed": 1674,
+      "durationMs": 257,
+      "stopReason": "natural_finish",
+      "status": "success"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a06_completion_gate.jsonl",
+      "traceId": "trace_a06_completion_gate",
+      "runId": "run_a06_gate",
+      "taskId": "A06",
+      "eventCount": 22,
+      "modelCalls": 4,
+      "toolCalls": 2,
+      "toolNames": [
+        "write_file"
+      ],
+      "inputTokens": 2176,
+      "outputTokens": 92,
+      "tokensUsed": 2268,
+      "durationMs": 151,
+      "stopReason": "natural_finish",
+      "status": "success"
+    },
+    {
+      "file": "agent/evidence/traces/trace_a07_subagent.jsonl",
+      "traceId": "trace_a07_subagent",
+      "runId": "run_a07_subagent",
+      "taskId": "log-summarizer",
+      "eventCount": 11,
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "toolNames": [
+        "read_file"
+      ],
+      "inputTokens": 3498,
+      "outputTokens": 99,
+      "tokensUsed": 3597,
+      "durationMs": 96,
+      "stopReason": "natural_finish",
+      "status": "success"
+    }
+  ],
+  "observedFailureClasses": [
+    "step_cap",
+    "no_progress",
+    "APPROVAL_REQUIRED",
+    "escalate_to_human",
+    "HOOK_BLOCKED",
+    "COMPLETION_GATE_FAILED"
+  ],
+  "failureTaxonomyDoc": "agent/docs/failure-taxonomy.md",
+  "evalSuite": "agent/tasks/a03-agent-eval.json"
+}

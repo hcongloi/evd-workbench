@@ -1,0 +1,237 @@
+{
+  "runId": "run_a02_demo",
+  "traceId": "trace_a02_resume",
+  "taskId": "A02",
+  "goal": "Write 3 durable step outputs (multi-file refactor mock)",
+  "plan": {
+    "goal": "Write 3 durable step outputs (multi-file refactor mock)",
+    "revision": 1,
+    "steps": [
+      {
+        "id": "S1",
+        "title": "Write step1.txt",
+        "done_when": {
+          "kind": "file_contains",
+          "path": "step1.txt",
+          "text": "step1=OK"
+        },
+        "status": "done",
+        "evidence": [
+          {
+            "at": "2027-01-01T06:05:15.846Z",
+            "detail": "file_contains step1.txt contains \"step1=OK\" -> true"
+          }
+        ],
+        "attempts": 0
+      },
+      {
+        "id": "S2",
+        "title": "Write step2.txt",
+        "done_when": {
+          "kind": "file_contains",
+          "path": "step2.txt",
+          "text": "step2=OK"
+        },
+        "status": "done",
+        "evidence": [
+          {
+            "at": "2027-01-01T06:05:15.937Z",
+            "detail": "file_contains step2.txt contains \"step2=OK\" -> true"
+          }
+        ],
+        "attempts": 0
+      },
+      {
+        "id": "S3",
+        "title": "Write step3.txt",
+        "done_when": {
+          "kind": "file_contains",
+          "path": "step3.txt",
+          "text": "step3=OK"
+        },
+        "status": "done",
+        "evidence": [
+          {
+            "at": "2027-01-01T06:05:16.302Z",
+            "detail": "file_contains step3.txt contains \"step3=OK\" -> true"
+          }
+        ],
+        "attempts": 0
+      }
+    ]
+  },
+  "currentStepIndex": 2,
+  "status": "success",
+  "stopReason": "natural_finish",
+  "finalMessage": "all three step files written and verified",
+  "modelCursor": 4,
+  "stepCount": 4,
+  "turns": 4,
+  "inputTokens": 2126,
+  "outputTokens": 108,
+  "tokensUsed": 2234,
+  "costUnits": 2.234,
+  "startedAt": "2027-01-01T06:05:15.782Z",
+  "updatedAt": "2027-01-01T06:05:16.376Z",
+  "endedAt": "2027-01-01T06:05:16.369Z",
+  "idempotencyCache": {
+    "idem_run_a02_demo_S1_write_file_261d4000": {
+      "savedAt": "2027-01-01T06:05:15.801Z",
+      "result": {
+        "is_error": false,
+        "code": null,
+        "text": "{\"written\":true,\"path\":\"step1.txt\",\"chars\":9,\"sha256\":\"a6b03e50a4e0e15cc82499f6426f07d7764e2bf89d4fbeaa77fecc886eb997fd\"}",
+        "payload": {
+          "written": true,
+          "path": "step1.txt",
+          "chars": 9,
+          "sha256": "a6b03e50a4e0e15cc82499f6426f07d7764e2bf89d4fbeaa77fecc886eb997fd"
+        }
+      }
+    },
+    "idem_run_a02_demo_S2_write_file_8a7d2716": {
+      "savedAt": "2027-01-01T06:05:15.866Z",
+      "result": {
+        "is_error": false,
+        "code": null,
+        "text": "{\"written\":true,\"path\":\"step2.txt\",\"chars\":9,\"sha256\":\"a4e408a5a3bbab93ff6a43b3539bd31069bc4ee9193630eea4a6dcc06d52811d\"}",
+        "payload": {
+          "written": true,
+          "path": "step2.txt",
+          "chars": 9,
+          "sha256": "a4e408a5a3bbab93ff6a43b3539bd31069bc4ee9193630eea4a6dcc06d52811d"
+        }
+      }
+    },
+    "idem_run_a02_demo_S3_write_file_9338a398": {
+      "savedAt": "2027-01-01T06:05:16.290Z",
+      "result": {
+        "is_error": false,
+        "code": null,
+        "text": "{\"written\":true,\"path\":\"step3.txt\",\"chars\":9,\"sha256\":\"6f235ade285a816dc71313785b0094ae9bfdfee56394b701334814c56c4123d9\"}",
+        "payload": {
+          "written": true,
+          "path": "step3.txt",
+          "chars": 9,
+          "sha256": "6f235ade285a816dc71313785b0094ae9bfdfee56394b701334814c56c4123d9"
+        }
+      }
+    }
+  },
+  "sideEffects": {
+    "writeFileCount": 3,
+    "shellCount": 0,
+    "memoryWriteCount": 0,
+    "deleteCount": 0
+  },
+  "toolHistory": [
+    {
+      "at": "2027-01-01T06:05:15.801Z",
+      "stepId": "S1",
+      "toolName": "write_file",
+      "argsDigest": "261d4000bd46",
+      "is_error": false,
+      "code": null,
+      "resultTokens": 31,
+      "idempotentReplay": false
+    },
+    {
+      "at": "2027-01-01T06:05:15.866Z",
+      "stepId": "S2",
+      "toolName": "write_file",
+      "argsDigest": "8a7d2716d226",
+      "is_error": false,
+      "code": null,
+      "resultTokens": 31,
+      "idempotentReplay": false
+    },
+    {
+      "at": "2027-01-01T06:05:16.290Z",
+      "stepId": "S3",
+      "toolName": "write_file",
+      "argsDigest": "9338a3987d4c",
+      "is_error": false,
+      "code": null,
+      "resultTokens": 31,
+      "idempotentReplay": false
+    }
+  ],
+  "lastChecks": [
+    {
+      "name": "readback:step1.txt",
+      "passed": true,
+      "detail": "step1.txt contains expected marker"
+    },
+    {
+      "name": "readback:step2.txt",
+      "passed": true,
+      "detail": "step2.txt contains expected marker"
+    },
+    {
+      "name": "readback:step3.txt",
+      "passed": true,
+      "detail": "step3.txt contains expected marker"
+    }
+  ],
+  "context": {
+    "systemPrefix": "You are the KenshoBento bounded agent runtime. Read-only by default; hooks enforce must-always rules; completion gate verifies deterministic checks; every stop reason is explicit.",
+    "toolsPrefix": "[{\"name\":\"read_file\",\"description\":\"Read a UTF-8 file inside the run workspace (read-only). Use for logs, notes and artifacts. Do not use absolute paths or .. traversal.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"list_files\",\"description\":\"List files inside the run workspace (read-only). Use before reading when the exact file name is unknown.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"run_checks\",\"description\":\"Run the deterministic task checks (tests/schema/read-back) for the current run. Results are used by done_when and the completion gate.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"update_plan\",\"description\":\"Update a typed plan step (status/evidence). Plan lives in a file so decisions survive context loss.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"write_file\",\"description\":\"Write a UTF-8 file inside the workspace (execute mode only). Deterministic side-effect idempotency key is (runId, stepId, toolName).\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"run_shell\",\"description\":\"Run an allowlisted non-destructive shell command in the workspace (execute mode only). Dangerous patterns are blocked by a code hook.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"memory_write\",\"description\":\"Insert or update a long-term memory entry scoped per tenant/user. Requires source and YYYY-MM-DD date; credentials are rejected.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"memory_read\",\"description\":\"Read a long-term memory entry by key inside the current tenant/user scope (read-only).\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"delete_file\",\"description\":\"Delete a file inside the workspace. Irreversible: requires explicit human approval and is denied without it.\",\"readOnly\":false,\"irreversible\":true}]",
+    "summary": "",
+    "toolResults": "(omitted from patch copy; full runtime state available during run)",
+    "tokens": 577,
+    "systemHash": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+    "toolsHash": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae"
+  },
+  "contextEvents": [],
+  "reflectionRounds": 0,
+  "reflectionFeedback": [],
+  "planReplans": [],
+  "checkpoints": [
+    {
+      "at": "2027-01-01T06:05:15.855Z",
+      "label": "tool_step_S1",
+      "stepCount": 1,
+      "tokensUsed": 515,
+      "currentStepIndex": 1,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    },
+    {
+      "at": "2027-01-01T06:05:15.956Z",
+      "label": "tool_step_S2",
+      "stepCount": 2,
+      "tokensUsed": 1061,
+      "currentStepIndex": 2,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    },
+    {
+      "at": "2027-01-01T06:05:16.305Z",
+      "label": "tool_step_S3",
+      "stepCount": 3,
+      "tokensUsed": 1638,
+      "currentStepIndex": 2,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    },
+    {
+      "at": "2027-01-01T06:05:16.325Z",
+      "label": "natural_finish",
+      "stepCount": 4,
+      "tokensUsed": 2234,
+      "currentStepIndex": 2,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    }
+  ],
+  "approvalsRequested": [],
+  "repeat": {
+    "lastHash": "6d2c5eb4c71db677f79eb4e146f25e528f3de917b88c76e9a0c98ceac291dcf7",
+    "count": 1
+  },
+  "mode": "execute"
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "tenant-a/tester-1",
+  "firstWrite": {
+    "operation": "insert",
+    "entry": {
+      "key": "login_fix_decision",
+      "value": "Search count fix verified; keep glossary term 受入テスト keep_as_is",
+      "source": "agent/evidence/a03-agent-eval.md",
+      "date": "2026-12-31",
+      "createdAt": "2027-01-01T06:05:33.581Z",
+      "updatedAt": "2027-01-01T06:05:33.581Z",
+      "version": 1
+    }
+  },
+  "updateWrite": {
+    "operation": "update",
+    "entry": {
+      "key": "login_fix_decision",
+      "value": "Search count fix verified and regression passed; keep glossary term 受入テスト keep_as_is",
+      "source": "agent/evidence/a03-agent-eval.md#EVAL-01",
+      "date": "2026-12-31",
+      "createdAt": "2027-01-01T06:05:33.581Z",
+      "updatedAt": "2027-01-01T06:05:33.600Z",
+      "version": 2
+    }
+  },
+  "readBack": {
+    "entry": {
+      "key": "login_fix_decision",
+      "value": "Search count fix verified and regression passed; keep glossary term 受入テスト keep_as_is",
+      "source": "agent/evidence/a03-agent-eval.md#EVAL-01",
+      "date": "2026-12-31",
+      "createdAt": "2027-01-01T06:05:33.581Z",
+      "updatedAt": "2027-01-01T06:05:33.600Z",
+      "version": 2
+    }
+  },
+  "credentialAttempt": {
+    "is_error": true,
+    "code": "HOOK_BLOCKED",
+    "text": "HOOK_BLOCKED: Blocked by code hook \"block-secret-memory\": Credential-looking content must never be written to long-term memory (hook enforces the must-always rule). Command/action was not executed. Choose a safe alternative or ask the user to run it manually with explicit approval."
+  },
+  "entriesCountAfter": 1,
+  "tenantBEntries": 1,
+  "files": [
+    "agent/evidence/memory-demo/tenant-a/tester-1.json",
+    "agent/evidence/memory-demo/tenant-b/tester-2.json"
+  ]
+}

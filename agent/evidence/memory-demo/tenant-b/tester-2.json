@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "tenant": "tenant-b",
+    "user": "tester-2"
+  },
+  "entries": {
+    "tenant_b_note": {
+      "key": "tenant_b_note",
+      "value": "tenant-b-only note",
+      "source": "test",
+      "date": "2026-12-31",
+      "createdAt": "2027-01-01T06:05:33.664Z",
+      "updatedAt": "2027-01-01T06:05:33.665Z",
+      "version": 1
+    }
+  },
+  "updatedAt": "2027-01-01T06:05:33.665Z"
+}

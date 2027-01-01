@@ -1,0 +1,111 @@
+{
+  "runId": "run_o04_degrade",
+  "taskId": "O04-degrade",
+  "title": "Graceful degradation with one failed worker",
+  "routing": {
+    "routingEvaluatedFirst": true,
+    "components": [
+      "docs",
+      "tests",
+      "api"
+    ],
+    "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+    "chosenTopology": "orchestrator-workers",
+    "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+    "expectedTokenMultiple": 2.4
+  },
+  "concurrencyCap": 3,
+  "maxConcurrentObserved": 3,
+  "budgets": {
+    "wallClockMs": 30000,
+    "maxTokensTotal": 5000,
+    "maxCostUnits": 100,
+    "maxStepsTotal": 20,
+    "used": {
+      "tokensUsed": 100,
+      "stepsUsed": 2,
+      "costUnits": 0.1,
+      "elapsedMs": 36
+    },
+    "exhausted": false
+  },
+  "workerResults": [
+    {
+      "worker": "worker-docs",
+      "status": "success",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": null,
+      "errorReason": null,
+      "tokensUsed": 50,
+      "stepsUsed": 1,
+      "summary": "Docs artifact complete for release",
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    },
+    {
+      "worker": "worker-tests",
+      "status": "failed",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": "permanent",
+      "errorReason": "permanent_403",
+      "tokensUsed": 0,
+      "stepsUsed": 1,
+      "summary": null,
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    },
+    {
+      "worker": "worker-api",
+      "status": "success",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": null,
+      "errorReason": null,
+      "tokensUsed": 50,
+      "stepsUsed": 1,
+      "summary": "API contract unchanged and reviewed",
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    }
+  ],
+  "failedSubtasks": [
+    {
+      "worker": "worker-tests",
+      "reason": "permanent_403"
+    }
+  ],
+  "synthesis": {
+    "text": "Synthesis for Graceful degradation with one failed worker: [worker-docs] Docs artifact complete for release | [worker-api] API contract unchanged and reviewed | Failed subtasks: worker-tests (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+    "statements": [
+      {
+        "source": "worker-docs",
+        "component": "docs",
+        "statement": "Docs artifact complete for release"
+      },
+      {
+        "source": "worker-api",
+        "component": "api",
+        "statement": "API contract unchanged and reviewed"
+      }
+    ],
+    "failedSubtasks": [
+      "worker-tests (permanent_403)"
+    ],
+    "provenanceOk": true,
+    "status": "partial_success",
+    "usedWorkerOutputsOnly": true
+  },
+  "status": "partial_success",
+  "bestDraft": {
+    "text": "Synthesis for Graceful degradation with one failed worker: [worker-docs] Docs artifact complete for release | [worker-api] API contract unchanged and reviewed | Failed subtasks: worker-tests (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+    "status": "partial_success"
+  },
+  "sideEffects": {
+    "applications": 0,
+    "idempotencyKeys": []
+  },
+  "traceId": "trace_orch_run_o04_degrade",
+  "finishedAt": "2027-01-01T06:05:32.967Z"
+}

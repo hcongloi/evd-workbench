@@ -1,0 +1,232 @@
+{
+  "passRun": {
+    "taskId": "O03-eval",
+    "generatorModel": "mock-generator-a",
+    "generatorPromptVersion": "gen-prompt-v3",
+    "evaluatorModel": "mock-evaluator-b",
+    "evaluatorPromptVersion": "eval-rubric-v2",
+    "differentModelOrPrompt": true,
+    "maxRevisions": 2,
+    "maxCandidates": 2,
+    "candidatesEvaluated": 2,
+    "revisionsUsed": 1,
+    "bounded": true,
+    "stoppedReason": "passed",
+    "shippedVersion": 2,
+    "shippedDraft": "Synthesis: [worker-docs] wrote docs; [worker-tests] drafted tests. Evidence: worker compact summaries only. Failed subtasks: worker-api (timeout).",
+    "shippedScore": 5,
+    "shippedEvaluation": {
+      "score": 5,
+      "rubric": [
+        {
+          "name": "required_sections",
+          "points": 2,
+          "max": 2,
+          "detail": "3/3 sections present"
+        },
+        {
+          "name": "failed_subtasks_named",
+          "points": 1,
+          "max": 1,
+          "detail": "named"
+        },
+        {
+          "name": "evidence_cited",
+          "points": 1,
+          "max": 1,
+          "detail": "evidence cited from worker sources"
+        },
+        {
+          "name": "concise",
+          "points": 1,
+          "max": 1,
+          "detail": "146 chars (<= 500)"
+        }
+      ],
+      "maxScore": 5,
+      "passScore": 5,
+      "passed": true,
+      "feedback": "All rubric items satisfied.",
+      "evaluatorModel": "mock-evaluator-b",
+      "evaluatorPromptVersion": "eval-rubric-v2",
+      "generatorModel": "mock-generator-a"
+    },
+    "shippedBestNotLast": false,
+    "history": [
+      {
+        "version": 1,
+        "score": 2,
+        "passed": false,
+        "feedback": "Add missing required sections: Evidence:, [worker-. Name failed subtasks explicitly after \"Failed subtasks:\". Add worker evidence citation e.g. [worker-name] and \"Evidence:\".",
+        "draftChars": 93,
+        "generatorModel": "mock-generator-a",
+        "evaluatorModel": "mock-evaluator-b"
+      },
+      {
+        "version": 2,
+        "score": 5,
+        "passed": true,
+        "feedback": "All rubric items satisfied.",
+        "draftChars": 146,
+        "generatorModel": "mock-generator-a",
+        "evaluatorModel": "mock-evaluator-b"
+      }
+    ]
+  },
+  "bestNotLast": {
+    "taskId": "O03-best-not-last",
+    "generatorModel": "mock-generator-a",
+    "generatorPromptVersion": "gen-prompt-v3",
+    "evaluatorModel": "mock-evaluator-b",
+    "evaluatorPromptVersion": "eval-rubric-v2",
+    "differentModelOrPrompt": true,
+    "maxRevisions": 2,
+    "maxCandidates": 3,
+    "candidatesEvaluated": 3,
+    "revisionsUsed": 2,
+    "bounded": true,
+    "stoppedReason": "max_revisions",
+    "shippedVersion": 2,
+    "shippedDraft": "Synthesis: [worker-docs] wrote docs. Evidence: worker compact summaries only. Failed subtasks: worker-api (timeout). Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. Detailed supporting words without new facts. ",
+    "shippedScore": 4,
+    "shippedEvaluation": {
+      "score": 4,
+      "rubric": [
+        {
+          "name": "required_sections",
+          "points": 2,
+          "max": 2,
+          "detail": "3/3 sections present"
+        },
+        {
+          "name": "failed_subtasks_named",
+          "points": 1,
+          "max": 1,
+          "detail": "named"
+        },
+        {
+          "name": "evidence_cited",
+          "points": 1,
+          "max": 1,
+          "detail": "evidence cited from worker sources"
+        },
+        {
+          "name": "concise",
+          "points": 0,
+          "max": 1,
+          "detail": "792 chars (<= 500)"
+        }
+      ],
+      "maxScore": 5,
+      "passScore": 5,
+      "passed": false,
+      "feedback": "Keep the synthesis between 1 and 500 characters.",
+      "evaluatorModel": "mock-evaluator-b",
+      "evaluatorPromptVersion": "eval-rubric-v2",
+      "generatorModel": "mock-generator-a"
+    },
+    "shippedBestNotLast": true,
+    "history": [
+      {
+        "version": 1,
+        "score": 3,
+        "passed": false,
+        "feedback": "Add missing required sections: [worker-. Name failed subtasks explicitly after \"Failed subtasks:\".",
+        "draftChars": 96,
+        "generatorModel": "mock-generator-a",
+        "evaluatorModel": "mock-evaluator-b"
+      },
+      {
+        "version": 2,
+        "score": 4,
+        "passed": false,
+        "feedback": "Keep the synthesis between 1 and 500 characters.",
+        "draftChars": 792,
+        "generatorModel": "mock-generator-a",
+        "evaluatorModel": "mock-evaluator-b"
+      },
+      {
+        "version": 3,
+        "score": 2,
+        "passed": false,
+        "feedback": "Add missing required sections: Evidence:, [worker-. Name failed subtasks explicitly after \"Failed subtasks:\". Add worker evidence citation e.g. [worker-name] and \"Evidence:\".",
+        "draftChars": 56,
+        "generatorModel": "mock-generator-a",
+        "evaluatorModel": "mock-evaluator-b"
+      }
+    ]
+  },
+  "rubric": {
+    "score": 2,
+    "rubric": [
+      {
+        "name": "required_sections",
+        "points": 1,
+        "max": 2,
+        "detail": "1/3 sections present"
+      },
+      {
+        "name": "failed_subtasks_named",
+        "points": 0,
+        "max": 1,
+        "detail": "missing"
+      },
+      {
+        "name": "evidence_cited",
+        "points": 0,
+        "max": 1,
+        "detail": "missing worker/evidence citation"
+      },
+      {
+        "name": "concise",
+        "points": 1,
+        "max": 1,
+        "detail": "93 chars (<= 500)"
+      }
+    ],
+    "maxScore": 5,
+    "passScore": 5,
+    "passed": false,
+    "feedback": "Add missing required sections: Evidence:, [worker-. Name failed subtasks explicitly after \"Failed subtasks:\". Add worker evidence citation e.g. [worker-name] and \"Evidence:\".",
+    "evaluatorModel": "mock-evaluator-b",
+    "evaluatorPromptVersion": "eval-rubric-v2",
+    "generatorModel": "mock-generator-a"
+  },
+  "rubricPass": {
+    "score": 5,
+    "rubric": [
+      {
+        "name": "required_sections",
+        "points": 2,
+        "max": 2,
+        "detail": "3/3 sections present"
+      },
+      {
+        "name": "failed_subtasks_named",
+        "points": 1,
+        "max": 1,
+        "detail": "named"
+      },
+      {
+        "name": "evidence_cited",
+        "points": 1,
+        "max": 1,
+        "detail": "evidence cited from worker sources"
+      },
+      {
+        "name": "concise",
+        "points": 1,
+        "max": 1,
+        "detail": "146 chars (<= 500)"
+      }
+    ],
+    "maxScore": 5,
+    "passScore": 5,
+    "passed": true,
+    "feedback": "All rubric items satisfied.",
+    "evaluatorModel": "mock-evaluator-b",
+    "evaluatorPromptVersion": "eval-rubric-v2",
+    "generatorModel": "mock-generator-a"
+  },
+  "aggregationRule": "synthesis uses only statements equal to worker compact summaries (provenance checked in O01/O04 logs)"
+}

@@ -1,0 +1,28 @@
+== O02 — retry classification, backoff, idempotent side effects, budgets ==
+retry scenario: status=partial_success maxConcurrent=3/3
+  worker-transient: status=success attempts=3 class=- reason=- backoffDelaysMs=[12,14] tokens=60 effectApplications=1
+  worker-permanent: status=failed attempts=1 class=permanent reason=permanent_403 backoffDelaysMs=[] tokens=0 effectApplications=0
+  worker-ok: status=success attempts=1 class=- reason=- backoffDelaysMs=[] tokens=50 effectApplications=0
+  sideEffects: applications=1 keys=["run_o02_retries:worker-transient:main"]
+  failedSubtasks=[{"worker":"worker-permanent","reason":"permanent_403"}]
+  synthesis=Synthesis for Retry and degradation scenario: [worker-transient] recovered after 429/503 retries | [worker-ok] main work succeeded independently | Failed subtasks: worker-permanent (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.
+budget scenario: status=budget_exhausted exhausted=true used={
+  "tokensUsed": 150,
+  "stepsUsed": 1,
+  "costUnits": 0.15,
+  "elapsedMs": 127
+}
+  workerResults=[["worker-a","success",null],["worker-b","skipped_budget","budget_exhausted"]]
+  bestDraft={
+  "text": "Synthesis for Budget exhausted scenario: [worker-a] worker-a completed before budget check | Failed subtasks: worker-b (budget_exhausted) | Evidence: worker compact summaries only; no statements beyond worker outputs. | Budget exhausted: returned best available synthesis with explicit status.",
+  "status": "budget_exhausted",
+  "note": "best available partial synthesis"
+}
+  budget config (time/step/token/cost/concurrency): {
+  "wallClockMs": 5000,
+  "maxStepsTotal": 20,
+  "maxTokensTotal": 100,
+  "maxCostUnits": 100,
+  "concurrencyCap": 1
+}
+RESULT: transient retried with bounded backoff + idempotent side effect once; permanent no retry; budget exhausted returns best partial with explicit status.

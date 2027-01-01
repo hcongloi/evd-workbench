@@ -1,0 +1,18 @@
+== O06 / G6 #6 — calibrate evaluator against 36 human-like ratings fixture ==
+ratingsCount=36 inRequiredRange(30-50)=true
+fixtureSource: mock-project calibration fixture (36 ratings shaped from rubric; replace with real domain-expert ratings before production)
+generator=mock-generator-a/gen-prompt-v3 evaluator=mock-evaluator-b/eval-rubric-v2 differentModelOrPrompt=true
+metrics: {
+  "mae": 0.417,
+  "exactAgreementRate": 0.583,
+  "withinOnePointRate": 1,
+  "pearsonCorrelation": 0.909,
+  "humanMean": 3.42,
+  "evaluatorMean": 3.33
+}
+threshold: {
+  "requiredRatingsMin": 30,
+  "requiredRatingsMax": 50,
+  "withinOnePointRateMin": 0.8
+} meetsThreshold=true
+RESULT: evaluator calibrated against 36 ratings (30-50 range), different model/prompt from generator, within±1 agreement above threshold.

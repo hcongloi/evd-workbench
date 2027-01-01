@@ -1,0 +1,19 @@
+{
+  "branch": "agent-m01-docs",
+  "session": "docs",
+  "baseBranch": "skill/prompt-improve-v2",
+  "parentCommit": null,
+  "createdAt": "2027-01-01T06:05:29.257Z",
+  "worktree": ".work/agent-m01/sessions/docs",
+  "files": [
+    {
+      "path": "docs/release-note.md",
+      "sha256": "bce8a6c7016dd53ca397e76c2a95dba473427a915405df1ac860a82d3a30618e",
+      "bytes": 62
+    }
+  ],
+  "status": "success",
+  "stopReason": "natural_finish",
+  "tokensUsed": 1065,
+  "stateFile": "agent/evidence/state/m01_docs.state.json"
+}

@@ -1,0 +1,56 @@
+== O03 — rubric evaluator + bounded revision loop + best-draft selection ==
+run 1 (pass after revision): generator=mock-generator-a/gen-prompt-v3 evaluator=mock-evaluator-b/eval-rubric-v2 differentModelOrPrompt=true
+  history: [
+  {
+    "version": 1,
+    "score": 2,
+    "passed": false,
+    "feedback": "Add missing required sections: Evidence:, [worker-. Name failed subtasks explicitly after \"Failed subtasks:\". Add worker evidence citation e.g. [worker-name] and \"Evidence:\".",
+    "draftChars": 93,
+    "generatorModel": "mock-generator-a",
+    "evaluatorModel": "mock-evaluator-b"
+  },
+  {
+    "version": 2,
+    "score": 5,
+    "passed": true,
+    "feedback": "All rubric items satisfied.",
+    "draftChars": 146,
+    "generatorModel": "mock-generator-a",
+    "evaluatorModel": "mock-evaluator-b"
+  }
+]
+  shippedVersion=2 shippedScore=5 stoppedReason=passed revisionsUsed=1 bounded=true
+  before(v1) score=2 -> after(v2) score=5 | shipped="Synthesis: [worker-docs] wrote docs; [worker-tests] drafted tests. Evidence: worker compact summaries only. Failed subtasks: worker-api (timeout)."
+run 2 (best draft not last, max revisions reached):
+  history: [
+  {
+    "version": 1,
+    "score": 3,
+    "passed": false,
+    "feedback": "Add missing required sections: [worker-. Name failed subtasks explicitly after \"Failed subtasks:\".",
+    "draftChars": 96,
+    "generatorModel": "mock-generator-a",
+    "evaluatorModel": "mock-evaluator-b"
+  },
+  {
+    "version": 2,
+    "score": 4,
+    "passed": false,
+    "feedback": "Keep the synthesis between 1 and 500 characters.",
+    "draftChars": 792,
+    "generatorModel": "mock-generator-a",
+    "evaluatorModel": "mock-evaluator-b"
+  },
+  {
+    "version": 3,
+    "score": 2,
+    "passed": false,
+    "feedback": "Add missing required sections: Evidence:, [worker-. Name failed subtasks explicitly after \"Failed subtasks:\". Add worker evidence citation e.g. [worker-name] and \"Evidence:\".",
+    "draftChars": 56,
+    "generatorModel": "mock-generator-a",
+    "evaluatorModel": "mock-evaluator-b"
+  }
+]
+  shippedVersion=2 shippedScore=4 lastVersion=3 shippedBestNotLast=true stoppedReason=max_revisions revisionsUsed=2 bounded=true
+RESULT: rubric evaluator uses different model/prompt from generator, feedback is specific, revision loop bounded, ships highest-scoring draft not last.

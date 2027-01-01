@@ -1,0 +1,118 @@
+{
+  "run1": {
+    "stopReason": "step_cap",
+    "status": "incomplete",
+    "steps": 2,
+    "checkpoints": [
+      {
+        "at": "2027-01-01T06:05:15.855Z",
+        "label": "tool_step_S1",
+        "stepCount": 1,
+        "tokensUsed": 515,
+        "currentStepIndex": 1,
+        "planRevision": 1,
+        "stopReason": null,
+        "status": "running"
+      },
+      {
+        "at": "2027-01-01T06:05:15.956Z",
+        "label": "tool_step_S2",
+        "stepCount": 2,
+        "tokensUsed": 1061,
+        "currentStepIndex": 2,
+        "planRevision": 1,
+        "stopReason": null,
+        "status": "running"
+      }
+    ]
+  },
+  "resumeEvent": {
+    "ts": "2027-01-01T06:05:16.282Z",
+    "traceId": "trace_a02_resume",
+    "runId": "run_a02_demo",
+    "taskId": "A02",
+    "type": "resume",
+    "freshModelInstance": true,
+    "fromCheckpoints": 2,
+    "currentStepIndex": 2,
+    "modelCursor": 2,
+    "stepCount": 2,
+    "tokensUsed": 1061,
+    "planRevision": 1,
+    "contextTokens": 546
+  },
+  "run2": {
+    "stopReason": "natural_finish",
+    "status": "success",
+    "steps": 4,
+    "plan": {
+      "goal": "Write 3 durable step outputs (multi-file refactor mock)",
+      "revision": 1,
+      "steps": [
+        {
+          "id": "S1",
+          "title": "Write step1.txt",
+          "done_when": {
+            "kind": "file_contains",
+            "path": "step1.txt",
+            "text": "step1=OK"
+          },
+          "status": "done",
+          "evidence": [
+            {
+              "at": "2027-01-01T06:05:15.846Z",
+              "detail": "file_contains step1.txt contains \"step1=OK\" -> true"
+            }
+          ],
+          "attempts": 0
+        },
+        {
+          "id": "S2",
+          "title": "Write step2.txt",
+          "done_when": {
+            "kind": "file_contains",
+            "path": "step2.txt",
+            "text": "step2=OK"
+          },
+          "status": "done",
+          "evidence": [
+            {
+              "at": "2027-01-01T06:05:15.937Z",
+              "detail": "file_contains step2.txt contains \"step2=OK\" -> true"
+            }
+          ],
+          "attempts": 0
+        },
+        {
+          "id": "S3",
+          "title": "Write step3.txt",
+          "done_when": {
+            "kind": "file_contains",
+            "path": "step3.txt",
+            "text": "step3=OK"
+          },
+          "status": "done",
+          "evidence": [
+            {
+              "at": "2027-01-01T06:05:16.302Z",
+              "detail": "file_contains step3.txt contains \"step3=OK\" -> true"
+            }
+          ],
+          "attempts": 0
+        }
+      ]
+    },
+    "sideEffects": {
+      "writeFileCount": 3,
+      "shellCount": 0,
+      "memoryWriteCount": 0,
+      "deleteCount": 0
+    }
+  },
+  "idempotencyReplay": {
+    "is_error": false,
+    "idempotentReplay": true,
+    "writeCountBefore": 3,
+    "writeCountAfter": 3
+  }
+}

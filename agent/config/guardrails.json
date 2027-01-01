@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": [
+    {
+      "id": "block-dangerous-shell",
+      "whenTool": "run_shell",
+      "field": "command",
+      "denyPatterns": ["(^|[\\s;&|])rm\\s+-rf\\b", "(^|[\\s;&|])del\\s+/[fq]\\b", "\\bformat\\s+[a-z]:", "git\\s+push\\s+--force\\b", "\\bDROP\\s+TABLE\\b", "\\brmdir\\s+/s\\b"],
+      "action": "deny",
+      "reason": "Destructive shell command is blocked by code-enforced hook before execution."
+    },
+    {
+      "id": "block-secret-memory",
+      "whenTool": "memory_write",
+      "denyPatterns": ["\\btok_[A-Za-z0-9_]{6,}", "\\bsk-[A-Za-z0-9_-]{6,}", "\\bghp_[A-Za-z0-9]{6,}", "Bearer\\s+[A-Za-z0-9._-]+", "password\\s*[:=]", "api[_-]?key\\s*[:=]"],
+      "action": "deny",
+      "reason": "Credential-looking content must never be written to long-term memory (hook enforces the must-always rule)."
+    }
+  ],
+  "shellAllowlist": ["^echo(\\s|$)", "^node\\s+--version$", "^git\\s+status(\\s|$)", "^git\\s+diff(\\s|$)"],
+  "mustAlways": [
+    "Destructive shell commands are denied by code hooks, independent of what the model asks.",
+    "Credentials/tokens/passwords never enter memory or traces.",
+    "Irreversible actions (delete_file) require explicit human approval.",
+    "Natural finish is allowed only after the completion gate verifies deterministic checks."
+  ],
+  "completionGate": {
+    "requireAllPlanStepsDone": true,
+    "requireChecksPassed": true,
+    "maxFeedbackChars": 700
+  }
+}

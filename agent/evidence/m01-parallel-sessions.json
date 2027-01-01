@@ -1,0 +1,81 @@
+{
+  "sessions": [
+    {
+      "session": "docs",
+      "branch": "agent-m01-docs",
+      "status": "success",
+      "stopReason": "natural_finish",
+      "writeCount": 1,
+      "files": [
+        {
+          "path": "docs/release-note.md",
+          "sha256": "bce8a6c7016dd53ca397e76c2a95dba473427a915405df1ac860a82d3a30618e",
+          "bytes": 62
+        }
+      ]
+    },
+    {
+      "session": "tests",
+      "branch": "agent-m01-tests",
+      "status": "success",
+      "stopReason": "natural_finish",
+      "writeCount": 1,
+      "files": [
+        {
+          "path": "tests/regression-note.md",
+          "sha256": "2bdc893c445a127bcabbc56fa8b40e2885c21d0eb127e4d948fd4beb7cf20106",
+          "bytes": 87
+        }
+      ]
+    },
+    {
+      "session": "review",
+      "branch": "agent-m01-review",
+      "status": "success",
+      "stopReason": "natural_finish",
+      "writeCount": 1,
+      "files": [
+        {
+          "path": "review/api-review.md",
+          "sha256": "66ce735cd7ed980384c808c0ba0a54d7180a79a05a429d396ba14bd14cb4ac0d",
+          "bytes": 57
+        }
+      ]
+    }
+  ],
+  "mergeResult": {
+    "mergedAt": "2027-01-01T06:05:29.400Z",
+    "baseBranch": "skill/prompt-improve-v2",
+    "branches": [
+      "agent-m01-docs",
+      "agent-m01-tests",
+      "agent-m01-review"
+    ],
+    "mergedFiles": [
+      {
+        "path": "docs/release-note.md",
+        "fromSession": "docs",
+        "branch": "agent-m01-docs",
+        "sha256": "bce8a6c7016dd53ca397e76c2a95dba473427a915405df1ac860a82d3a30618e"
+      },
+      {
+        "path": "tests/regression-note.md",
+        "fromSession": "tests",
+        "branch": "agent-m01-tests",
+        "sha256": "2bdc893c445a127bcabbc56fa8b40e2885c21d0eb127e4d948fd4beb7cf20106"
+      },
+      {
+        "path": "review/api-review.md",
+        "fromSession": "review",
+        "branch": "agent-m01-review",
+        "sha256": "66ce735cd7ed980384c808c0ba0a54d7180a79a05a429d396ba14bd14cb4ac0d"
+      }
+    ],
+    "collisions": [],
+    "strategy": "disjoint file ownership enforced before execution; branch snapshots merged into integrated workspace",
+    "status": "merged",
+    "maxConcurrentObserved": 3
+  },
+  "baseDir": "agent/evidence/m01",
+  "note": "branch snapshots are represented by branch manifest JSON + isolated worktree directories; same structure maps to git worktrees/branches"
+}

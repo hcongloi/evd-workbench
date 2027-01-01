@@ -1,0 +1,19 @@
+== G5 #4 — single-agent baseline vs supervisor/orchestrator-workers: quality and token cost ==
+chosenTopology: supervisor / orchestrator-workers for multi-component QA tasks; simple router/single worker for single-intent lookups
+summary: {
+  "tasks": 4,
+  "concurrencyCap": 3,
+  "avgSingleQuality": 66.7,
+  "avgMultiQuality": 100,
+  "qualityGainPoints": 33.3,
+  "avgSingleTokens": 1124,
+  "avgMultiTokens": 3199,
+  "observedTokenMultiple": 2.846,
+  "expectedTokenMultiple": 2.4
+}
+TOP-01: single quality=0.6666666666666666 tokens=1124 | multi quality=1 tokens=3201 (worker sum=3162 supervisorOverhead=39) maxConcurrent=3
+TOP-02: single quality=0.6666666666666666 tokens=1122 | multi quality=1 tokens=3198 (worker sum=3159 supervisorOverhead=39) maxConcurrent=3
+TOP-03: single quality=0.6666666666666666 tokens=1124 | multi quality=1 tokens=3198 (worker sum=3159 supervisorOverhead=39) maxConcurrent=3
+TOP-04: single quality=0.6666666666666666 tokens=1124 | multi quality=1 tokens=3197 (worker sum=3158 supervisorOverhead=39) maxConcurrent=3
+expected token multiple (written): 2.4x | observed: 2.846x
+RESULT: quality gain and extra token cost both measured and reported.

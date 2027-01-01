@@ -1,0 +1,351 @@
+{
+  "ratingsCount": 36,
+  "inRequiredRange": true,
+  "fixtureSource": "mock-project calibration fixture (36 ratings shaped from rubric; replace with real domain-expert ratings before production)",
+  "generatorModel": "mock-generator-a",
+  "generatorPromptVersion": "gen-prompt-v3",
+  "evaluatorModel": "mock-evaluator-b",
+  "evaluatorPromptVersion": "eval-rubric-v2",
+  "differentModelOrPrompt": true,
+  "metrics": {
+    "mae": 0.417,
+    "exactAgreementRate": 0.583,
+    "withinOnePointRate": 1,
+    "pearsonCorrelation": 0.909,
+    "humanMean": 3.42,
+    "evaluatorMean": 3.33
+  },
+  "threshold": {
+    "requiredRatingsMin": 30,
+    "requiredRatingsMax": 50,
+    "withinOnePointRateMin": 0.8
+  },
+  "meetsThreshold": true,
+  "calibrationDate": "2026-12-31",
+  "items": [
+    {
+      "id": "H-01",
+      "humanRating": 5,
+      "evaluatorScore": 5,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-02",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-03",
+      "humanRating": 4,
+      "evaluatorScore": 5,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-04",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-05",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-06",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-07",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-08",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-09",
+      "humanRating": 3,
+      "evaluatorScore": 2,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-10",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-11",
+      "humanRating": 3,
+      "evaluatorScore": 4,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-12",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-13",
+      "humanRating": 5,
+      "evaluatorScore": 5,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-14",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-15",
+      "humanRating": 4,
+      "evaluatorScore": 5,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-16",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-17",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-18",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-19",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-20",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-21",
+      "humanRating": 3,
+      "evaluatorScore": 2,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-22",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-23",
+      "humanRating": 3,
+      "evaluatorScore": 4,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-24",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-25",
+      "humanRating": 5,
+      "evaluatorScore": 5,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-26",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-27",
+      "humanRating": 4,
+      "evaluatorScore": 5,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-28",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-29",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-30",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-31",
+      "humanRating": 3,
+      "evaluatorScore": 3,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-32",
+      "humanRating": 4,
+      "evaluatorScore": 4,
+      "diff": 0,
+      "within1": true,
+      "exact": true,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-33",
+      "humanRating": 3,
+      "evaluatorScore": 2,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-34",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-35",
+      "humanRating": 3,
+      "evaluatorScore": 4,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-36",
+      "humanRating": 2,
+      "evaluatorScore": 1,
+      "diff": 1,
+      "within1": true,
+      "exact": false,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    }
+  ]
+}

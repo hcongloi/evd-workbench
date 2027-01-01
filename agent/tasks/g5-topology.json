@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Tasks requiring 3 independent artifacts (docs, tests, review). Used to compare single-agent baseline quality/tokens vs supervisor/multi-worker topology.",
+  "tasks": [
+    {
+      "id": "TOP-01",
+      "title": "Login search count mismatch release package",
+      "goal": "Produce docs, tests and review artifacts for Login search fix",
+      "artifacts": [
+        { "path": "docs.md", "content": "# Docs\nLogin search count fix documented\n", "mustContain": "Login search count fix documented" },
+        { "path": "tests.md", "content": "# Tests\nSearch count regression test added\n", "mustContain": "Search count regression test added" },
+        { "path": "review.md", "content": "# Review\nAPI contract unchanged after fix\n", "mustContain": "API contract unchanged after fix" }
+      ]
+    },
+    {
+      "id": "TOP-02",
+      "title": "Export duplication release package",
+      "goal": "Produce docs, tests and review artifacts for export duplication fix",
+      "artifacts": [
+        { "path": "docs.md", "content": "# Docs\nSingle export file documented\n", "mustContain": "Single export file documented" },
+        { "path": "tests.md", "content": "# Tests\nDouble-click export test added\n", "mustContain": "Double-click export test added" },
+        { "path": "review.md", "content": "# Review\nNo API change for export fix\n", "mustContain": "No API change for export fix" }
+      ]
+    },
+    {
+      "id": "TOP-03",
+      "title": "Shift-JIS CSV release package",
+      "goal": "Produce docs, tests and review artifacts for Shift-JIS import",
+      "artifacts": [
+        { "path": "docs.md", "content": "# Docs\nShift-JIS auto detection documented\n", "mustContain": "Shift-JIS auto detection documented" },
+        { "path": "tests.md", "content": "# Tests\nMojibake regression test added\n", "mustContain": "Mojibake regression test added" },
+        { "path": "review.md", "content": "# Review\nEncoding contract reviewed\n", "mustContain": "Encoding contract reviewed" }
+      ]
+    },
+    {
+      "id": "TOP-04",
+      "title": "Glossary consistency release package",
+      "goal": "Produce docs, tests and review artifacts for glossary consistency",
+      "artifacts": [
+        { "path": "docs.md", "content": "# Docs\nGlossary lifecycle documented\n", "mustContain": "Glossary lifecycle documented" },
+        { "path": "tests.md", "content": "# Tests\nGlossary term regression test added\n", "mustContain": "Glossary term regression test added" },
+        { "path": "review.md", "content": "# Review\nGlossary API reviewed\n", "mustContain": "Glossary API reviewed" }
+      ]
+    }
+  ]
+}

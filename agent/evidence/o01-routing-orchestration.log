@@ -1,0 +1,45 @@
+== O01 — routing-first vs orchestrator-workers ==
+simple task routing: {
+  "routingEvaluatedFirst": true,
+  "components": [
+    "issue-status"
+  ],
+  "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+  "chosenTopology": "router-single-worker",
+  "chosenBecause": "Only one component/intent; routing to one worker avoids orchestration overhead.",
+  "expectedTokenMultiple": 1.1
+}
+simple task result: status=success workers=1 synthesis="Synthesis for Lookup single bug status: [worker-issue] BUG-001 is Open, assignee Nguyễn Minh | Evidence: worker compact summaries only; no statements beyond wor…"
+multi task routing: {
+  "routingEvaluatedFirst": true,
+  "components": [
+    "login",
+    "search",
+    "export"
+  ],
+  "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+  "chosenTopology": "orchestrator-workers",
+  "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+  "expectedTokenMultiple": 2.4
+}
+multi task: status=success workers=3 maxConcurrentObserved=3/3
+worker compact summaries: [
+  {
+    "worker": "worker-login",
+    "summary": "Login subsystem: 1 failing login testcase TC_IT_001",
+    "compactSummaryOnly": true
+  },
+  {
+    "worker": "worker-search",
+    "summary": "Search subsystem: result count mismatch TC_UT_004",
+    "compactSummaryOnly": true
+  },
+  {
+    "worker": "worker-export",
+    "summary": "Export subsystem: single-file check passes TC_UT_006",
+    "compactSummaryOnly": true
+  }
+]
+synthesis: Synthesis for Classify incident across Login / Search / Export: [worker-login] Login subsystem: 1 failing login testcase TC_IT_001 | [worker-search] Search subsystem: result count mismatch TC_UT_004 | [worker-export] Export subsystem: single-file check passes TC_UT_006 | Evidence: worker compact summaries only; no statements beyond worker outputs.
+provenanceOk=true usedWorkerOutputsOnly=true
+RESULT: routing tried first; multi-component task fanned out to 3 bounded workers and synthesized from worker compacts only.

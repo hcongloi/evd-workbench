@@ -1,0 +1,134 @@
+== A04 — runtime choice + least-privilege tool belt + plan vs execute modes ==
+runtimeChoice: {
+  "choice": "custom lightweight loop (agent/lib/loop.mjs) reusing tool-mcp validation strategy; prepared to swap to an existing harness via adapter",
+  "reason": "The mock project needs deterministic, auditable exits (step/token/cost/time/no-progress/approval), persisted checkpoints and per-step idempotency keys; a small explicit loop makes every exit and guardrail visible in code and testable offline with zero dependencies.",
+  "tradeoff": "Production would use a mature harness/runtime (retries, tracing, provider clients); this loop keeps the same interfaces (model adapter, tools, hooks, trace) so it can be embedded."
+}
+limits: {
+  "maxTurns": 10,
+  "maxSteps": 8,
+  "maxTokens": 4000,
+  "maxCostUnits": 1000,
+  "wallClockMs": 60000,
+  "maxToolRetries": 2,
+  "noProgressRepeatLimit": 3,
+  "maxReflectionRounds": 3,
+  "contextWindowTokens": 12000,
+  "compactionThreshold": 0.75,
+  "keepRecentToolResults": 2,
+  "concurrencyCap": 3,
+  "workerTimeoutMs": 3000,
+  "workerStepCap": 5,
+  "maxFanout": 4
+}
+toolPolicy: {
+  "defaultMode": "plan",
+  "modes": {
+    "plan": {
+      "description": "Read-only planning mode: inspect files/checks/memory; cannot write files, run shell, or delete anything.",
+      "allowedTools": [
+        "read_file",
+        "list_files",
+        "run_checks",
+        "memory_read",
+        "update_plan"
+      ]
+    },
+    "execute": {
+      "description": "Execute mode: adds workspace writes, allowlisted shell, memory write and plan updates; delete_file is irreversible and requires explicit human approval.",
+      "allowedTools": [
+        "read_file",
+        "list_files",
+        "run_checks",
+        "memory_read",
+        "update_plan",
+        "write_file",
+        "run_shell",
+        "memory_write",
+        "delete_file"
+      ]
+    }
+  },
+  "approvalRequired": [
+    "delete_file"
+  ],
+  "readOnlyDefault": [
+    "read_file",
+    "list_files",
+    "run_checks",
+    "memory_read"
+  ]
+}
+tool belt: [
+  {
+    "name": "read_file",
+    "readOnly": true,
+    "sideEffect": false,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "list_files",
+    "readOnly": true,
+    "sideEffect": false,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "run_checks",
+    "readOnly": true,
+    "sideEffect": false,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "update_plan",
+    "readOnly": false,
+    "sideEffect": true,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "write_file",
+    "readOnly": false,
+    "sideEffect": true,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "run_shell",
+    "readOnly": false,
+    "sideEffect": true,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "memory_write",
+    "readOnly": false,
+    "sideEffect": true,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "memory_read",
+    "readOnly": true,
+    "sideEffect": false,
+    "irreversible": false,
+    "schemaStrict": true
+  },
+  {
+    "name": "delete_file",
+    "readOnly": false,
+    "sideEffect": true,
+    "irreversible": true,
+    "schemaStrict": true
+  }
+]
+
+OK mode=plan tool=read_file code=- {"path":"note.txt","chars":19,"returnedChars":19,"truncated":false,"content":"runtime check file\n"}
+BLOCKED/ERR mode=plan tool=write_file code=TOOL_NOT_ALLOWED TOOL_NOT_ALLOWED: Tool "write_file" is not allowed in plan mode. Allowed tools: read_file, list_files, run_checks, memory_read, update_plan. Switch to execute mode only when the ta
+BLOCKED/ERR mode=plan tool=run_shell code=TOOL_NOT_ALLOWED TOOL_NOT_ALLOWED: Tool "run_shell" is not allowed in plan mode. Allowed tools: read_file, list_files, run_checks, memory_read, update_plan. Switch to execute mode only when the tas
+OK mode=execute tool=write_file code=- {"written":true,"path":"x.txt","chars":23,"sha256":"b6f9f8ad22ea2d405f22b6e51c2ec6f4667559a71a21485f8385458d2129f09a"}
+BLOCKED/ERR mode=execute tool=delete_file code=APPROVAL_REQUIRED APPROVAL_REQUIRED: Tool "delete_file" is irreversible and requires explicit human approval before execution. Ask the user to approve token "run_a04_runtime:S1:delete_file" before r
+
+RESULT: read-only plan mode, execute-only writes, irreversible delete asks approval.

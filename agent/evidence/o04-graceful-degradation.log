@@ -1,0 +1,5 @@
+== O04 — graceful degradation when a worker fails ==
+status=partial_success failedSubtasks=[{"worker":"worker-tests","reason":"permanent_403"}]
+synthesis: Synthesis for Graceful degradation with one failed worker: [worker-docs] Docs artifact complete for release | [worker-api] API contract unchanged and reviewed | Failed subtasks: worker-tests (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.
+provenanceOk=true usedWorkerOutputsOnly=true
+RESULT: orchestrator returned partial_success, kept successful outputs and named the failed subtask in synthesis; no crash.

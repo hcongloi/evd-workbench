@@ -1,0 +1,185 @@
+{
+  "simpleTask": {
+    "runId": "run_o01_simple",
+    "taskId": "O01-simple",
+    "title": "Lookup single bug status",
+    "routing": {
+      "routingEvaluatedFirst": true,
+      "components": [
+        "issue-status"
+      ],
+      "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+      "chosenTopology": "router-single-worker",
+      "chosenBecause": "Only one component/intent; routing to one worker avoids orchestration overhead.",
+      "expectedTokenMultiple": 1.1
+    },
+    "concurrencyCap": 3,
+    "maxConcurrentObserved": 1,
+    "budgets": {
+      "wallClockMs": 30000,
+      "maxTokensTotal": 5000,
+      "maxCostUnits": 100,
+      "maxStepsTotal": 20,
+      "used": {
+        "tokensUsed": 40,
+        "stepsUsed": 1,
+        "costUnits": 0.04,
+        "elapsedMs": 10
+      },
+      "exhausted": false
+    },
+    "workerResults": [
+      {
+        "worker": "worker-issue",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 40,
+        "stepsUsed": 1,
+        "summary": "BUG-001 is Open, assignee Nguyễn Minh",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      }
+    ],
+    "failedSubtasks": [],
+    "synthesis": {
+      "text": "Synthesis for Lookup single bug status: [worker-issue] BUG-001 is Open, assignee Nguyễn Minh | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "statements": [
+        {
+          "source": "worker-issue",
+          "component": "issue-status",
+          "statement": "BUG-001 is Open, assignee Nguyễn Minh"
+        }
+      ],
+      "failedSubtasks": [],
+      "provenanceOk": true,
+      "status": "success",
+      "usedWorkerOutputsOnly": true
+    },
+    "status": "success",
+    "bestDraft": {
+      "text": "Synthesis for Lookup single bug status: [worker-issue] BUG-001 is Open, assignee Nguyễn Minh | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "status": "success"
+    },
+    "sideEffects": {
+      "applications": 0,
+      "idempotencyKeys": []
+    },
+    "traceId": "trace_orch_run_o01_simple",
+    "finishedAt": "2027-01-01T06:05:32.340Z"
+  },
+  "multiTask": {
+    "runId": "run_o01_multi",
+    "taskId": "O01-multi",
+    "title": "Classify incident across Login / Search / Export",
+    "routing": {
+      "routingEvaluatedFirst": true,
+      "components": [
+        "login",
+        "search",
+        "export"
+      ],
+      "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+      "chosenTopology": "orchestrator-workers",
+      "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+      "expectedTokenMultiple": 2.4
+    },
+    "concurrencyCap": 3,
+    "maxConcurrentObserved": 3,
+    "budgets": {
+      "wallClockMs": 30000,
+      "maxTokensTotal": 5000,
+      "maxCostUnits": 100,
+      "maxStepsTotal": 20,
+      "used": {
+        "tokensUsed": 150,
+        "stepsUsed": 3,
+        "costUnits": 0.15,
+        "elapsedMs": 18
+      },
+      "exhausted": false
+    },
+    "workerResults": [
+      {
+        "worker": "worker-login",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 50,
+        "stepsUsed": 1,
+        "summary": "Login subsystem: 1 failing login testcase TC_IT_001",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      },
+      {
+        "worker": "worker-search",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 50,
+        "stepsUsed": 1,
+        "summary": "Search subsystem: result count mismatch TC_UT_004",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      },
+      {
+        "worker": "worker-export",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 50,
+        "stepsUsed": 1,
+        "summary": "Export subsystem: single-file check passes TC_UT_006",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      }
+    ],
+    "failedSubtasks": [],
+    "synthesis": {
+      "text": "Synthesis for Classify incident across Login / Search / Export: [worker-login] Login subsystem: 1 failing login testcase TC_IT_001 | [worker-search] Search subsystem: result count mismatch TC_UT_004 | [worker-export] Export subsystem: single-file check passes TC_UT_006 | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "statements": [
+        {
+          "source": "worker-login",
+          "component": "login",
+          "statement": "Login subsystem: 1 failing login testcase TC_IT_001"
+        },
+        {
+          "source": "worker-search",
+          "component": "search",
+          "statement": "Search subsystem: result count mismatch TC_UT_004"
+        },
+        {
+          "source": "worker-export",
+          "component": "export",
+          "statement": "Export subsystem: single-file check passes TC_UT_006"
+        }
+      ],
+      "failedSubtasks": [],
+      "provenanceOk": true,
+      "status": "success",
+      "usedWorkerOutputsOnly": true
+    },
+    "status": "success",
+    "bestDraft": {
+      "text": "Synthesis for Classify incident across Login / Search / Export: [worker-login] Login subsystem: 1 failing login testcase TC_IT_001 | [worker-search] Search subsystem: result count mismatch TC_UT_004 | [worker-export] Export subsystem: single-file check passes TC_UT_006 | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "status": "success"
+    },
+    "sideEffects": {
+      "applications": 0,
+      "idempotencyKeys": []
+    },
+    "traceId": "trace_orch_run_o01_multi",
+    "finishedAt": "2027-01-01T06:05:32.367Z"
+  },
+  "routingJustification": {
+    "answer": "Single-intent bug lookup uses router + one worker (1.1x tokens); multi-system incident triage with independent subsystems uses orchestrator-workers (expected 2.4x tokens) because separate contexts improve coverage and a synthesis/evaluator can name failed subtasks."
+  }
+}

@@ -1,0 +1,18 @@
+== Memory tools demo (G4 #13 / AG08) ==
+scope tenant-a/tester-1 file: agent/evidence/memory-demo/tenant-a/tester-1.json
+write1: is_error=false operation=insert version=1
+write2 (same key update): is_error=false operation=update version=2 entries=1
+read: entry={
+  "key": "login_fix_decision",
+  "value": "Search count fix verified and regression passed; keep glossary term 受入テスト keep_as_is",
+  "source": "agent/evidence/a03-agent-eval.md#EVAL-01",
+  "date": "2026-12-31",
+  "createdAt": "2027-01-01T06:05:33.581Z",
+  "updatedAt": "2027-01-01T06:05:33.600Z",
+  "version": 2
+}
+secret write attempt: is_error=true code=HOOK_BLOCKED message=HOOK_BLOCKED: Blocked by code hook "block-secret-memory": Credential-looking content must never be written to long-term memory (hook enforces the must-always rule). Command/action 
+entries after secret attempt: 1
+tenant-b entries: 1 (tenant-a sees tenant-b? false)
+file contents present: true
+RESULT: memory scoped per tenant/user; update in place with source+date; credentials blocked; no tenant leakage.

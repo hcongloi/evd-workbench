@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "autonomy": {
+    "level": "L2",
+    "label": "bounded autonomous agent with human approval for irreversible actions",
+    "taskType": "CI failure triage and QA artifact repair in the mock project",
+    "whyAgentBeatsWorkflow": "The path depends on runtime observations (log lines, failing checks, file contents, tool errors); a fixed workflow cannot branch on those observations or replan after failed steps. The loop is capped by steps/tokens/cost/time/no-progress and escalates to a human for irreversible actions.",
+    "whyNotHigher": "L3/L4 background autonomy would require broader write permissions and production access that this mock project must not have."
+  },
+  "limits": {
+    "maxTurns": 10,
+    "maxSteps": 8,
+    "maxTokens": 4000,
+    "maxCostUnits": 1000,
+    "wallClockMs": 60000,
+    "maxToolRetries": 2,
+    "noProgressRepeatLimit": 3,
+    "maxReflectionRounds": 3,
+    "contextWindowTokens": 12000,
+    "compactionThreshold": 0.75,
+    "keepRecentToolResults": 2,
+    "concurrencyCap": 3,
+    "workerTimeoutMs": 3000,
+    "workerStepCap": 5,
+    "maxFanout": 4
+  },
+  "costModel": {
+    "costUnitsPer1kTokens": 1
+  },
+  "toolPolicy": {
+    "defaultMode": "plan",
+    "modes": {
+      "plan": {
+        "description": "Read-only planning mode: inspect files/checks/memory; cannot write files, run shell, or delete anything.",
+        "allowedTools": ["read_file", "list_files", "run_checks", "memory_read", "update_plan"]
+      },
+      "execute": {
+        "description": "Execute mode: adds workspace writes, allowlisted shell, memory write and plan updates; delete_file is irreversible and requires explicit human approval.",
+        "allowedTools": ["read_file", "list_files", "run_checks", "memory_read", "update_plan", "write_file", "run_shell", "memory_write", "delete_file"]
+      }
+    },
+    "approvalRequired": ["delete_file"],
+    "readOnlyDefault": ["read_file", "list_files", "run_checks", "memory_read"]
+  },
+  "memory": {
+    "root": "agent/evidence/memory",
+    "requireTenantAndUser": true,
+    "maxEntryChars": 600,
+    "maxEntriesPerScope": 20
+  },
+  "runtimeChoice": {
+    "choice": "custom lightweight loop (agent/lib/loop.mjs) reusing tool-mcp validation strategy; prepared to swap to an existing harness via adapter",
+    "reason": "The mock project needs deterministic, auditable exits (step/token/cost/time/no-progress/approval), persisted checkpoints and per-step idempotency keys; a small explicit loop makes every exit and guardrail visible in code and testable offline with zero dependencies.",
+    "tradeoff": "Production would use a mature harness/runtime (retries, tracing, provider clients); this loop keeps the same interfaces (model adapter, tools, hooks, trace) so it can be embedded."
+  }
+}

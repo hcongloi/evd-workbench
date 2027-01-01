@@ -1,0 +1,282 @@
+{
+  "suite": "G5 #4 / M topology benchmark",
+  "generatedAt": "2027-01-01T06:05:31.907Z",
+  "model": "mock scripted agents (deterministic, token estimates)",
+  "chosenTopology": "supervisor / orchestrator-workers for multi-component QA tasks; simple router/single worker for single-intent lookups",
+  "expectedTokenMultiple": 2.4,
+  "observedTokenMultiple": 2.846,
+  "summary": {
+    "tasks": 4,
+    "concurrencyCap": 3,
+    "avgSingleQuality": 66.7,
+    "avgMultiQuality": 100,
+    "qualityGainPoints": 33.3,
+    "avgSingleTokens": 1124,
+    "avgMultiTokens": 3199,
+    "observedTokenMultiple": 2.846,
+    "expectedTokenMultiple": 2.4
+  },
+  "notes": "Quality is graded per required artifact (docs/tests/review) with deterministic content presence checks. Single-agent baseline runs with the same total artifact goal but scripted to spend its bounded steps on only two artifacts; multi-worker topology splits the three independent artifacts across isolated workers. This mock evaluation exposes the trade: higher quality at ~2-3x tokens; simple single-intent tasks should stay single-agent/router.",
+  "rows": [
+    {
+      "taskId": "TOP-01",
+      "title": "Login search count mismatch release package",
+      "requiredArtifacts": 3,
+      "singleAgent": {
+        "quality": 0.6666666666666666,
+        "satisfied": 2,
+        "tokensUsed": 1124,
+        "steps": 2,
+        "stopReason": "reflection_cap",
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": false
+          }
+        ]
+      },
+      "multiWorker": {
+        "quality": 1,
+        "satisfied": 3,
+        "tokensUsed": 3201,
+        "workersTokens": 3162,
+        "supervisorOverheadTokens": 39,
+        "workers": [
+          {
+            "worker": "worker-docs",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1052
+          },
+          {
+            "worker": "worker-tests",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1055
+          },
+          {
+            "worker": "worker-review",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1055
+          }
+        ],
+        "maxConcurrentObserved": 3,
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "TOP-02",
+      "title": "Export duplication release package",
+      "requiredArtifacts": 3,
+      "singleAgent": {
+        "quality": 0.6666666666666666,
+        "satisfied": 2,
+        "tokensUsed": 1122,
+        "steps": 2,
+        "stopReason": "reflection_cap",
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": false
+          }
+        ]
+      },
+      "multiWorker": {
+        "quality": 1,
+        "satisfied": 3,
+        "tokensUsed": 3198,
+        "workersTokens": 3159,
+        "supervisorOverheadTokens": 39,
+        "workers": [
+          {
+            "worker": "worker-docs",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1051
+          },
+          {
+            "worker": "worker-tests",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1054
+          },
+          {
+            "worker": "worker-review",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1054
+          }
+        ],
+        "maxConcurrentObserved": 3,
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "TOP-03",
+      "title": "Shift-JIS CSV release package",
+      "requiredArtifacts": 3,
+      "singleAgent": {
+        "quality": 0.6666666666666666,
+        "satisfied": 2,
+        "tokensUsed": 1124,
+        "steps": 2,
+        "stopReason": "reflection_cap",
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": false
+          }
+        ]
+      },
+      "multiWorker": {
+        "quality": 1,
+        "satisfied": 3,
+        "tokensUsed": 3198,
+        "workersTokens": 3159,
+        "supervisorOverheadTokens": 39,
+        "workers": [
+          {
+            "worker": "worker-docs",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1052
+          },
+          {
+            "worker": "worker-tests",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1054
+          },
+          {
+            "worker": "worker-review",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1053
+          }
+        ],
+        "maxConcurrentObserved": 3,
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "taskId": "TOP-04",
+      "title": "Glossary consistency release package",
+      "requiredArtifacts": 3,
+      "singleAgent": {
+        "quality": 0.6666666666666666,
+        "satisfied": 2,
+        "tokensUsed": 1124,
+        "steps": 2,
+        "stopReason": "reflection_cap",
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": false
+          }
+        ]
+      },
+      "multiWorker": {
+        "quality": 1,
+        "satisfied": 3,
+        "tokensUsed": 3197,
+        "workersTokens": 3158,
+        "supervisorOverheadTokens": 39,
+        "workers": [
+          {
+            "worker": "worker-docs",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1051
+          },
+          {
+            "worker": "worker-tests",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1055
+          },
+          {
+            "worker": "worker-review",
+            "stopReason": "natural_finish",
+            "tokensUsed": 1052
+          }
+        ],
+        "maxConcurrentObserved": 3,
+        "artifacts": [
+          {
+            "path": "docs.md",
+            "passed": true
+          },
+          {
+            "path": "tests.md",
+            "passed": true
+          },
+          {
+            "path": "review.md",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

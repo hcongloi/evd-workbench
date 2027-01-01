@@ -1,0 +1,78 @@
+== A07 — subagent isolates context-heavy subtask and verifies output ==
+subagent spec: {
+  "name": "log-summarizer",
+  "description": "Narrow read-only subagent: read one CI log excerpt and return a structured root-cause summary with a verbatim evidence line.",
+  "tools": [
+    "read_file",
+    "list_files"
+  ],
+  "maxSteps": 3,
+  "outputContract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rootCause",
+      "evidenceLine",
+      "confidence"
+    ],
+    "properties": {
+      "rootCause": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 300
+      },
+      "evidenceLine": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 300
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    }
+  }
+}
+delegation: task="Summarize root cause of ci-debug.log" input=ci-debug.log
+result: {
+  "status": "success",
+  "stopReason": "natural_finish",
+  "isolatedContext": true,
+  "tools": [
+    "read_file",
+    "list_files"
+  ],
+  "parsedOutput": {
+    "rootCause": "Flyway migration V12 checksum mismatch fails validation before tests",
+    "evidenceLine": "[0071] ERROR: Migration V12 checksum mismatch for db/migrations/V12__add_audit.sql (expected 9f3a, got 0b1c)",
+    "confidence": "high"
+  },
+  "compactSummary": "Flyway migration V12 checksum mismatch fails validation before tests (evidence: \"[0071] ERROR: Migration V12 checksum mismatch for db/migrations/V12__add_audit.sql (expected 9f3a, got 0b1c)\", confidence=high)",
+  "checks": [
+    {
+      "name": "output:json_only",
+      "passed": true,
+      "detail": "final message is JSON"
+    },
+    {
+      "name": "output:schema_contract",
+      "passed": true,
+      "detail": "matches outputContract"
+    },
+    {
+      "name": "evidence:verbatim_in_source",
+      "passed": true,
+      "detail": "evidenceLine found verbatim in source log"
+    }
+  ],
+  "rawInputTokens": 2470,
+  "parentReceivedTokens": 52,
+  "tokenSavings": 0.979,
+  "tokensUsed": 3597
+}
+
+RESULT: subagent ran in isolated context with narrow read-only tools, output contract + verbatim evidence verified, compact summary returned to parent.

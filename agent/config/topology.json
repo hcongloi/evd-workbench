@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "chosenTopology": "supervisor / orchestrator-workers for multi-component QA tasks; simple router/single worker for single-intent lookups",
+  "candidates": [
+    {
+      "topology": "single agent",
+      "expectedTokenMultiple": 1.0,
+      "whenToUse": "single intent, short path, low branching",
+      "risks": "context pollution and step budget on multi-component tasks"
+    },
+    {
+      "topology": "router + single worker",
+      "expectedTokenMultiple": 1.1,
+      "whenToUse": "classification/routing to one specialist; no parallel subtasks"
+    },
+    {
+      "topology": "supervisor / orchestrator-workers",
+      "expectedTokenMultiple": 2.4,
+      "whenToUse": "independent subtasks that benefit from isolated contexts, bounded fan-out and a final synthesis/evaluator",
+      "chosen": true,
+      "why": "QA tasks combine independent evidence gathering, test drafting and review; isolated workers keep contexts compact and failed subtasks can be named explicitly."
+    },
+    {
+      "topology": "hierarchical",
+      "expectedTokenMultiple": 4.0,
+      "whenToUse": "large programs of work where supervisors need their own supervisors; overhead justified only at scale"
+    },
+    {
+      "topology": "handoffs",
+      "expectedTokenMultiple": 1.6,
+      "whenToUse": "sequential specialist handoffs; state passed serially, no parallel fan-out"
+    }
+  ],
+  "orchestrator": {
+    "maxWorkers": 4,
+    "concurrencyCap": 3,
+    "workerTimeoutMs": 2000,
+    "workerStepCap": 4,
+    "maxWorkerTokens": 800,
+    "transientRetryMax": 3,
+    "transientBackoffMs": 15,
+    "permanentErrorRetryMax": 0,
+    "evaluatorMaxRevisions": 2,
+    "evaluatorModel": "mock-evaluator-b",
+    "generatorModel": "mock-generator-a",
+    "bestDraftSelection": "keep highest rubric score; ties keep earliest valid draft"
+  },
+  "a2a": {
+    "messageSources": ["worker"],
+    "untrustedPolicy": "Every inter-agent message is validated against a strict schema; free text is treated as data, never as instructions. Fields attempting tool execution or path escapes are rejected."
+  }
+}

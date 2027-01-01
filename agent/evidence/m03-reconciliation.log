@@ -1,0 +1,9 @@
+== M03 — reconcile two conflicting API proposals with deterministic tests ==
+proposals: API-A/worker-api-senior: PATCH /api/v1/testcases/{tcId}/status header=Idempotency-Key errorShape={"code":"string","message":"string"} || API-B/worker-api-junior: POST /testcases/{id}/status header=none errorShape="string"
+evaluated API-A: score=1 failedTests=[]
+evaluated API-B: score=0.2 failedTests=["versioned basePath /api/v1","update endpoint is PATCH/PUT or carries idempotency header","every write endpoint requires Idempotency-Key header","error shape is structured {code,message}"]
+integrationOwner: lead-integrator (KenshoBento QA lead)
+finalDecision: API-A -> {"contractVersion":"v1","basePath":"/api/v1","endpoints":[{"method":"PATCH","path":"/api/v1/testcases/{tcId}/status","idempotencyHeader":"Idempotency-Key"}],"errorShape":{"code":"string","message":"string"}}
+rationale: Chosen API-A (worker-api-senior) because deterministic contract tests passed 5/5 vs API-B: 1/5. Integration owner lead-integrator (KenshoBento QA lead) owns the merged result; conflicts resolved by tests, not by majority.
+evidence entries: 10
+RESULT: conflict resolved by deterministic contract tests with evidence; accountable integrator and decisions log recorded.

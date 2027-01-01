@@ -1,0 +1,31 @@
+== M01 — 3 isolated parallel sessions, separate branch snapshots, no file collision ==
+branch snapshots: docs:agent-m01-docs, tests:agent-m01-tests, review:agent-m01-review
+session statuses: docs:success(natural_finish) writes=1, tests:success(natural_finish) writes=1, review:success(natural_finish) writes=1
+maxConcurrentObserved=3 collisions=[]
+merged files: [
+  {
+    "path": "docs/release-note.md",
+    "fromSession": "docs",
+    "branch": "agent-m01-docs",
+    "sha256": "bce8a6c7016dd53ca397e76c2a95dba473427a915405df1ac860a82d3a30618e"
+  },
+  {
+    "path": "tests/regression-note.md",
+    "fromSession": "tests",
+    "branch": "agent-m01-tests",
+    "sha256": "2bdc893c445a127bcabbc56fa8b40e2885c21d0eb127e4d948fd4beb7cf20106"
+  },
+  {
+    "path": "review/api-review.md",
+    "fromSession": "review",
+    "branch": "agent-m01-review",
+    "sha256": "66ce735cd7ed980384c808c0ba0a54d7180a79a05a429d396ba14bd14cb4ac0d"
+  }
+]
+integrated workspace files exist:
+  docs/release-note.md exists=true from=docs branch=agent-m01-docs
+  tests/regression-note.md exists=true from=tests branch=agent-m01-tests
+  review/api-review.md exists=true from=review branch=agent-m01-review
+branch manifest files: agent/evidence/m01/branches/*.json
+worktree/session dirs: agent/evidence/m01/sessions/{docs,tests,review}
+RESULT: 3 sessions ran in parallel in isolated workspaces/branch snapshots, file ownership disjoint, merged cleanly.

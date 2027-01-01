@@ -1,0 +1,18 @@
+{
+  "name": "log-summarizer",
+  "description": "Narrow read-only subagent: read one CI log excerpt and return a structured root-cause summary with a verbatim evidence line.",
+  "objective": "Find the first root-cause error line in a CI log and cite it verbatim; do not write files or run shell commands.",
+  "tools": ["read_file", "list_files"],
+  "maxSteps": 3,
+  "maxContextTokens": 12000,
+  "outputContract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["rootCause", "evidenceLine", "confidence"],
+    "properties": {
+      "rootCause": { "type": "string", "minLength": 10, "maxLength": 300 },
+      "evidenceLine": { "type": "string", "minLength": 10, "maxLength": 300 },
+      "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+    }
+  }
+}

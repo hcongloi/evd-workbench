@@ -1,0 +1,224 @@
+{
+  "source": "mock-project calibration fixture (36 ratings shaped from rubric; replace with real domain-expert ratings before production)",
+  "calibrationDate": "2026-12-31",
+  "generatorPromptVersion": "gen-prompt-v3",
+  "evaluatorPromptVersion": "eval-rubric-v2",
+  "items": [
+    {
+      "id": "H-01",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 5,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-02",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-03",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-04",
+      "draft": "Summary: worker results reconciled for QA task. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-05",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-06",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-07",
+      "draft": "Summary: worker results reconciled for QA task. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-08",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-09",
+      "draft": "Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-10",
+      "draft": "Summary: worker results reconciled for QA task. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-11",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-12",
+      "draft": "Source: [worker-review] verified. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-13",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 5,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-14",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-15",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-16",
+      "draft": "Summary: worker results reconciled for QA task. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-17",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-18",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-19",
+      "draft": "Summary: worker results reconciled for QA task. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-20",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-21",
+      "draft": "Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-22",
+      "draft": "Summary: worker results reconciled for QA task. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-23",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-24",
+      "draft": "Source: [worker-review] verified. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-25",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 5,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-26",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-27",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-28",
+      "draft": "Summary: worker results reconciled for QA task. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-29",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-30",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-31",
+      "draft": "Summary: worker results reconciled for QA task. Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-32",
+      "draft": "Summary: worker results reconciled for QA task. Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding Extra verbose padding ",
+      "humanRating": 4,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-33",
+      "draft": "Failed subtasks: worker-docs (timeout). Source: [worker-review] verified. Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-34",
+      "draft": "Summary: worker results reconciled for QA task. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-35",
+      "draft": "Evidence: [worker-tests] compact summary only. Failed subtasks: worker-docs (timeout). Short verification note.",
+      "humanRating": 3,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    },
+    {
+      "id": "H-36",
+      "draft": "Source: [worker-review] verified. Short verification note.",
+      "humanRating": 2,
+      "note": "mock calibration fixture rating (replace with real human ratings before production)"
+    }
+  ]
+}

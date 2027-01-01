@@ -1,0 +1,216 @@
+{
+  "retryScenario": {
+    "runId": "run_o02_retries",
+    "taskId": "O02-retries",
+    "title": "Retry and degradation scenario",
+    "routing": {
+      "routingEvaluatedFirst": true,
+      "components": [
+        "transient",
+        "permanent",
+        "ok-part"
+      ],
+      "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+      "chosenTopology": "orchestrator-workers",
+      "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+      "expectedTokenMultiple": 2.4
+    },
+    "concurrencyCap": 3,
+    "maxConcurrentObserved": 3,
+    "budgets": {
+      "wallClockMs": 30000,
+      "maxTokensTotal": 5000,
+      "maxCostUnits": 100,
+      "maxStepsTotal": 20,
+      "used": {
+        "tokensUsed": 110,
+        "stepsUsed": 2,
+        "costUnits": 0.11,
+        "elapsedMs": 233
+      },
+      "exhausted": false
+    },
+    "workerResults": [
+      {
+        "worker": "worker-transient",
+        "status": "success",
+        "attempts": 3,
+        "backoffDelaysMs": [
+          12,
+          14
+        ],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 60,
+        "stepsUsed": 1,
+        "summary": "recovered after 429/503 retries",
+        "compactSummaryOnly": true,
+        "effectApplications": 1
+      },
+      {
+        "worker": "worker-permanent",
+        "status": "failed",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": "permanent",
+        "errorReason": "permanent_403",
+        "tokensUsed": 0,
+        "stepsUsed": 1,
+        "summary": null,
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      },
+      {
+        "worker": "worker-ok",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 50,
+        "stepsUsed": 1,
+        "summary": "main work succeeded independently",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      }
+    ],
+    "failedSubtasks": [
+      {
+        "worker": "worker-permanent",
+        "reason": "permanent_403"
+      }
+    ],
+    "synthesis": {
+      "text": "Synthesis for Retry and degradation scenario: [worker-transient] recovered after 429/503 retries | [worker-ok] main work succeeded independently | Failed subtasks: worker-permanent (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "statements": [
+        {
+          "source": "worker-transient",
+          "component": "transient",
+          "statement": "recovered after 429/503 retries"
+        },
+        {
+          "source": "worker-ok",
+          "component": "ok-part",
+          "statement": "main work succeeded independently"
+        }
+      ],
+      "failedSubtasks": [
+        "worker-permanent (permanent_403)"
+      ],
+      "provenanceOk": true,
+      "status": "partial_success",
+      "usedWorkerOutputsOnly": true
+    },
+    "status": "partial_success",
+    "bestDraft": {
+      "text": "Synthesis for Retry and degradation scenario: [worker-transient] recovered after 429/503 retries | [worker-ok] main work succeeded independently | Failed subtasks: worker-permanent (permanent_403) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+      "status": "partial_success"
+    },
+    "sideEffects": {
+      "applications": 1,
+      "idempotencyKeys": [
+        "run_o02_retries:worker-transient:main"
+      ]
+    },
+    "traceId": "trace_orch_run_o02_retries",
+    "finishedAt": "2027-01-01T06:05:32.627Z"
+  },
+  "budgetScenario": {
+    "runId": "run_o02_budget",
+    "taskId": "O02-budget",
+    "title": "Budget exhausted scenario",
+    "routing": {
+      "routingEvaluatedFirst": true,
+      "components": [
+        "a",
+        "b"
+      ],
+      "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+      "chosenTopology": "orchestrator-workers",
+      "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+      "expectedTokenMultiple": 2.4
+    },
+    "concurrencyCap": 1,
+    "maxConcurrentObserved": 1,
+    "budgets": {
+      "wallClockMs": 5000,
+      "maxTokensTotal": 100,
+      "maxCostUnits": 100,
+      "maxStepsTotal": 20,
+      "used": {
+        "tokensUsed": 150,
+        "stepsUsed": 1,
+        "costUnits": 0.15,
+        "elapsedMs": 127
+      },
+      "exhausted": true
+    },
+    "workerResults": [
+      {
+        "worker": "worker-a",
+        "status": "success",
+        "attempts": 1,
+        "backoffDelaysMs": [],
+        "errorClass": null,
+        "errorReason": null,
+        "tokensUsed": 150,
+        "stepsUsed": 1,
+        "summary": "worker-a completed before budget check",
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      },
+      {
+        "worker": "worker-b",
+        "status": "skipped_budget",
+        "attempts": 0,
+        "backoffDelaysMs": [],
+        "errorClass": "budget",
+        "errorReason": "budget_exhausted",
+        "tokensUsed": 0,
+        "stepsUsed": 0,
+        "summary": null,
+        "compactSummaryOnly": true,
+        "effectApplications": 0
+      }
+    ],
+    "failedSubtasks": [
+      {
+        "worker": "worker-b",
+        "reason": "budget_exhausted"
+      }
+    ],
+    "synthesis": {
+      "text": "Synthesis for Budget exhausted scenario: [worker-a] worker-a completed before budget check | Failed subtasks: worker-b (budget_exhausted) | Evidence: worker compact summaries only; no statements beyond worker outputs. | Budget exhausted: returned best available synthesis with explicit status.",
+      "statements": [
+        {
+          "source": "worker-a",
+          "component": "a",
+          "statement": "worker-a completed before budget check"
+        }
+      ],
+      "failedSubtasks": [
+        "worker-b (budget_exhausted)"
+      ],
+      "provenanceOk": true,
+      "status": "budget_exhausted",
+      "usedWorkerOutputsOnly": true
+    },
+    "status": "budget_exhausted",
+    "bestDraft": {
+      "text": "Synthesis for Budget exhausted scenario: [worker-a] worker-a completed before budget check | Failed subtasks: worker-b (budget_exhausted) | Evidence: worker compact summaries only; no statements beyond worker outputs. | Budget exhausted: returned best available synthesis with explicit status.",
+      "status": "budget_exhausted",
+      "note": "best available partial synthesis"
+    },
+    "sideEffects": {
+      "applications": 0,
+      "idempotencyKeys": []
+    },
+    "traceId": "trace_orch_run_o02_budget",
+    "finishedAt": "2027-01-01T06:05:32.772Z"
+  },
+  "policy": {
+    "transient": "retry up to transientRetryMax with exponential backoff + jitter; honor retry-after; idempotency key prevents duplicate side effects",
+    "permanent": "no retry; name failed subtask in synthesis",
+    "budget": "time/step/token/cost/concurrency budgets; exhausted returns status=budget_exhausted with bestDraft"
+  }
+}

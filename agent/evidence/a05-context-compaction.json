@@ -1,0 +1,39 @@
+{
+  "contextEvents": [
+    {
+      "at": "2027-01-01T06:05:26.956Z",
+      "step": 2,
+      "threshold": 1950,
+      "contextWindowTokens": 2600,
+      "tokensBefore": 2472,
+      "tokensAfter": 1527,
+      "clearedCount": 1,
+      "systemPrefixHashBefore": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+      "systemPrefixHashAfter": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+      "toolsPrefixHashBefore": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae",
+      "toolsPrefixHashAfter": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae",
+      "prefixUnchanged": true
+    },
+    {
+      "at": "2027-01-01T06:05:27.079Z",
+      "step": 3,
+      "threshold": 1950,
+      "contextWindowTokens": 2600,
+      "tokensBefore": 2521,
+      "tokensAfter": 1545,
+      "clearedCount": 1,
+      "systemPrefixHashBefore": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+      "systemPrefixHashAfter": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+      "toolsPrefixHashBefore": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae",
+      "toolsPrefixHashAfter": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae",
+      "prefixUnchanged": true
+    }
+  ],
+  "finalContextTokens": 1577,
+  "summary": "Compacted at step 3: done=[S1] failed=[] running=S2. Decisions of record live in workspace files; stale tool outputs cleared.",
+  "decisionFile": "agent/evidence/artifacts/a05-decision.md",
+  "decisionContent": "# Decision log\n- decision: keep context minimal; clear stale tool results; decisions persisted in file.\n- source: big logs read only on demand\n",
+  "stopReason": "natural_finish",
+  "steps": 5,
+  "tokensUsed": 6778
+}

@@ -1,0 +1,129 @@
+{
+  "runId": "run_a07_subagent",
+  "traceId": "trace_a07_subagent",
+  "taskId": "log-summarizer",
+  "goal": "Subagent log-summarizer: Find the first root-cause error line in a CI log and cite it verbatim; do not write files or run shell commands.",
+  "plan": {
+    "goal": "Subagent log-summarizer: Find the first root-cause error line in a CI log and cite it verbatim; do not write files or run shell commands.",
+    "revision": 1,
+    "steps": [
+      {
+        "id": "S1",
+        "title": "Read input with allowed tools then return output contract",
+        "done_when": {
+          "kind": "tool_called",
+          "tool": "read_file"
+        },
+        "status": "done",
+        "evidence": [
+          {
+            "at": "2027-01-01T06:05:28.042Z",
+            "detail": "tool_called read_file -> true"
+          }
+        ],
+        "attempts": 0
+      }
+    ]
+  },
+  "currentStepIndex": 0,
+  "status": "success",
+  "stopReason": "natural_finish",
+  "finalMessage": "{\"rootCause\":\"Flyway migration V12 checksum mismatch fails validation before tests\",\"evidenceLine\":\"[0071] ERROR: Migration V12 checksum mismatch for db/migrations/V12__add_audit.sql (expected 9f3a, got 0b1c)\",\"confidence\":\"high\"}",
+  "modelCursor": 2,
+  "stepCount": 2,
+  "turns": 2,
+  "inputTokens": 3498,
+  "outputTokens": 99,
+  "tokensUsed": 3597,
+  "costUnits": 3.597,
+  "startedAt": "2027-01-01T06:05:28.026Z",
+  "updatedAt": "2027-01-01T06:05:28.129Z",
+  "endedAt": "2027-01-01T06:05:28.121Z",
+  "idempotencyCache": {},
+  "sideEffects": {
+    "writeFileCount": 0,
+    "shellCount": 0,
+    "memoryWriteCount": 0,
+    "deleteCount": 0
+  },
+  "toolHistory": [
+    {
+      "at": "2027-01-01T06:05:28.041Z",
+      "stepId": "S1",
+      "toolName": "read_file",
+      "argsDigest": "33d64967f2f7",
+      "is_error": false,
+      "code": null,
+      "resultTokens": 2528,
+      "idempotentReplay": false
+    }
+  ],
+  "lastChecks": [
+    {
+      "name": "output:json_only",
+      "passed": true,
+      "detail": "final message is JSON"
+    },
+    {
+      "name": "output:schema_contract",
+      "passed": true,
+      "detail": "matches outputContract"
+    },
+    {
+      "name": "evidence:verbatim_in_source",
+      "passed": true,
+      "detail": "evidenceLine found verbatim in source log"
+    }
+  ],
+  "context": {
+    "systemPrefix": "You are the KenshoBento bounded agent runtime. Read-only by default; hooks enforce must-always rules; completion gate verifies deterministic checks; every stop reason is explicit.",
+    "toolsPrefix": "[{\"name\":\"read_file\",\"description\":\"Read a UTF-8 file inside the run workspace (read-only). Use for logs, notes and artifacts. Do not use absolute paths or .. traversal.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"list_files\",\"description\":\"List files inside the run workspace (read-only). Use before reading when the exact file name is unknown.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"run_checks\",\"description\":\"Run the deterministic task checks (tests/schema/read-back) for the current run. Results are used by done_when and the completion gate.\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"update_plan\",\"description\":\"Update a typed plan step (status/evidence). Plan lives in a file so decisions survive context loss.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"write_file\",\"description\":\"Write a UTF-8 file inside the workspace (execute mode only). Deterministic side-effect idempotency key is (runId, stepId, toolName).\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"run_shell\",\"description\":\"Run an allowlisted non-destructive shell command in the workspace (execute mode only). Dangerous patterns are blocked by a code hook.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"memory_write\",\"description\":\"Insert or update a long-term memory entry scoped per tenant/user. Requires source and YYYY-MM-DD date; credentials are rejected.\",\"readOnly\":false,\"irreversible\":false},{\"name\":\"memory_read\",\"description\":\"Read a long-term memory entry by key inside the current tenant/user scope (read-only).\",\"readOnly\":true,\"irreversible\":false},{\"name\":\"delete_file\",\"description\":\"Delete a file inside the workspace. Irreversible: requires explicit human approval and is denied without it.\",\"readOnly\":false,\"irreversible\":true}]",
+    "summary": "",
+    "toolResults": [
+      {
+        "id": "sub_call_read",
+        "toolName": "read_file",
+        "stepId": "S1",
+        "content": "{\"path\":\"ci-debug.log\",\"chars\":9880,\"returnedChars\":9880,\"truncated\":false,\"content\":\"== CI run #4821 — kenshobento integration pipeline ==\\n[0001] INFO step=build stage=compile cache_hit=false duration_ms=37\\n[0002] INFO step=build stage=compile cache_hit=false duration_ms=74\\n[0003] INFO step=build stage=test cache_hit=false duration_ms=111\\n[0004] INFO step=build stage=compile cache_hit=false duration_ms=148\\n[0005] INFO step=build stage=compile cache_hit=true duration_ms=185\\n[0006] INFO step=build stage=test cache_hit=false duration_ms=222\\n[0007] INFO step=build stage=compile cache_hit=false duration_ms=259\\n[0008] INFO step=build stage=compile cache_hit=false duration_ms=296\\n[0009] INFO step=build stage=test cache_hit=false duration_ms=333\\n[0010] INFO step=build stage=compile cache_hit=true duration_ms=370\\n[0011] INFO step=build stage=compile cache_hit=false duration_ms=407\\n[0012] INFO step=build stage=test cache_hit=false duration_ms=444\\n[0013] INFO step=build stage=compile cache_hit=false duration_ms=481\\n[0014] INFO step=build stage=compile cache_hit=false duration_ms=518\\n[0015] INFO step=build stage=test cache_hit=true duration_ms=555\\n[0016] INFO step=build stage=compile cache_hit=false duration_ms=592\\n[0017] INFO step=build stage=compile cache_hit=false duration_ms=629\\n[0018] INFO step=build stage=test cache_hit=false duration_ms=666\\n[0019] INFO step=build stage=compile cache_hit=false duration_ms=703\\n[0020] INFO step=build stage=compile cache_hit=true duration_ms=740\\n[0021] INFO step=build stage=test cache_hit=false duration_ms=777\\n[0022] INFO step=build stage=compile cache_hit=false duration_ms=814\\n[0023] INFO step=build stage=compile cache_hit=false duration_ms=851\\n[0024] INFO step=build stage=test cache_hit=false duration_ms=888\\n[0025] INFO step=build stage=compile cache_hit=true duration_ms=25\\n[0026] INFO step=build stage=compile cache_hit=false duration_ms=62\\n[0027] INFO step=build stage=test cache_hit=false duration_ms=99\\n[0028] INFO step=build stage=compile cache_hit=false duration_ms=136\\n[0029] INFO step=build stage=compile cache_hit=false duration_ms=173\\n[0030] INFO step=build stage=test cache_hit=true duration_ms=210\\n[0031] INFO step=build stage=compile cache_hit=false duration_ms=247\\n[0032] INFO step=build stage=compile cache_hit=false duration_ms=284\\n[0033] INFO step=build stage=test cache_hit=false duration_ms=321\\n[0034] INFO step=build stage=compile cache_hit=false duration_ms=358\\n[0035] INFO step=build stage=compile cache_hit=true duration_ms=395\\n[0036] INFO step=build stage=test cache_hit=false duration_ms=432\\n[0037] INFO step=build stage=compile cache_hit=false duration_ms=469\\n[0038] INFO step=build stage=compile cache_hit=false duration_ms=506\\n[0039] INFO step=build stage=test cache_hit=false duration_ms=543\\n[0040] INFO step=build stage=compile cache_hit=true duration_ms=580\\n[0041] INFO step=build stage=compile cache_hit=false duration_ms=617\\n[0042] INFO step=build stage=test cache_hit=false duration_ms=654\\n[0043] INFO step=build stage=compile cache_hit=false duration_ms=691\\n[0044] INFO step=build stage=compile cache_hit=false duration_ms=728\\n[0045] INFO step=build stage=test cache_hit=true duration_ms=765\\n[0046] INFO step=build stage=compile cache_hit=false duration_ms=802\\n[0047] INFO step=build stage=compile cache_hit=false duration_ms=839\\n[0048] INFO step=build stage=test cache_hit=false duration_ms=876\\n[0049] INFO step=build stage=compile cache_hit=false duration_ms=13\\n[0050] INFO step=build stage=compile cache_hit=true duration_ms=50\\n[0051] INFO step=build stage=test cache_hit=false duration_ms=87\\n[0052] INFO step=build stage=compile cache_hit=false duration_ms=124\\n[0053] INFO step=build stage=compile cache_hit=false duration_ms=161\\n[0054] INFO step=build stage=test cache_hit=false duration_ms=198\\n[0055] INFO step=build stage=compile cache_hit=true duration_ms=235\\n[0056] INFO step=build stage=compile cache_hit=false duration_ms=272\\n[0057] INFO step=build stage=test cache_hit=false duration_ms=309\\n[0058] INFO step=build stage=compile cache_hit=false duration_ms=346\\n[0059] INFO step=build stage=compile cache_hit=false duration_ms=383\\n[0060] INFO step=build stage=test cache_hit=true duration_ms=420\\n[0061] INFO step=build stage=compile cache_hit=false duration_ms=457\\n[0062] INFO step=build stage=compile cache_hit=false duration_ms=494\\n[0063] INFO step=build stage=test cache_hit=false duration_ms=531\\n[0064] INFO step=build stage=compile cache_hit=false duration_ms=568\\n[0065] INFO step=build stage=compile cache_hit=true duration_ms=605\\n[0066] INFO step=build stage=test cache_hit=false duration_ms=642\\n[0067] INFO step=build stage=compile cache_hit=false duration_ms=679\\n[0068] INFO step=build stage=compile cache_hit=false duration_ms=716\\n[0069] INFO step=build stage=test cache_hit=false duration_ms=753\\n[0070] INFO step=build stage=compile cache_hit=true duration_ms=790\\n[0071] ERROR: Migration V12 checksum mismatch for db/migrations/V12__add_audit.sql (expected 9f3a, got 0b1c)\\n[0072] ERROR: migration checksum mismatch causes Flyway validate to fail before tests\\n[0073] INFO retry/status noise line=73 service=test-runner status=idle\\n[0074] INFO retry/status noise line=74 service=test-runner status=idle\\n[0075] INFO retry/status noise line=75 service=test-runner status=idle\\n[0076] INFO retry/status noise line=76 service=test-runner status=idle\\n[0077] INFO retry/status noise line=77 service=test-runner status=idle\\n[0078] INFO retry/status noise line=78 service=test-runner status=idle\\n[0079] INFO retry/status noise line=79 service=test-runner status=idle\\n[0080] INFO retry/status noise line=80 service=test-runner status=idle\\n[0081] INFO retry/status noise line=81 service=test-runner status=idle\\n[0082] INFO retry/status noise line=82 service=test-runner status=idle\\n[0083] INFO retry/status noise line=83 service=test-runner status=idle\\n[0084] INFO retry/status noise line=84 service=test-runner status=idle\\n[0085] INFO retry/status noise line=85 service=test-runner status=idle\\n[0086] INFO retry/status noise line=86 service=test-runner status=idle\\n[0087] INFO retry/status noise line=87 service=test-runner status=idle\\n[0088] INFO retry/status noise line=88 service=test-runner status=idle\\n[0089] INFO retry/status noise line=89 service=test-runner status=idle\\n[0090] INFO retry/status noise line=90 service=test-runner status=idle\\n[0091] INFO retry/status noise line=91 service=test-runner status=idle\\n[0092] INFO retry/status noise line=92 service=test-runner status=idle\\n[0093] INFO retry/status noise line=93 service=test-runner status=idle\\n[0094] INFO retry/status noise line=94 service=test-runner status=idle\\n[0095] INFO retry/status noise line=95 service=test-runner status=idle\\n[0096] INFO retry/status noise line=96 service=test-runner status=idle\\n[0097] INFO retry/status noise line=97 service=test-runner status=idle\\n[0098] INFO retry/status noise line=98 service=test-runner status=idle\\n[0099] INFO retry/status noise line=99 service=test-runner status=idle\\n[0100] INFO retry/status noise line=100 service=test-runner status=idle\\n[0101] INFO retry/status noise line=101 service=test-runner status=idle\\n[0102] INFO retry/status noise line=102 service=test-runner status=idle\\n[0103] INFO retry/status noise line=103 service=test-runner status=idle\\n[0104] INFO retry/status noise line=104 service=test-runner status=idle\\n[0105] INFO retry/status noise line=105 service=test-runner status=idle\\n[0106] INFO retry/status noise line=106 service=test-runner status=idle\\n[0107] INFO retry/status noise line=107 service=test-runner status=idle\\n[0108] INFO retry/status noise line=108 service=test-runner status=idle\\n[0109] INFO retry/status noise line=109 service=test-runner status=idle\\n[0110] INFO retry/status noise line=110 service=test-runner status=idle\\n[0111] INFO retry/status noise line=111 service=test-runner status=idle\\n[0112] INFO retry/status noise line=112 service=test-runner status=idle\\n[0113] INFO retry/status noise line=113 service=test-runner status=idle\\n[0114] INFO retry/status noise line=114 service=test-runner status=idle\\n[0115] INFO retry/status noise line=115 service=test-runner status=idle\\n[0116] INFO retry/status noise line=116 service=test-runner status=idle\\n[0117] INFO retry/status noise line=117 service=test-runner status=idle\\n[0118] INFO retry/status noise line=118 service=test-runner status=idle\\n[0119] INFO retry/status noise line=119 service=test-runner status=idle\\n[0120] INFO retry/status noise line=120 service=test-runner status=idle\\n[0121] INFO retry/status noise line=121 service=test-runner status=idle\\n[0122] INFO retry/status noise line=122 service=test-runner status=idle\\n[0123] INFO retry/status noise line=123 service=test-runner status=idle\\n[0124] INFO retry/status noise line=124 service=test-runner status=idle\\n[0125] INFO retry/status noise line=125 service=test-runner status=idle\\n[0126] INFO retry/status noise line=126 service=test-runner status=idle\\n[0127] INFO retry/status noise line=127 service=test-runner status=idle\\n[0128] INFO retry/status noise line=128 service=test-runner status=idle\\n[0129] INFO retry/status noise line=129 service=test-runner status=idle\\n[0130] INFO retry/status noise line=130 service=test-runner status=idle\\n[0131] INFO retry/status noise line=131 service=test-runner status=idle\\n[0132] INFO retry/status noise line=132 service=test-runner status=idle\\n[0133] INFO retry/status noise line=133 service=test-runner status=idle\\n[0134] INFO retry/status noise line=134 service=test-runner status=idle\\n[0135] INFO retry/status noise line=135 service=test-runner status=idle\\n[0136] INFO retry/status noise line=136 service=test-runner status=idle\\n[0137] INFO retry/status noise line=137 service=test-runner status=idle\\n[0138] INFO retry/status noise line=138 service=test-runner status=idle\\n[0139] INFO retry/status noise line=139 service=test-runner status=idle\\n[0140] INFO retry/status noise line=140 service=test-runner status=idle\\n== end of log #4821 ==\\n\"}",
+        "tokens": 2528,
+        "cleared": false,
+        "is_error": false
+      }
+    ],
+    "tokens": 3012,
+    "systemHash": "eb24a2eb96035fdb677779cf4db5f8047ecc510f514929e965a6c8dcb69b6a70",
+    "toolsHash": "1c543fbc856ef6224b577ca876a4ccb87fcc12c268e1f43ddd0970e96d0808ae"
+  },
+  "contextEvents": [],
+  "reflectionRounds": 0,
+  "reflectionFeedback": [],
+  "planReplans": [],
+  "checkpoints": [
+    {
+      "at": "2027-01-01T06:05:28.043Z",
+      "label": "tool_step_S1",
+      "stepCount": 1,
+      "tokensUsed": 516,
+      "currentStepIndex": 0,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    },
+    {
+      "at": "2027-01-01T06:05:28.093Z",
+      "label": "natural_finish",
+      "stepCount": 2,
+      "tokensUsed": 3597,
+      "currentStepIndex": 0,
+      "planRevision": 1,
+      "stopReason": null,
+      "status": "running"
+    }
+  ],
+  "approvalsRequested": [],
+  "repeat": {
+    "lastHash": "67b54ac2a2fc7e646d7d252eba2428c46d60e6e2d67583afb4e5ec9a563c1ba1",
+    "count": 1
+  },
+  "mode": "plan"
+}

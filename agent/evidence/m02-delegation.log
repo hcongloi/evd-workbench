@@ -1,0 +1,85 @@
+== M02 — delegation brief + worker result with evidence ==
+brief validation (valid) ok=true message=
+brief: {
+  "id": "m02-docs",
+  "objective": "Write a short release note for the Login search count fix and cite the requirement source",
+  "scope": {
+    "include": [
+      "docs/release-note.md"
+    ],
+    "exclude": [
+      "product code",
+      "tests/"
+    ]
+  },
+  "inputs": [
+    "docs/requirements/REQ-EW-101-testcase-import.md"
+  ],
+  "tools": [
+    "read_file",
+    "write_file"
+  ],
+  "outputContract": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "summary",
+      "artifacts",
+      "evidence"
+    ],
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 300
+      },
+      "artifacts": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "minItems": 1,
+     …
+result: {
+  "worker": "worker-m02-docs",
+  "status": "ok",
+  "outputValid": true,
+  "evidenceValid": true,
+  "budget": {
+    "maxSteps": 4,
+    "maxTokens": 500,
+    "timeoutMs": 5000,
+    "used": {
+      "tokens": 220,
+      "steps": 2
+    },
+    "withinBudget": true
+  },
+  "output": {
+    "summary": "Release note for Login search count fix written at docs/release-note.md",
+    "artifacts": [
+      "docs/release-note.md"
+    ],
+    "evidence": [
+      {
+        "source": "docs/requirements/REQ-EW-101-testcase-import.md",
+        "quote": "REQ-EW-101 — Nhập testcase từ Excel/CSV"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source": "docs/requirements/REQ-EW-101-testcase-import.md",
+      "quote": "REQ-EW-101 — Nhập testcase từ Excel/CSV"
+    }
+  ],
+  "parentReceivedTokens": 62
+}
+invalid brief (missing outputContract) rejected: ok=false message=$.brief.outputContract: is required (missing)
+stored: agent/evidence/m02/brief.json and result.json
+RESULT: delegation brief has objective/scope/inputs/tools/output contract/budget/stop conditions; worker result validates and includes evidence.

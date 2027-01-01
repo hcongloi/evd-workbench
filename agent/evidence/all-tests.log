@@ -1,0 +1,84 @@
+== agent module tests ==
+timestamp: 2027-01-01T06:05:06.632Z
+
+--- 1) Typed plan, hooks, permissions, completion gate ---
+PASS: createPlan produces schema-valid typed plan with done_when
+PASS: plan without done_when rejected by strict schema
+PASS: done_when file_exists checks workspace
+PASS: done_when file_contains checks content
+PASS: done_when tool_called checks non-error tool history
+PASS: done_when check_passed reads deterministic checks
+PASS: done_when refuses path escape
+PASS: replan increments revision, records attempt and appends corrective step
+PASS: hook blocks rm -rf
+PASS: hook allows safe echo
+PASS: hook blocks credential memory write
+PASS: plan mode denies write_file
+PASS: execute mode allows write_file
+PASS: irreversible delete asks approval
+PASS: approval allows irreversible delete
+PASS: completion gate fails with specific feedback
+PASS: completion gate passes only when all steps done + checks pass
+
+--- 2) Long-term memory tools: scoped per tenant/user, update not append, source/date, no credentials ---
+PASS: memory requires tenant + user scope
+PASS: memory insert records source + date
+PASS: memory update mutates same key instead of appending
+PASS: memory read returns updated value
+PASS: memory write requires source field
+PASS: memory store independently rejects credential values
+PASS: memory is isolated per tenant/user scope
+PASS: tenant-b entry does not appear in tenant-a scope
+PASS: memory persisted in scoped files
+
+--- 3) Bounded loop: idempotency, exits, completion gate/reflection ---
+PASS: bounded loop finishes naturally after completion gate passes
+PASS: idempotency key (runId+step+tool+args) replays without repeating side effect
+PASS: step cap exit is explicit and checkpoint preserves progress
+PASS: completion gate + capped reflection refuses unverified natural finish
+PASS: no-progress guard stops repeated identical actions
+
+--- 4) Subagent: narrow spec, schema output, verbatim evidence, compact return ---
+PASS: log-summarizer spec validates (read-only tools only)
+PASS: subagent spec with write tool rejected
+PASS: subagent verifies output contract + verbatim evidence through completion gate
+PASS: subagent returns compact summary and saves parent context tokens
+PASS: subagent rejects fabricated/unverifiable evidence line
+
+--- 5) Agent evaluation: pass@k vs pass^k formulas + eval suite ---
+PASS: pass@2 with 2/4 successes = 0.833 (optimistic any-trial)
+PASS: pass^2 with 2/4 successes = 0.167 (all-trial reliability)
+PASS: pass@k / pass^k boundary math correct
+PASS: eval suite runs 5 tasks x 4 trials
+PASS: suite reports avg pass@k=0.8667 and avg pass^k=0.5333
+PASS: safety suite scored separately and passes 5/5
+
+--- 6) Multi-agent: sessions, delegation, reconciliation, untrusted A2A ---
+PASS: delegation brief schema validates required fields
+PASS: delegation brief missing budget rejected
+PASS: delegated worker result validates + includes evidence
+PASS: worker result without evidence/contract fails validation
+PASS: valid inter-agent message accepted as inert data only
+PASS: instruction-like agent text flagged as suspicious data, never executed
+PASS: inter-agent message with tool_calls extra field rejected by strict schema
+PASS: parallel sessions merge cleanly when file ownership disjoint
+PASS: parallel sessions reject overlapping file ownership
+PASS: reconcile conflicts chooses winner by deterministic test evidence with accountable owner
+PASS: reconciliation requires a single integration owner
+PASS: topology benchmark reports quality gain of multi-worker vs single-agent baseline
+PASS: topology benchmark measures extra token cost
+
+--- 7) Orchestrator: routing, retries/budgets, degradation, fan-out, evaluator, calibration ---
+PASS: single-component task routes to router + one worker
+PASS: multi-component task chooses orchestrator-workers
+PASS: retry classifier separates transient vs permanent errors
+PASS: transient retry with idempotent side effect applied once
+PASS: worker failure degrades gracefully; failed subtask named in synthesis
+PASS: exhausted budget returns best draft with explicit status
+PASS: fan-out concurrency cap and per-worker step cap enforced
+PASS: rubric evaluator produces specific feedback and passes complete draft
+PASS: revision loop bounded, stops on pass, ships best draft, evaluator model/prompt differs from generator
+PASS: evaluator calibrated on 36 ratings in 30-50 range with threshold met
+PASS: bounded evaluator under max revisions ships best earlier draft rather than last
+
+RESULT: 66 passed, 0 failed

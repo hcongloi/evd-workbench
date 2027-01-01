@@ -1,0 +1,130 @@
+{
+  "runId": "run_o05_bounds",
+  "taskId": "O05-bounds",
+  "title": "Bounded fan-out with timeout and step cap",
+  "routing": {
+    "routingEvaluatedFirst": true,
+    "components": [
+      "docs",
+      "tests",
+      "api",
+      "review"
+    ],
+    "heuristic": "single component or simple lookup -> router + one worker; multiple independent components -> supervisor/orchestrator-workers",
+    "chosenTopology": "orchestrator-workers",
+    "chosenBecause": "Multiple independent components need separate contexts and a synthesis/evaluator step.",
+    "expectedTokenMultiple": 2.4
+  },
+  "concurrencyCap": 2,
+  "maxConcurrentObserved": 2,
+  "budgets": {
+    "wallClockMs": 30000,
+    "maxTokensTotal": 5000,
+    "maxCostUnits": 100,
+    "maxStepsTotal": 20,
+    "used": {
+      "tokensUsed": 80,
+      "stepsUsed": 2,
+      "costUnits": 0.08,
+      "elapsedMs": 56
+    },
+    "exhausted": false
+  },
+  "workerResults": [
+    {
+      "worker": "worker-docs",
+      "status": "success",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": null,
+      "errorReason": null,
+      "tokensUsed": 40,
+      "stepsUsed": 1,
+      "summary": "Docs summary compact: release note drafted.",
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    },
+    {
+      "worker": "worker-tests",
+      "status": "success",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": null,
+      "errorReason": null,
+      "tokensUsed": 40,
+      "stepsUsed": 1,
+      "summary": "Tests summary compact: regression note drafted.",
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    },
+    {
+      "worker": "worker-api",
+      "status": "failed",
+      "attempts": 1,
+      "backoffDelaysMs": [],
+      "errorClass": "transient_exhausted",
+      "errorReason": "timeout after 1 attempts",
+      "tokensUsed": 0,
+      "stepsUsed": 1,
+      "summary": null,
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    },
+    {
+      "worker": "worker-review",
+      "status": "failed",
+      "attempts": 0,
+      "backoffDelaysMs": [],
+      "errorClass": "permanent",
+      "errorReason": "step_cap_exceeded: worker used 5 steps > cap 2",
+      "tokensUsed": 0,
+      "stepsUsed": 0,
+      "summary": null,
+      "compactSummaryOnly": true,
+      "effectApplications": 0
+    }
+  ],
+  "failedSubtasks": [
+    {
+      "worker": "worker-api",
+      "reason": "timeout after 1 attempts"
+    },
+    {
+      "worker": "worker-review",
+      "reason": "step_cap_exceeded: worker used 5 steps > cap 2"
+    }
+  ],
+  "synthesis": {
+    "text": "Synthesis for Bounded fan-out with timeout and step cap: [worker-docs] Docs summary compact: release note drafted. | [worker-tests] Tests summary compact: regression note drafted. | Failed subtasks: worker-api (timeout after 1 attempts), worker-review (step_cap_exceeded: worker used 5 steps > cap 2) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+    "statements": [
+      {
+        "source": "worker-docs",
+        "component": "docs",
+        "statement": "Docs summary compact: release note drafted."
+      },
+      {
+        "source": "worker-tests",
+        "component": "tests",
+        "statement": "Tests summary compact: regression note drafted."
+      }
+    ],
+    "failedSubtasks": [
+      "worker-api (timeout after 1 attempts)",
+      "worker-review (step_cap_exceeded: worker used 5 steps > cap 2)"
+    ],
+    "provenanceOk": true,
+    "status": "partial_success",
+    "usedWorkerOutputsOnly": true
+  },
+  "status": "partial_success",
+  "bestDraft": {
+    "text": "Synthesis for Bounded fan-out with timeout and step cap: [worker-docs] Docs summary compact: release note drafted. | [worker-tests] Tests summary compact: regression note drafted. | Failed subtasks: worker-api (timeout after 1 attempts), worker-review (step_cap_exceeded: worker used 5 steps > cap 2) | Evidence: worker compact summaries only; no statements beyond worker outputs.",
+    "status": "partial_success"
+  },
+  "sideEffects": {
+    "applications": 0,
+    "idempotencyKeys": []
+  },
+  "traceId": "trace_orch_run_o05_bounds",
+  "finishedAt": "2027-01-01T06:05:33.046Z"
+}

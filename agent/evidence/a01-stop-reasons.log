@@ -1,0 +1,32 @@
+== A01 — bounded agent loop: every exit handled explicitly ==
+limits: {
+  "maxTurns": 10,
+  "maxSteps": 8,
+  "maxTokens": 4000,
+  "maxCostUnits": 1000,
+  "wallClockMs": 60000,
+  "maxToolRetries": 2,
+  "noProgressRepeatLimit": 3,
+  "maxReflectionRounds": 3,
+  "contextWindowTokens": 12000,
+  "compactionThreshold": 0.75,
+  "keepRecentToolResults": 2,
+  "concurrencyCap": 3,
+  "workerTimeoutMs": 3000,
+  "workerStepCap": 5,
+  "maxFanout": 4
+}
+
+PASS natural: stopReason=natural_finish status=success steps=2 tokens=1033 traceId=trace_a01_natural
+PASS step_cap: stopReason=step_cap status=incomplete steps=2 tokens=1060 traceId=trace_a01_step_cap
+PASS token_budget: stopReason=token_budget status=incomplete steps=1 tokens=250 traceId=trace_a01_token_budget
+PASS cost_budget: stopReason=cost_budget status=incomplete steps=1 tokens=508 traceId=trace_a01_cost_budget
+PASS wall_clock: stopReason=wall_clock status=incomplete steps=1 tokens=508 traceId=trace_a01_wall_clock
+PASS no_progress: stopReason=no_progress status=incomplete steps=3 tokens=1614 traceId=trace_a01_no_progress
+PASS escalate_to_human: stopReason=escalate_to_human status=awaiting_human steps=1 tokens=511 traceId=trace_a01_escalate_to_human
+PASS model_max_tokens: stopReason=model_max_tokens status=incomplete steps=1 tokens=503 traceId=trace_a01_model_max_tokens
+PASS model_refusal: stopReason=model_refusal status=refused steps=1 tokens=505 traceId=trace_a01_model_refusal
+PASS model_pause_turn: stopReason=model_pause_turn status=paused steps=1 tokens=504 traceId=trace_a01_model_pause_turn
+PASS reflection_cap: stopReason=reflection_cap status=blocked_by_gate steps=1 tokens=501 traceId=trace_a01_reflection_cap
+
+RESULT: all stop reasons handled explicitly; no silent errors.

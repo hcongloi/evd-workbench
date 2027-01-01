@@ -2,6 +2,8 @@ node_modules/
 *.log
 !docs/**/*.log
 !tool-mcp/evidence/*.log
+!agent/evidence/*.log
+!agent/evidence/**/*.log
 .DS_Store
 Thumbs.db
 .tools/

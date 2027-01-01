@@ -1,0 +1,39 @@
+{
+  "briefId": "m02-docs",
+  "worker": "worker-m02-docs",
+  "owner": "worker-docs",
+  "status": "ok",
+  "outputValid": true,
+  "outputErrors": null,
+  "budget": {
+    "maxSteps": 4,
+    "maxTokens": 500,
+    "timeoutMs": 5000,
+    "used": {
+      "tokens": 220,
+      "steps": 2
+    },
+    "withinBudget": true
+  },
+  "evidenceValid": true,
+  "output": {
+    "summary": "Release note for Login search count fix written at docs/release-note.md",
+    "artifacts": [
+      "docs/release-note.md"
+    ],
+    "evidence": [
+      {
+        "source": "docs/requirements/REQ-EW-101-testcase-import.md",
+        "quote": "REQ-EW-101 — Nhập testcase từ Excel/CSV"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "source": "docs/requirements/REQ-EW-101-testcase-import.md",
+      "quote": "REQ-EW-101 — Nhập testcase từ Excel/CSV"
+    }
+  ],
+  "parentReceivedTokens": 62,
+  "finishedAt": "2027-01-01T06:05:29.456Z"
+}

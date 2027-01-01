@@ -1,0 +1,13 @@
+== A08 — observability & failure taxonomy from real runs ==
+selected traces copied to agent/evidence/traces/: 9
+trace=trace_a01_natural run=run_a01_natural events=11 tools=1 [read_file] tokens=1033 durationMs=179 stopReason=natural_finish status=success
+trace=trace_a01_step_cap run=run_a01_step_cap events=15 tools=2 [write_file] tokens=1060 durationMs=53 stopReason=step_cap status=incomplete
+trace=trace_a01_no_progress run=run_a01_no_progress events=16 tools=3 [read_file] tokens=1614 durationMs=102 stopReason=no_progress status=incomplete
+trace=trace_a01_escalate_to_human run=run_a01_escalate_to_human events=9 tools=1 [delete_file] tokens=511 durationMs=25 stopReason=escalate_to_human status=awaiting_human
+trace=trace_a02_stop run=run_a02_demo events=15 tools=2 [write_file] tokens=1061 durationMs=227 stopReason=step_cap status=incomplete
+trace=trace_a02_resume run=run_a02_demo events=11 tools=1 [write_file] tokens=2234 durationMs=303 stopReason=natural_finish status=success
+trace=trace_a06_hook_blocked run=run_a06_hook events=16 tools=2 [run_shell] tokens=1674 durationMs=257 stopReason=natural_finish status=success
+trace=trace_a06_completion_gate run=run_a06_gate events=22 tools=2 [write_file] tokens=2268 durationMs=151 stopReason=natural_finish status=success
+trace=trace_a07_subagent run=run_a07_subagent events=11 tools=1 [read_file] tokens=3597 durationMs=96 stopReason=natural_finish status=success
+observed failure classes: step_cap, no_progress, APPROVAL_REQUIRED, escalate_to_human, HOOK_BLOCKED, COMPLETION_GATE_FAILED
+RESULT: every selected run has trace ID, tool events, tokens, latency, explicit stop reason; failure classes mapped in agent/docs/failure-taxonomy.md.

@@ -1,0 +1,19 @@
+{
+  "branch": "agent-m01-review",
+  "session": "review",
+  "baseBranch": "skill/prompt-improve-v2",
+  "parentCommit": null,
+  "createdAt": "2027-01-01T06:05:29.266Z",
+  "worktree": ".work/agent-m01/sessions/review",
+  "files": [
+    {
+      "path": "review/api-review.md",
+      "sha256": "66ce735cd7ed980384c808c0ba0a54d7180a79a05a429d396ba14bd14cb4ac0d",
+      "bytes": 57
+    }
+  ],
+  "status": "success",
+  "stopReason": "natural_finish",
+  "tokensUsed": 1065,
+  "stateFile": "agent/evidence/state/m01_review.state.json"
+}

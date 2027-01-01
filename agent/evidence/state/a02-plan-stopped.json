@@ -1,0 +1,52 @@
+{
+  "goal": "Write 3 durable step outputs (multi-file refactor mock)",
+  "revision": 1,
+  "steps": [
+    {
+      "id": "S1",
+      "title": "Write step1.txt",
+      "done_when": {
+        "kind": "file_contains",
+        "path": "step1.txt",
+        "text": "step1=OK"
+      },
+      "status": "done",
+      "evidence": [
+        {
+          "at": "2027-01-01T06:05:15.846Z",
+          "detail": "file_contains step1.txt contains \"step1=OK\" -> true"
+        }
+      ],
+      "attempts": 0
+    },
+    {
+      "id": "S2",
+      "title": "Write step2.txt",
+      "done_when": {
+        "kind": "file_contains",
+        "path": "step2.txt",
+        "text": "step2=OK"
+      },
+      "status": "done",
+      "evidence": [
+        {
+          "at": "2027-01-01T06:05:15.937Z",
+          "detail": "file_contains step2.txt contains \"step2=OK\" -> true"
+        }
+      ],
+      "attempts": 0
+    },
+    {
+      "id": "S3",
+      "title": "Write step3.txt",
+      "done_when": {
+        "kind": "file_contains",
+        "path": "step3.txt",
+        "text": "step3=OK"
+      },
+      "status": "running",
+      "evidence": [],
+      "attempts": 0
+    }
+  ]
+}
